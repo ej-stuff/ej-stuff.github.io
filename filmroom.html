@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Film Room — D282 &amp; S821</title>
+<meta name="description" content="Eight fights from 23 November replayed from the match data, move by move: what D282 and S821 did, what it cost or won, and what to do instead in that exact situation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#0e0d0a; --bg2:#14130f; --panel:#1b1a15; --panel2:#221f19; --line:#36322a;
+    --text:#ece7dc; --muted:#9a9385; --accent:#f4a300; --s821:#4a9edd;
+    --win:#a3c76a; --danger:#e5484d; --cyan:#38c6d9; --third:#b38cff;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; line-height:1.6; overflow-x:hidden; }
+  h1,h2,h3,h4 { font-family:Oswald,system-ui,sans-serif; font-weight:600; letter-spacing:.5px; margin:0; }
+  a { color:var(--accent); }
+  .muted { color:var(--muted); }
+  b.hot { color:var(--danger); } b.cool { color:var(--cyan); } b.good { color:var(--win); } b.amber { color:var(--accent); }
+  b.d { color:var(--accent); } b.s { color:var(--s821); } b.e { color:var(--danger); } b.t { color:var(--third); }
+
+  #progress { position:fixed; top:0; left:0; height:3px; width:0; z-index:9500;
+    background:linear-gradient(90deg,#e5484d,#f27a3a,#f4a300,#c6c84a,#7cc46a,#38c6d9); box-shadow:0 0 10px rgba(244,163,0,.6); }
+  #siteNav { position:fixed; top:10px; left:10px; z-index:9000; }
+  #siteNavBtn { width:34px; height:34px; background:rgba(27,26,21,.9); border:1px solid var(--line); border-radius:8px; color:var(--accent);
+    font-size:17px; cursor:pointer; display:flex; align-items:center; justify-content:center; backdrop-filter:blur(6px); }
+  #siteNavBtn:hover { border-color:var(--accent); }
+  #siteNavMenu { display:none; position:absolute; top:40px; left:0; background:var(--panel); border:1px solid var(--line); border-radius:10px;
+    padding:6px; min-width:210px; box-shadow:0 8px 24px rgba(0,0,0,.6); }
+  #siteNavMenu.open { display:block; }
+  #siteNavMenu a { display:block; padding:9px 14px; color:var(--text); text-decoration:none; border-radius:7px; font-size:13px;
+    font-family:Oswald,system-ui,sans-serif; text-transform:uppercase; letter-spacing:.5px; }
+  #siteNavMenu a:hover { background:rgba(244,163,0,.12); color:var(--accent); }
+  #siteNavMenu a.nav-cur { color:var(--accent); pointer-events:none; }
+  #siteNavMenu .nav-sep { height:1px; background:var(--line); margin:5px 8px; }
+
+  /* hero */
+  .hero { position:relative; height:100vh; height:100svh; min-height:560px; overflow:hidden; display:flex; align-items:center; justify-content:center; text-align:center; }
+  #heroCanvas { position:absolute; inset:0; width:100%; height:100%; }
+  .hero::after { content:""; position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(ellipse 70% 60% at 50% 50%, rgba(14,13,10,.25), rgba(14,13,10,.88) 75%), linear-gradient(180deg, rgba(14,13,10,.2), rgba(14,13,10,0) 30%, rgba(14,13,10,0) 70%, var(--bg)); }
+  .hero-inner { position:relative; z-index:2; padding:0 20px; max-width:880px; }
+  .kicker { font-family:Oswald,sans-serif; text-transform:uppercase; letter-spacing:5px; font-size:12px; color:var(--muted); }
+  .hero h1 { font-size:clamp(46px,11vw,124px); line-height:.95; text-transform:uppercase; letter-spacing:4px; margin:14px 0 16px;
+    background:linear-gradient(100deg,#e5484d 0%,#f27a3a 30%,#f4a300 55%,#4a9edd 100%); background-size:200% 100%;
+    -webkit-background-clip:text; background-clip:text; color:transparent; animation:sheen 9s ease-in-out infinite alternate; filter:drop-shadow(0 4px 24px rgba(0,0,0,.6)); }
+  @keyframes sheen { from { background-position:0% 50%; } to { background-position:100% 50%; } }
+  .hero-sub { font-size:clamp(16px,2.2vw,20px); color:#d8d2c5; max-width:660px; margin:0 auto; text-shadow:0 2px 12px rgba(0,0,0,.8); }
+  .tally { margin-top:26px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+  .tally span { font-family:Oswald,sans-serif; letter-spacing:1.5px; text-transform:uppercase; font-size:12.5px; padding:5px 12px; border-radius:999px; border:1px solid var(--line); background:rgba(27,26,21,.7); }
+  .scroll-cue { position:absolute; bottom:22px; left:50%; transform:translateX(-50%); z-index:2; font-family:Oswald,sans-serif; font-size:11px;
+    letter-spacing:4px; color:var(--muted); text-transform:uppercase; animation:bob 2.4s ease-in-out infinite; }
+  @keyframes bob { 0%,100% { transform:translate(-50%,0); } 50% { transform:translate(-50%,8px); } }
+
+  .wrap { max-width:1180px; margin:0 auto; padding:0 24px; }
+  .narrow { max-width:780px; margin:0 auto; padding:0 24px; }
+
+  /* how to read */
+  .legend-card { background:linear-gradient(160deg,var(--panel),var(--bg2)); border:1px solid var(--line); border-radius:16px; padding:22px 24px; margin:70px auto 0; max-width:900px; }
+  .legend-card h2 { font-size:22px; text-transform:uppercase; margin-bottom:10px; }
+  .key { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:8px 18px; font-size:14px; color:#d6d0c3; }
+  .key div { display:flex; align-items:center; gap:10px; }
+  .key svg { flex:none; }
+
+  /* case head */
+  .chap-head { padding:110px 0 26px; text-align:center; }
+  .chap-num { font-family:Oswald,sans-serif; font-size:13px; letter-spacing:6px; color:var(--accent); }
+  .chap-head h2 { font-size:clamp(32px,6vw,62px); text-transform:uppercase; letter-spacing:3px; line-height:1.05; margin-top:8px; }
+  .chap-head p { color:var(--muted); max-width:640px; margin:12px auto 0; font-size:16px; }
+  .verdict { display:inline-block; margin-top:14px; font-family:Oswald,sans-serif; letter-spacing:2px; text-transform:uppercase; font-size:12.5px;
+    padding:4px 12px; border-radius:6px; }
+  .verdict.bad { background:rgba(229,72,77,.15); color:var(--danger); border:1px solid rgba(229,72,77,.45); }
+  .verdict.good { background:rgba(163,199,106,.14); color:var(--win); border:1px solid rgba(163,199,106,.45); }
+  .verdict.mixed { background:rgba(244,163,0,.13); color:var(--accent); border:1px solid rgba(244,163,0,.45); }
+  .meta { font-size:13px; color:var(--muted); margin-top:8px; font-family:Oswald,sans-serif; letter-spacing:1px; text-transform:uppercase; }
+
+  /* scrollytelling */
+  .scrolly { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:40px; position:relative; }
+  .graphic { position:sticky; top:7vh; height:86vh; display:flex; flex-direction:column; justify-content:center; }
+  .gfx-box { position:relative; background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:12px; height:100%; max-height:760px;
+    display:flex; flex-direction:column; box-shadow:0 20px 60px rgba(0,0,0,.45); }
+  .gfx-top { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 4px 8px; min-height:26px; }
+  .gfx-title { font-family:Oswald,sans-serif; text-transform:uppercase; letter-spacing:1px; font-size:13px; color:var(--muted); }
+  .replay-btn { font-family:Oswald,sans-serif; text-transform:uppercase; letter-spacing:1px; font-size:12px; background:var(--panel2); color:var(--text);
+    border:1px solid var(--line); border-radius:999px; padding:4px 12px; cursor:pointer; }
+  .replay-btn:hover { border-color:var(--accent); color:var(--accent); }
+  .gfx-body { position:relative; flex:1; min-height:0; }
+  .gfx-body canvas { position:absolute; inset:0; width:100%; height:100%; }
+  .scrub { position:relative; height:34px; margin:8px 4px 0; cursor:pointer; touch-action:none; }
+  .scrub .rail { position:absolute; left:0; right:0; top:15px; height:4px; background:var(--line); border-radius:2px; }
+  .scrub .win { position:absolute; top:12px; height:10px; background:rgba(244,163,0,.22); border:1px solid rgba(244,163,0,.5); border-radius:4px; }
+  .scrub .head { position:absolute; top:6px; width:2px; height:22px; background:var(--text); border-radius:1px; }
+  .scrub .tk { position:absolute; top:11px; width:2px; height:12px; border-radius:1px; }
+  .scrub .tk.k { top:7px; height:20px; width:3px; }
+  .scrub .lbl { position:absolute; top:24px; font-size:10px; color:var(--muted); transform:translateX(-50%); font-family:Oswald,sans-serif; }
+  .steps { padding:4vh 0 26vh; }
+  .step { min-height:80vh; display:flex; align-items:center; }
+  .step .card { background:rgba(27,26,21,.85); border:1px solid var(--line); border-radius:16px; padding:20px 22px; font-size:16.5px;
+    transition:opacity .45s, transform .45s, border-color .45s; opacity:.32; transform:translateY(10px); backdrop-filter:blur(4px); }
+  .step.active .card { opacity:1; transform:none; border-color:rgba(244,163,0,.45); }
+  .step .card p { margin:0 0 12px; } .step .card p:last-child { margin-bottom:0; }
+  .step .clock { font-family:Oswald,sans-serif; font-size:12px; letter-spacing:2px; color:var(--muted); text-transform:uppercase; display:block; margin-bottom:6px; }
+  .step .card.fix { border-left:4px solid var(--win); }
+  .step.active .card.fix { border-color:rgba(163,199,106,.6); border-left-color:var(--win); }
+  .fix h3 { font-size:15px; letter-spacing:2px; text-transform:uppercase; color:var(--win); margin-bottom:8px; }
+  .fix ul { margin:0 0 10px; padding-left:20px; } .fix li { margin-bottom:6px; }
+  .fix .rule { font-family:Oswald,sans-serif; font-size:19px; line-height:1.3; color:var(--text); border-top:1px solid var(--line); padding-top:10px; margin-top:6px; }
+
+  /* scorecard */
+  .score { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:14px; margin-top:26px; }
+  .sc { background:var(--panel); border:1px solid var(--line); border-top:3px solid var(--danger); border-radius:14px; padding:16px 18px; text-decoration:none; color:var(--text); display:block; transition:transform .2s, border-color .2s; }
+  .sc:hover { transform:translateY(-2px); border-color:var(--accent); }
+  .sc.good { border-top-color:var(--win); } .sc.mixed { border-top-color:var(--accent); }
+  .sc .n { font-family:Oswald,sans-serif; font-size:12px; letter-spacing:2px; color:var(--muted); text-transform:uppercase; }
+  .sc h4 { font-size:18px; text-transform:uppercase; margin:2px 0 6px; }
+  .sc p { font-size:14px; color:#d6d0c3; margin:0; }
+
+  .reveal { opacity:0; transform:translateY(24px); transition:opacity .8s ease, transform .8s ease; }
+  .reveal.in { opacity:1; transform:none; }
+
+  footer { text-align:center; padding:80px 24px 40px; color:var(--muted); font-size:13px; border-top:1px solid var(--line); margin-top:80px; }
+  footer .sign { font-family:Oswald,sans-serif; color:var(--accent); font-size:15px; letter-spacing:.5px; margin-bottom:8px; }
+  .method { text-align:left; max-width:780px; margin:24px auto 0; font-size:13px; }
+  .method li { margin-bottom:6px; }
+
+  @media (max-width:860px) {
+    .scrolly { grid-template-columns:minmax(0,1fr); gap:0; }
+    .graphic { top:48px; height:56vh; z-index:5; }
+    .gfx-box { padding:8px; border-radius:14px; }
+    .steps { padding-top:4vh; }
+    .step { min-height:72vh; }
+    .step .card { background:rgba(27,26,21,.96); font-size:15.5px; }
+    .chap-head { padding-top:80px; }
+    .wrap, .narrow { padding:0 16px; }
+    .legend-card { margin:50px 16px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero h1, .scroll-cue { animation:none; }
+    .reveal { opacity:1; transform:none; transition:none; }
+    .step .card { transition:none; }
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<div id="siteNav">
+  <button id="siteNavBtn" onclick="toggleSiteNav()" title="Navigate">&#9776;</button>
+  <div id="siteNavMenu">
+    <a href="index.html">Home</a>
+    <div class="nav-sep"></div>
+    <a href="stats.html">PUBG Stats</a>
+    <a href="mapanalysis.html">Map Analysis</a>
+    <a href="match.html">Match Analysis</a>
+    <a href="weapons.html">Weapon Stats</a>
+    <a href="records.html">Personal Records</a>
+    <a href="filmroom.html" class="nav-cur">The Film Room</a>
+    <a href="evolution.html">The Evolution</a>
+    <a href="debrief.html">The Debrief</a>
+    <a href="engagements.html">Engagement Report</a>
+    <a href="engagement-stats.html">Engagement Stats</a>
+    <a href="pubg.html">Loadout Planner</a>
+    <a href="armory.html">The Armory</a>
+  </div>
+</div>
+
+<!-- ============================== HERO ============================== -->
+<header class="hero">
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-inner">
+    <div class="kicker">D282 &amp; S821 · Duo FPP · 23 November 2026</div>
+    <h1>The Film Room</h1>
+    <p class="hero-sub">Eight fights from one evening, replayed second by second from the match data.
+      For each one: what happened, what it cost or won, and what to do the next time you're in that exact spot.</p>
+    <div class="tally"><span style="color:var(--danger)">4 mistakes</span><span style="color:var(--accent)">2 mixed</span><span style="color:var(--win)">2 done right</span></div>
+  </div>
+  <div class="scroll-cue">Scroll</div>
+</header>
+
+<div class="legend-card reveal">
+  <h2>How to read the replays</h2>
+  <p class="muted" style="margin:0 0 14px;font-size:14.5px">The map plays the fight as you scroll. Each card plays its part of it; the bar under the map
+    shows the whole clip, and you can drag it to scrub. <b>Replay</b> plays the current card again.</p>
+  <div class="key">
+    <div><svg width="18" height="18"><circle cx="9" cy="9" r="6" fill="#f4a300" stroke="#fff" stroke-width="1.5"/></svg>D282</div>
+    <div><svg width="18" height="18"><circle cx="9" cy="9" r="6" fill="#4a9edd" stroke="#fff" stroke-width="1.5"/></svg>S821</div>
+    <div><svg width="18" height="18"><circle cx="9" cy="9" r="5" fill="#e5484d"/></svg>Enemy you fought (A1, A2 = team A)</div>
+    <div><svg width="18" height="18"><circle cx="9" cy="9" r="5" fill="#b38cff"/></svg>Another team nearby</div>
+    <div><svg width="18" height="18"><line x1="1" y1="9" x2="17" y2="9" stroke="#e5484d" stroke-width="2"/></svg>A hit (thicker = headshot)</div>
+    <div><svg width="18" height="18"><circle cx="9" cy="9" r="6" fill="none" stroke="#fff" stroke-width="2"/></svg>Knocked (hollow)</div>
+    <div><svg width="18" height="18"><rect x="3" y="3" width="12" height="12" rx="2" fill="#4a9edd"/></svg>In a vehicle</div>
+    <div><svg width="18" height="18"><text x="3" y="15" fill="#a3c76a" font-size="17" font-weight="700">+</text></svg>Heal or boost</div>
+    <div><svg width="18" height="18"><circle cx="9" cy="9" r="8" fill="rgba(200,200,200,.45)"/></svg>Smoke (where it was thrown from)</div>
+    <div><svg width="18" height="18"><line x1="1" y1="9" x2="17" y2="9" stroke="#ece7dc" stroke-width="1.5" stroke-dasharray="3 3"/></svg>Distance between you two</div>
+    <div><svg width="18" height="18"><circle cx="9" cy="9" r="7" fill="none" stroke="#a3c76a" stroke-width="2" stroke-dasharray="3 2"/></svg>Coach's note: where to be</div>
+  </div>
+</div>
+
+<!-- ============================== 01 ============================== -->
+<section class="wrap" id="case-gap700">
+  <div class="chap-head reveal"><div class="chap-num">CASE 01</div><h2>700 Metres</h2>
+    <p>S821 fights a duo alone with the Mk12 while D282 is on the other side of the valley.</p>
+    <div class="verdict bad">Mistake</div><div class="meta">Erangel · game 1 · 31st place</div></div>
+  <div class="scrolly" data-chapter="gap700">
+    <div class="graphic"><div class="gfx-box">
+      <div class="gfx-top"><div class="gfx-title" data-hud></div><button class="replay-btn">&#8635; Replay</button></div>
+      <div class="gfx-body"><canvas></canvas></div>
+      <div class="scrub"></div>
+    </div></div>
+    <div class="steps">
+      <div class="step" data-step="0"><div class="card"><span class="clock" data-clock></span>
+        <p><b class="s">S821</b> is on a ridge with the Mk12, trading shots with team <b class="e">A</b> 120 m away.
+          <b class="d">D282</b> is <b>760 m</b> to the east. Follow the dashed line between you.</p>
+      </div></div>
+      <div class="step" data-step="1"><div class="card"><span class="clock" data-clock></span>
+        <p>A2 hits S821 for 20. S821 takes a painkiller and peeks again <b>from the same spot</b>: a 58 headshot on A2, then
+          a <b class="hot">77 headshot back</b> and a frag from A1. Knocked one minute into the fight.</p>
+      </div></div>
+      <div class="step" data-step="2"><div class="card"><span class="clock" data-clock></span>
+        <p>D282 gets into a UAZ, but S821 is finished off before D282 is even halfway. D282 stops 200 m short, in the blue zone.</p>
+      </div></div>
+      <div class="step" data-step="3"><div class="card"><span class="clock" data-clock></span>
+        <p>Then D282 drives up to S821's body. Team A hasn't moved: they're 100 m away, looking at the body.
+          Two Mk12 hits and a headshot through the window.</p>
+      </div></div>
+      <div class="step" data-step="4"><div class="card fix">
+        <h3>In this fight you should</h3>
+        <ul>
+          <li><b class="s">S821:</b> after the first hit, move 20–30 m before peeking again, or break off. You're alone against two,
+            and they know exactly where you are.</li>
+          <li><b class="d">D282:</b> when your teammate dies, the team that did it is still looking at the body. Don't drive up to it: come in from the side, or wait.</li>
+        </ul>
+        <div class="rule">Never more than 100 m apart outside the plane. At 700 m, you're two solo players.</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 02 ============================== -->
+<section class="wrap" id="case-compound">
+  <div class="chap-head reveal"><div class="chap-num">CASE 02</div><h2>The Next House</h2>
+    <p>Two minutes into the game, two other teams are already fighting around you.</p>
+    <div class="verdict bad">Mistake</div><div class="meta">Sanhok · game 2 · 40th place</div></div>
+  <div class="scrolly" data-chapter="compound">
+    <div class="graphic"><div class="gfx-box">
+      <div class="gfx-top"><div class="gfx-title" data-hud></div><button class="replay-btn">&#8635; Replay</button></div>
+      <div class="gfx-body"><canvas></canvas></div>
+      <div class="scrub"></div>
+    </div></div>
+    <div class="steps">
+      <div class="step" data-step="0"><div class="card"><span class="clock" data-clock></span>
+        <p>You're looting different houses, <b>75 m apart</b>. Teams <b class="e">A</b> and <b class="e">B</b> are in the compound with you,
+          already shooting at each other.</p>
+      </div></div>
+      <div class="step" data-step="1"><div class="card"><span class="clock" data-clock></span>
+        <p><b class="d">D282</b> takes team B alone with the UMP: a knock at 21 m, then two kills at 8 m.
+          <b class="good">A great 1-v-2.</b></p>
+      </div></div>
+      <div class="step" data-step="2"><div class="card"><span class="clock" data-clock></span>
+        <p>But team A was in the same fight, 25 m from D282. A frag, then an AUG burst: <b class="hot">knocked 7 seconds after the kills</b>.
+          S821 is 63 m away and can't shoot A in time.</p>
+      </div></div>
+      <div class="step" data-step="3"><div class="card"><span class="clock" data-clock></span>
+        <p>S821 then takes A1 alone at 55 m. Dragunov hit for 56, SLR headshot back. You're both dead before the third minute.</p>
+      </div></div>
+      <div class="step" data-step="4"><div class="card fix">
+        <h3>In this fight you should</h3>
+        <ul>
+          <li>Loot the same house, or the house next door. Inside the green circle, S821 could have shot A1 the moment the frag landed.</li>
+          <li><b class="d">D282:</b> after winning a fight in a busy compound, reload behind a wall first. The shooting tells every team nearby where you are.</li>
+        </ul>
+        <div class="rule">First five minutes: within 30 m of each other. The one who isn't fighting should be able to see the one who is.</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 03 ============================== -->
+<section class="wrap" id="case-cleanup">
+  <div class="chap-head reveal"><div class="chap-num">CASE 03</div><h2>The Clean-Up</h2>
+    <p>A gap that opened in 20 seconds, then the best solo play of the evening.</p>
+    <div class="verdict mixed">Mixed</div><div class="meta">Sanhok · game 4 · 7th place</div></div>
+  <div class="scrolly" data-chapter="cleanup">
+    <div class="graphic"><div class="gfx-box">
+      <div class="gfx-top"><div class="gfx-title" data-hud></div><button class="replay-btn">&#8635; Replay</button></div>
+      <div class="gfx-body"><canvas></canvas></div>
+      <div class="scrub"></div>
+    </div></div>
+    <div class="steps">
+      <div class="step" data-step="0"><div class="card"><span class="clock" data-clock></span>
+        <p><b class="s">S821</b> heads north-west, <b class="d">D282</b> stays put. In 20 seconds the gap goes from 100 m to <b class="hot">230 m</b>.</p>
+      </div></div>
+      <div class="step" data-step="1"><div class="card"><span class="clock" data-clock></span>
+        <p>Team A finds D282 alone. HK416 from 50 m, a 56 headshot in the middle of it: <b class="hot">knocked</b>. S821 is 216 m away.</p>
+      </div></div>
+      <div class="step" data-step="2"><div class="card"><span class="clock" data-clock></span>
+        <p>S821 can't get to D282 in time, and D282 bleeds out. But watch what S821 does next.</p>
+      </div></div>
+      <div class="step" data-step="3"><div class="card"><span class="clock" data-clock></span>
+        <p>S821 doesn't run straight at them. S821 spends almost two minutes circling round, then knocks <b class="e">A1</b> from 73 m with four
+          Mini 14 hits in two seconds.</p>
+      </div></div>
+      <div class="step" data-step="4"><div class="card"><span class="clock" data-clock></span>
+        <p>A2 revives A1. S821 pushes while they're busy: <b class="good">two HK416 headshots on A2 at 18 m</b>, then finishes A1 at 30 m.
+          Two kills, no damage taken.</p>
+      </div></div>
+      <div class="step" data-step="5"><div class="card fix">
+        <h3>In this fight you should</h3>
+        <ul>
+          <li><b class="good">Keep:</b> S821's whole clean-up. Flank instead of rushing, knock from range, push the revive with the close-range gun.</li>
+          <li><b class="hot">Change:</b> the 230 m gap. Moving between compounds, walk together. If one of you has to stop, the other stops too.</li>
+        </ul>
+        <div class="rule">If one of you is knocked and the other is 200 m away, there's no revive. Stay close enough that there is one.</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 04 ============================== -->
+<section class="wrap" id="case-cardoor">
+  <div class="chap-head reveal"><div class="chap-num">CASE 04</div><h2>Shoot The Car</h2>
+    <p>A duo drives straight at you. This one goes almost perfectly.</p>
+    <div class="verdict good">Done right</div><div class="meta">Erangel · game 9 · 4th place</div></div>
+  <div class="scrolly" data-chapter="cardoor">
+    <div class="graphic"><div class="gfx-box">
+      <div class="gfx-top"><div class="gfx-title" data-hud></div><button class="replay-btn">&#8635; Replay</button></div>
+      <div class="gfx-body"><canvas></canvas></div>
+      <div class="scrub"></div>
+    </div></div>
+    <div class="steps">
+      <div class="step" data-step="0"><div class="card"><span class="clock" data-clock></span>
+        <p>A Dacia comes straight at you. You're <b class="good">30 m apart behind the same cover</b>. Nobody runs, nobody jumps into a car.</p>
+      </div></div>
+      <div class="step" data-step="1"><div class="card"><span class="clock" data-clock></span>
+        <p>You both shoot the same car at 55 m. D282's M249 hits the driver twice; S821 finishes him with an HK416 headshot.
+          <b class="good">The driver is knocked before the car stops.</b></p>
+      </div></div>
+      <div class="step" data-step="2"><div class="card"><span class="clock" data-clock></span>
+        <p>The passenger gets out and knocks S821 with two SCAR-L headshots. S821 had stayed in the same window to shoot again.</p>
+      </div></div>
+      <div class="step" data-step="3"><div class="card"><span class="clock" data-clock></span>
+        <p><b class="d">D282</b> throws a smoke, walks through it and kills the passenger at 12 m with the M249. Revive behind the smoke.
+          <b class="good">2 kills, back on your feet in 30 seconds.</b></p>
+      </div></div>
+      <div class="step" data-step="4"><div class="card fix">
+        <h3>Keep doing this</h3>
+        <ul>
+          <li>Wait for the car together, both shoot the same car, smoke before the revive.</li>
+          <li>One thing to change: after the driver is down, the other one is about to get out and look for you. <b class="s">S821</b> should drop behind cover for two seconds, then peek from somewhere else.</li>
+        </ul>
+        <div class="rule">A car coming at you is a gift if you're together: they can't shoot back until they stop.</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 05 ============================== -->
+<section class="wrap" id="case-ram">
+  <div class="chap-head reveal"><div class="chap-num">CASE 05</div><h2>Don't Drive At Him</h2>
+    <p>Four minutes later, same game. One enemy hasn't moved for a minute, 70 m south of you.</p>
+    <div class="verdict bad">Mistake</div><div class="meta">Erangel · game 9 · 4th place</div></div>
+  <div class="scrolly" data-chapter="ram">
+    <div class="graphic"><div class="gfx-box">
+      <div class="gfx-top"><div class="gfx-title" data-hud></div><button class="replay-btn">&#8635; Replay</button></div>
+      <div class="gfx-body"><canvas></canvas></div>
+      <div class="scrub"></div>
+    </div></div>
+    <div class="steps">
+      <div class="step" data-step="0"><div class="card"><span class="clock" data-clock></span>
+        <p>You're together, 18 m apart. <b class="e">A2</b> sits 70 m south of you and doesn't move the whole time. Another team (B) is just behind him.</p>
+      </div></div>
+      <div class="step" data-step="1"><div class="card"><span class="clock" data-clock></span>
+        <p><b class="s">S821</b> takes the UAZ and drives south, <b>straight at him</b>. At 25 m: four HK416 hits through the window.
+          S821 jumps out and is knocked at 37 m.</p>
+      </div></div>
+      <div class="step" data-step="2"><div class="card"><span class="clock" data-clock></span>
+        <p><b class="d">D282</b> hits A2 three times with the Mini 14 from 69 m, from roughly where you both started. 79 damage, none taken.
+          Then three smokes.</p>
+      </div></div>
+      <div class="step" data-step="3"><div class="card"><span class="clock" data-clock></span>
+        <p>But S821 is lying 35 m out in the open, and A2 is still there. No revive: S821 bleeds out.</p>
+      </div></div>
+      <div class="step" data-step="4"><div class="card fix">
+        <h3>In this fight you should</h3>
+        <ul>
+          <li>Fight from where you were. D282's Mini 14 did 79 damage from 69 m without taking a hit. Two rifles on a player who isn't moving win that fight.</li>
+          <li>If you have to rotate past him, drive <b>away</b> from him and round, not at him.</li>
+        </ul>
+        <div class="rule">Use the car to leave a fight, not to start one with a player who's ready for you.</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 06 ============================== -->
+<section class="wrap" id="case-sks">
+  <div class="chap-head reveal"><div class="chap-num">CASE 06</div><h2>One Down, One Watching</h2>
+    <p>The best long-range shooting of the evening, and what the other enemy did straight after.</p>
+    <div class="verdict mixed">Mixed</div><div class="meta">Erangel · game 10 · 4th place</div></div>
+  <div class="scrolly" data-chapter="sks">
+    <div class="graphic"><div class="gfx-box">
+      <div class="gfx-top"><div class="gfx-title" data-hud></div><button class="replay-btn">&#8635; Replay</button></div>
+      <div class="gfx-body"><canvas></canvas></div>
+      <div class="scrub"></div>
+    </div></div>
+    <div class="steps">
+      <div class="step" data-step="0"><div class="card"><span class="clock" data-clock></span>
+        <p><b class="d">D282's SKS</b>: a knock at <b class="good">236 m</b>, and the kill eight seconds later. S821 shoots the same team with the Mini 14 at the same moment. Textbook.</p>
+      </div></div>
+      <div class="step" data-step="1"><div class="card"><span class="clock" data-clock></span>
+        <p>The other player, <b class="e">A1</b>, doesn't run. He moves 25 m to get a new angle on you.</p>
+      </div></div>
+      <div class="step" data-step="2"><div class="card"><span class="clock" data-clock></span>
+        <p>D282 moves 20 m from the spot he shot from, into open ground. Four SLR hits from 185 m: <b class="hot">knocked</b>.</p>
+      </div></div>
+      <div class="step" data-step="3"><div class="card"><span class="clock" data-clock></span>
+        <p>S821 revives in 15 seconds. Then D282 uses five bandages and a painkiller in the same place. A1 has driven off by now,
+          so it costs nothing this time.</p>
+      </div></div>
+      <div class="step" data-step="4"><div class="card fix">
+        <h3>In this fight you should</h3>
+        <ul>
+          <li>After a long-range knock, the teammate who's still standing goes looking for a new angle on you. Stay behind your cover and watch for him, or pull back behind the hill.</li>
+          <li>Don't cross open ground while he's still alive. And heal behind something, not in the open.</li>
+        </ul>
+        <div class="rule">The fight isn't over when you get the kill. It's over when the whole team is down.</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 07 ============================== -->
+<section class="wrap" id="case-exitcar">
+  <div class="chap-head reveal"><div class="chap-num">CASE 07</div><h2>The Car Door</h2>
+    <p>Three good decisions in a row, then one door opened too early.</p>
+    <div class="verdict mixed">Mixed</div><div class="meta">Erangel · game 10 · 4th place</div></div>
+  <div class="scrolly" data-chapter="exitcar">
+    <div class="graphic"><div class="gfx-box">
+      <div class="gfx-top"><div class="gfx-title" data-hud></div><button class="replay-btn">&#8635; Replay</button></div>
+      <div class="gfx-body"><canvas></canvas></div>
+      <div class="scrub"></div>
+    </div></div>
+    <div class="steps">
+      <div class="step" data-step="0"><div class="card"><span class="clock" data-clock></span>
+        <p>You're standing 5 m apart in a compound. Team <b class="e">A</b> has crept up to 37 m. MP5K: 45 to D282's head, and S821 is knocked.</p>
+      </div></div>
+      <div class="step" data-step="1"><div class="card"><span class="clock" data-clock></span>
+        <p><b class="d">D282</b> throws three smokes and revives S821 behind them. <b class="good">Exactly right.</b></p>
+      </div></div>
+      <div class="step" data-step="2"><div class="card"><span class="clock" data-clock></span>
+        <p>Into the Dacia, then out right next to team A: in four seconds S821 knocks one with the HK416 and D282 kills the other with the AK.
+          S821 is knocked again, but <b class="good">the fight is won</b>.</p>
+      </div></div>
+      <div class="step" data-step="3"><div class="card"><span class="clock" data-clock></span>
+        <p>Revive, back in the car. D282 has <b class="hot">25 HP</b>, S821 has <b class="hot">10</b>. You drive 150 m north-east, to
+          where team <b class="e">C</b> parked their car a few seconds earlier, and get out.</p>
+      </div></div>
+      <div class="step" data-step="4"><div class="card"><span class="clock" data-clock></span>
+        <p>3.6 seconds after the door opens: a Dragunov from team C at 81 m. D282 is knocked and killed 6 seconds later.</p>
+      </div></div>
+      <div class="step" data-step="5"><div class="card fix">
+        <h3>In this fight you should</h3>
+        <ul>
+          <li><b class="good">Keep:</b> the smokes before the revive, and using the car as cover to finish team A.</li>
+          <li><b class="hot">Change:</b> heal before you get out. A passenger can use meds in the car, and the driver can keep driving until you're both healed.</li>
+          <li>Never stop next to a car that just stopped. Its team is right there.</li>
+        </ul>
+        <div class="rule">Don't get out of a car on under 75 HP.</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 08 ============================== -->
+<section class="wrap" id="case-lowground">
+  <div class="chap-head reveal"><div class="chap-num">CASE 08</div><h2>The Hill</h2>
+    <p>Final six teams, Sanhok. Four minutes that decided 3rd place.</p>
+    <div class="verdict bad">Mistake</div><div class="meta">Sanhok · game 3 · 3rd place</div></div>
+  <div class="scrolly" data-chapter="lowground">
+    <div class="graphic"><div class="gfx-box">
+      <div class="gfx-top"><div class="gfx-title" data-hud></div><button class="replay-btn">&#8635; Replay</button></div>
+      <div class="gfx-body"><canvas></canvas></div>
+      <div class="scrub"></div>
+    </div></div>
+    <div class="steps">
+      <div class="step" data-step="0"><div class="card"><span class="clock" data-clock></span>
+        <p><b class="s">S821</b> knocks a player from team <b class="e">E</b> at <b class="good">171 m</b> with the Mini 14. A great shot.</p>
+      </div></div>
+      <div class="step" data-step="1"><div class="card"><span class="clock" data-clock></span>
+        <p>E revives him. Then you walk north, <b>up towards team E</b>, who are on the hill about 23 m above you.</p>
+      </div></div>
+      <div class="step" data-step="2"><div class="card"><span class="clock" data-clock></span>
+        <p>A Kar98k from the hill: 62 to D282 at 112 m. <b class="hot">D282 heals where he stands.</b> 25 seconds later the same rifle knocks S821 at 99 m.</p>
+      </div></div>
+      <div class="step" data-step="3"><div class="card"><span class="clock" data-clock></span>
+        <p>D282 smokes and revives. You're lucky: <b class="e">B1</b>, a player with an MP5K, wipes team E right next to you.</p>
+      </div></div>
+      <div class="step" data-step="4"><div class="card"><span class="clock" data-clock></span>
+        <p>Moving west, D282 takes a Mk12 headshot from team <b class="e">D</b> at 90 m, drops to 10 HP, and then
+          <b class="hot">heals six times in a row while D keeps hitting him</b> from 45–80 m. S821 throws three smokes.</p>
+      </div></div>
+      <div class="step" data-step="5"><div class="card"><span class="clock" data-clock></span>
+        <p>B1, who has just wiped two teams, comes for you: a frag on S821, MP5K at 20 m, then D282. D282's HK416 hits him for 92, not quite enough. 3rd place.</p>
+      </div></div>
+      <div class="step" data-step="6"><div class="card fix">
+        <h3>In this fight you should</h3>
+        <ul>
+          <li>After the long-range knock, don't walk up to that team. They're above you and you're in the open. Hold where you are, or go round the hill.</li>
+          <li><b class="d">D282:</b> after a hit, get out of the line of fire before you heal. One bandage behind cover is worth more than six in the open.</li>
+          <li>When a third party wipes a team next to you, you're next. Smoke, move, and aim where he'll come from.</li>
+        </ul>
+        <div class="rule">Heal behind cover, never where you were hit.</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== SCORECARD ============================== -->
+<section class="wrap">
+  <div class="chap-head reveal"><div class="chap-num">THE RULES</div><h2>Eight Fights, Eight Rules</h2>
+    <p>One line from each fight. Tap a card to see that replay again.</p></div>
+  <div class="score" id="score"></div>
+</section>
+
+<footer>
+  <div class="sign">8 fights from 10 games · Monday 23 November 2026</div>
+  Replays are built by <code>filmroom_extract.py</code> from the raw match data and stored in <code>stats-data/filmroom.json</code>.
+  The text was written by hand after reading each fight.
+  <ul class="method">
+    <li><b>Positions:</b> every event that carries a player's location (position pings every 10 s, plus every shot, hit, heal and throw),
+      joined up in straight lines. Between events the path is an estimate, so players can seem to cut corners or pass through walls.</li>
+    <li><b>Hits, knocks, kills, revives, heals</b> are exact, to the tenth of a second.</li>
+    <li><b>Throwables</b> are drawn where they were thrown from. The data doesn't say where they landed.</li>
+    <li><b>Enemies</b> are labelled by team (A, B, …) and number, not by name. Red = a team that hit you or that you hit in this clip;
+      purple = other players inside the frame.</li>
+    <li><b>Game clock</b> = the clock on <a href="match.html">Match Analysis</a>, from the start of the match.</li>
+  </ul>
+</footer>
+
+<script>
+function toggleSiteNav(){document.getElementById('siteNavMenu').classList.toggle('open');}
+document.addEventListener('click',e=>{if(!document.getElementById('siteNav').contains(e.target))document.getElementById('siteNavMenu').classList.remove('open');});
+
+const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COL = {D282:'#f4a300', S821:'#4a9edd', enemy:'#e5484d', third:'#b38cff', good:'#a3c76a', ink:'#ece7dc'};
+const $ = id => document.getElementById(id);
+const alpha = (hex, a) => { const n=parseInt(hex.slice(1),16); return `rgba(${n>>16},${(n>>8)&255},${n&255},${a})`; };
+const mmss = s => { s = Math.max(0, Math.round(s)); return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`; };
+
+/* Annotations per step. Positions are tied to a player at a moment of the clip:
+   ring {at:[label,t], r:metres, text, tone}   arrow {from:[label,t], to:[label,t], text}   pin {at:[label,t], text, tone} */
+const STEPS = {
+  gap700: [
+    {a:0,b:40, ann:[{pin:['S821',30],text:'Mk12, 120 m from team A'}]},
+    {a:38,b:70, ann:[{ring:['S821',50],r:14,text:'three peeks from this spot',tone:'bad'}]},
+    {a:68,b:118, ann:[]},
+    {a:118,b:160, ann:[{ring:['A1',145],r:22,text:'team A never left',tone:'bad'}]},
+    {a:0,b:160, fix:true, ann:[{ring:['S821',30],r:100,text:'D282 should be inside here',tone:'good'}]},
+  ],
+  compound: [
+    {a:0,b:20, ann:[]},
+    {a:18,b:52, ann:[{pin:['D282',50],text:'2 kills, UMP45',tone:'good'}]},
+    {a:50,b:72, ann:[{ring:['D282',56],r:25,text:'S821 should be inside this circle',tone:'good'}]},
+    {a:70,b:100, ann:[]},
+    {a:0,b:100, fix:true, ann:[{ring:['D282',40],r:30,text:'loot inside 30 m',tone:'good'}]},
+  ],
+  cleanup: [
+    {a:0,b:28, ann:[]},
+    {a:24,b:42, ann:[{ring:['D282',31],r:20,text:'knocked alone',tone:'bad'}]},
+    {a:40,b:136, ann:[]},
+    {a:134,b:176, ann:[{pin:['S821',170],text:'4 hits in 2 s at 73 m',tone:'good'}]},
+    {a:174,b:245, ann:[{pin:['S821',224],text:'pushes the revive',tone:'good'}]},
+    {a:0,b:245, fix:true, ann:[{arrow:[['S821',20],['D282',20]],text:'stay together'}]},
+  ],
+  cardoor: [
+    {a:0,b:7, ann:[]},
+    {a:5,b:12, ann:[{pin:['A1',11],text:'driver knocked',tone:'good'}]},
+    {a:11,b:20, ann:[{pin:['S821',15],text:'same window twice',tone:'bad'}]},
+    {a:20,b:45, ann:[{pin:['D282',28],text:'smoke, push, kill',tone:'good'}]},
+    {a:0,b:65, fix:true, ann:[]},
+  ],
+  ram: [
+    {a:0,b:12, ann:[{ring:['A2',5],r:10,text:"A2: hasn't moved",tone:'bad'}]},
+    {a:8,b:30, ann:[{arrow:[['S821',10],['A2',20]],text:'straight at him',tone:'bad'}]},
+    {a:27,b:40, ann:[{pin:['D282',29],text:'79 dmg from 69 m',tone:'good'}]},
+    {a:38,b:60, ann:[]},
+    {a:0,b:60, fix:true, ann:[{ring:['D282',5],r:16,text:'fight from here, both rifles',tone:'good'}]},
+  ],
+  sks: [
+    {a:0,b:25, ann:[{pin:['D282',16],text:'SKS knock at 236 m',tone:'good'}]},
+    {a:24,b:44, ann:[{ring:['A1',42],r:12,text:'A1 moves for a new angle',tone:'bad'}]},
+    {a:40,b:50, ann:[{arrow:[['D282',40],['D282',47]],text:'into the open',tone:'bad'}]},
+    {a:48,b:95, ann:[]},
+    {a:0,b:95, fix:true, ann:[{ring:['D282',10],r:10,text:'stay behind this cover',tone:'good'}]},
+  ],
+  exitcar: [
+    {a:0,b:14, ann:[{pin:['A1',11],text:'MP5K from 37 m',tone:'bad'}]},
+    {a:12,b:42, ann:[{pin:['D282',24],text:'3 smokes, revive',tone:'good'}]},
+    {a:40,b:78, ann:[{pin:['D282',76],text:'2 kills in 4 s',tone:'good'}]},
+    {a:76,b:105, ann:[{ring:['C1',100],r:20,text:'team C parked here',tone:'bad'}]},
+    {a:102,b:122, ann:[{pin:['D282',104],text:'out at 25 HP',tone:'bad'}]},
+    {a:0,b:122, fix:true, ann:[{pin:['D282',95],text:'heal in the car',tone:'good'}]},
+  ],
+  lowground: [
+    {a:0,b:20, ann:[{pin:['S821',10],text:'knock at 171 m',tone:'good'}]},
+    {a:18,b:74, ann:[{ring:['E1',45],r:25,text:'team E: on the hill',tone:'bad'}]},
+    {a:72,b:102, ann:[{ring:['D282',84],r:10,text:'heals where he was hit',tone:'bad'}]},
+    {a:100,b:150, ann:[{pin:['B1',125],text:'third party wipes E',tone:'bad'}]},
+    {a:148,b:206, ann:[{ring:['D282',195],r:10,text:'six heals, still in sight',tone:'bad'}]},
+    {a:204,b:230, ann:[{pin:['B1',219],text:'B1 comes for you',tone:'bad'}]},
+    {a:0,b:230, fix:true, ann:[{ring:['E1',45],r:25,text:'stay off this hill',tone:'good'},{ring:['D282',80],r:12,text:'heal behind cover',tone:'good'}]},
+  ],
+};
+const RULES = {
+  gap700:   ['bad',  '700 Metres',            'Never more than 100 m apart. At 700 m you\'re two solo players.'],
+  compound: ['bad',  'The Next House',        'First five minutes: loot within 30 m, so one of you can shoot back straight away when the other is fighting.'],
+  cleanup:  ['mixed','The Clean-Up',          'Flank, knock from range, push the revive. And don\'t let the gap open in the first place.'],
+  cardoor:  ['good', 'Shoot The Car',         'A car driving at you is a gift: wait together, shoot the same car, smoke before you revive.'],
+  ram:      ['bad',  'Don\'t Drive At Him',   'Use the car to leave a fight, not to start one with a player who\'s waiting for you.'],
+  sks:      ['mixed','One Down, One Watching','After a knock, the other player is looking for a new angle. Stay in cover until the whole team is down.'],
+  exitcar:  ['mixed','The Car Door',          'Heal in the car, and get out with 75 HP or more. Never stop where another car just stopped.'],
+  lowground:['bad',  'The Hill',              'Don\'t walk uphill into a team, and heal behind cover, never where you were hit.'],
+};
+
+/* ---------------- reveal + progress ---------------- */
+const VIS = [];
+function onVisible(el, fn, frac=.9) { VIS.push({el, fn, frac, done:false}); }
+document.querySelectorAll('.reveal').forEach(el => onVisible(el, () => el.classList.add('in'), .92));
+window.addEventListener('scroll', () => {
+  const h = document.documentElement; $('progress').style.width = (h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+}, {passive:true});
+
+const CHAPTERS = {};
+function initScrolly() {
+  const groups = [...document.querySelectorAll('.scrolly')].map(sc => ({name:sc.dataset.chapter, steps:[...sc.querySelectorAll('.step')]}));
+  let tmr = null;
+  function check() {
+    tmr = null;
+    const mid = window.innerHeight * 0.55;
+    VIS.forEach(v => { if (!v.done && v.el.getBoundingClientRect().top < window.innerHeight * v.frac) { v.done = true; v.fn(); } });
+    groups.forEach(({name, steps}) => {
+      const hit = steps.find(s => { const r = s.getBoundingClientRect(); return r.top <= mid && r.bottom >= mid; });
+      if (!hit) return;
+      steps.forEach(s => s.classList.toggle('active', s===hit));
+      const i = +hit.dataset.step;
+      if (CHAPTERS[name] && CHAPTERS[name].cur !== i) { CHAPTERS[name].cur = i; CHAPTERS[name].go(i); }
+    });
+  }
+  const queue = () => { if (!tmr) tmr = setTimeout(check, 40); };
+  window.addEventListener('scroll', queue, {passive:true});
+  window.addEventListener('resize', queue);
+  check();
+}
+
+function fitCanvas(cv) {
+  const r = cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio||1, 2);
+  const W = Math.max(1, Math.round(r.width*dpr)), H = Math.max(1, Math.round(r.height*dpr));
+  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  const ctx = cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0); return {ctx, w:r.width, h:r.height};
+}
+
+/* ---------------- replay engine ---------------- */
+function prepCase(c) {
+  const byLabel = {};
+  c.tracks.forEach(tr => {
+    tr.col = tr.us ? COL[tr.label] : (tr.fought ? COL.enemy : COL.third);
+    tr.death = null;
+    byLabel[tr.label] = tr;
+  });
+  c.events.forEach(e => { if (e.k==='kill' && byLabel[e.v] && byLabel[e.v].death==null) byLabel[e.v].death = e.t; });
+  c.byLabel = byLabel;
+  return c;
+}
+// position + state of a track at time t (linear between pings)
+function stateAt(tr, t) {
+  const p = tr.pts; if (!p.length) return null;
+  if (t <= p[0][0]) return {x:p[0][1], y:p[0][2], hp:p[0][3], veh:p[0][4], dbno:p[0][5], age:p[0][0]-t};
+  let lo = 0, hi = p.length-1;
+  if (t >= p[hi][0]) return {x:p[hi][1], y:p[hi][2], hp:p[hi][3], veh:p[hi][4], dbno:p[hi][5], age:t-p[hi][0]};
+  while (hi-lo > 1) { const m = (lo+hi)>>1; if (p[m][0] <= t) lo = m; else hi = m; }
+  const A = p[lo], B = p[hi], f = (t-A[0])/((B[0]-A[0])||1);
+  return {x:A[1]+(B[1]-A[1])*f, y:A[2]+(B[2]-A[2])*f, hp:A[3], veh:A[4], dbno:A[5], age:Math.min(t-A[0], B[0]-t)};
+}
+
+class Replay {
+  constructor(sec, c) {
+    this.c = c; this.cv = sec.querySelector('canvas'); this.hud = sec.querySelector('[data-hud]'); this.scrubEl = sec.querySelector('.scrub');
+    this.steps = STEPS[c.key]; this.t = 0; this.step = this.steps[0]; this.raf = null;
+    this.img = new Image(); this.img.src = `map-images/film/${c.key}.jpg`; this.img.onload = () => this.draw();
+    sec.querySelector('.replay-btn').addEventListener('click', () => this.play(this.step));
+    sec.querySelectorAll('.step').forEach((el, i) => { const ck = el.querySelector('[data-clock]'); if (ck) { const s = this.steps[i]; ck.textContent = `Game clock ${mmss(c.g0+s.a)} – ${mmss(c.g0+s.b)}`; } });
+    this.buildScrub();
+    window.addEventListener('resize', () => this.draw());
+  }
+  buildScrub() {
+    const c = this.c, S = this.scrubEl, D = c.dur;
+    let h = '<div class="rail"></div><div class="win"></div>';
+    c.events.forEach(e => {
+      if (e.k==='hit') { const ours = e.a==='D282'||e.a==='S821'; const onUs = e.v==='D282'||e.v==='S821'; if (!ours && !onUs) return;
+        h += `<div class="tk" style="left:${e.t/D*100}%;background:${ours?COL[e.a]:COL.enemy};opacity:.55"></div>`; }
+      if (e.k==='knock' || e.k==='kill') { const onUs = e.v==='D282'||e.v==='S821';
+        h += `<div class="tk k" style="left:${e.t/D*100}%;background:${onUs?COL.enemy:COL.good}"></div>`; }
+    });
+    for (let s = 0; s <= D; s += D > 150 ? 60 : 30) h += `<div class="lbl" style="left:${s/D*100}%">${mmss(c.g0+s)}</div>`;
+    h += '<div class="head"></div>';
+    S.innerHTML = h; this.winEl = S.querySelector('.win'); this.headEl = S.querySelector('.head');
+    const seek = ev => { const r = S.getBoundingClientRect(); const x = (ev.touches?ev.touches[0].clientX:ev.clientX) - r.left;
+      this.stop(); this.t = Math.max(0, Math.min(D, x/r.width*D)); this.draw(); };
+    let drag = false;
+    S.addEventListener('pointerdown', e => { drag = true; S.setPointerCapture(e.pointerId); seek(e); });
+    S.addEventListener('pointermove', e => { if (drag) seek(e); });
+    S.addEventListener('pointerup', () => { drag = false; });
+  }
+  stop() { if (this.raf) cancelAnimationFrame(this.raf); this.raf = null; }
+  // camera for a step: everyone who matters in [a,b] plus the coach's notes, padded
+  viewFor(step) {
+    const c = this.c, xs = [], ys = [];
+    c.tracks.forEach(tr => {
+      if (!tr.us && !tr.fought) return;
+      if (tr.death!=null && tr.death < step.a - 2) return;
+      tr.pts.forEach(p => { if (p[0] >= step.a && p[0] <= step.b) { xs.push(p[1]); ys.push(p[2]); } });
+      const s = stateAt(tr, step.a); if (s && s.age < 15) { xs.push(s.x); ys.push(s.y); }
+    });
+    (step.ann||[]).forEach(a => { const ref = a.ring || a.pin; const ps = ref ? [ref] : a.arrow || [];
+      ps.forEach(([l,tt]) => { const tr = c.byLabel[l]; const s = tr && stateAt(tr, tt); if (s) { const r = a.r||0; xs.push(s.x-r, s.x+r); ys.push(s.y-r, s.y+r); } }); });
+    if (!xs.length) return {cx:c.size_m/2, cy:c.size_m/2, half:c.size_m/2};
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    let half = Math.max(x1-x0, y1-y0)/2*1.2 + 18; half = Math.max(55, Math.min(c.size_m/2, half));
+    const cl = v => Math.max(half, Math.min(c.size_m-half, v));
+    return {cx:cl((x0+x1)/2), cy:cl((y0+y1)/2), half};
+  }
+  play(step) {
+    this.stop(); this.step = step;
+    const D = this.c.dur;
+    this.winEl.style.left = (step.a/D*100)+'%'; this.winEl.style.width = ((step.b-step.a)/D*100)+'%';
+    const v0 = this.view || this.viewFor(step), v1 = this.viewFor(step);
+    if (REDUCED) { this.view = v1; this.t = step.b; this.draw(); return; }
+    const len = step.b - step.a, ms = Math.max(2600, Math.min(step.fix ? 12000 : 9000, len/ (len > 60 ? 12 : 6) * 1000));
+    const t0 = performance.now();
+    const tick = now => {
+      const f = Math.min(1, (now-t0)/ms), z = Math.min(1, (now-t0)/700), e = 1-Math.pow(1-z,3);
+      this.view = {cx:v0.cx+(v1.cx-v0.cx)*e, cy:v0.cy+(v1.cy-v0.cy)*e, half:v0.half+(v1.half-v0.half)*e};
+      this.t = step.a + (step.b-step.a)*f; this.draw();
+      if (f < 1) this.raf = requestAnimationFrame(tick); else this.raf = null; };
+    this.raf = requestAnimationFrame(tick);
+  }
+  draw() {
+    const c = this.c, t = this.t;
+    if (!this.view) this.view = this.viewFor(this.step);
+    const V = this.view;
+    const {ctx, w, h} = fitCanvas(this.cv);
+    const size = Math.min(w, h), ox = (w-size)/2, oy = (h-size)/2, k = size/(2*V.half);
+    const X = x => ox + (x - (V.cx - V.half))*k, Y = y => oy + (y - (V.cy - V.half))*k;
+    ctx.clearRect(0,0,w,h);
+    ctx.save(); ctx.beginPath(); ctx.roundRect ? ctx.roundRect(ox,oy,size,size,10) : ctx.rect(ox,oy,size,size); ctx.clip();
+    if (this.img.complete && this.img.naturalWidth) { const q = this.img.naturalWidth / c.size_m;
+      ctx.drawImage(this.img, (V.cx-V.half)*q, (V.cy-V.half)*q, 2*V.half*q, 2*V.half*q, ox, oy, size, size); }
+    else { ctx.fillStyle='#1b1a15'; ctx.fillRect(ox,oy,size,size); }
+    ctx.fillStyle = 'rgba(14,13,10,.32)'; ctx.fillRect(ox,oy,size,size);
+    // scale bar
+    const nice = [10,20,25,50,100,200,250,500].find(v => v*k > size*0.14) || 500;
+    ctx.fillStyle = 'rgba(14,13,10,.7)'; ctx.fillRect(ox+size-nice*k-24, oy+size-30, nice*k+16, 22);
+    ctx.strokeStyle = COL.ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ox+size-nice*k-16, oy+size-14); ctx.lineTo(ox+size-16, oy+size-14); ctx.stroke();
+    ctx.fillStyle = COL.ink; ctx.font = '11px system-ui'; ctx.textAlign = 'center'; ctx.fillText(`${nice} m`, ox+size-16-nice*k/2, oy+size-18);
+
+    // throwables
+    c.events.forEach(e => {
+      if (e.k!=='throw' || e.t > t || !e.ap) return;
+      const age = t - e.t;
+      if (e.w==='smoke' && age < 45) { const r = Math.min(1, age/3)*9*k + 3; ctx.fillStyle = `rgba(205,205,200,${0.42*(age>38?(45-age)/7:1)})`; ctx.beginPath(); ctx.arc(X(e.ap[0]),Y(e.ap[1]),r,0,7); ctx.fill(); }
+      else if (e.w==='molotov' && age < 12) { ctx.fillStyle = `rgba(242,122,58,${0.35*(1-age/12)})`; ctx.beginPath(); ctx.arc(X(e.ap[0]),Y(e.ap[1]),Math.max(5,5*k),0,7); ctx.fill(); }
+      else if ((e.w==='frag'||e.w==='m79'||e.w==='flash') && age < 2.5) { ctx.strokeStyle = `rgba(242,122,58,${1-age/2.5})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(X(e.ap[0]),Y(e.ap[1]),4+age*8,0,7); ctx.stroke();
+        ctx.fillStyle = `rgba(242,122,58,${1-age/2.5})`; ctx.font = '600 10px Oswald,system-ui'; ctx.textAlign='center'; ctx.fillText(e.w==='m79'?'M79':e.w, X(e.ap[0]), Y(e.ap[1])-10-age*8); }
+    });
+    // trails
+    c.tracks.forEach(tr => {
+      const from = Math.max(0, t-(tr.us?40:20)), pts = tr.pts.filter(p => p[0] >= from && p[0] <= t);
+      const cur = stateAt(tr, t); if (!cur || cur.age > 25 && !tr.us) return;
+      if (tr.death!=null && t > tr.death + 2) return;
+      ctx.strokeStyle = alpha(tr.col, tr.us ? .7 : .45); ctx.lineWidth = tr.us ? 2.2 : 1.5; ctx.lineJoin = 'round';
+      ctx.beginPath(); pts.forEach((p,i) => i ? ctx.lineTo(X(p[1]),Y(p[2])) : ctx.moveTo(X(p[1]),Y(p[2]))); ctx.lineTo(X(cur.x),Y(cur.y)); ctx.stroke();
+    });
+    // distance between us
+    const D = c.byLabel.D282 && stateAt(c.byLabel.D282, t), S = c.byLabel.S821 && stateAt(c.byLabel.S821, t);
+    const alive = l => c.byLabel[l] && (c.byLabel[l].death==null || t < c.byLabel[l].death);
+    if (D && S && alive('D282') && alive('S821')) {
+      const dist = Math.hypot(D.x-S.x, D.y-S.y);
+      ctx.setLineDash([5,5]); ctx.strokeStyle = dist > 100 ? 'rgba(229,72,77,.85)' : dist > 50 ? 'rgba(244,163,0,.8)' : 'rgba(236,231,220,.65)'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(X(D.x),Y(D.y)); ctx.lineTo(X(S.x),Y(S.y)); ctx.stroke(); ctx.setLineDash([]);
+      if (dist > 12) { const mx = (X(D.x)+X(S.x))/2, my = (Y(D.y)+Y(S.y))/2; const txt = `${Math.round(dist)} m`;
+        ctx.font = '600 12px Oswald,system-ui'; const tw = ctx.measureText(txt).width + 10;
+        ctx.fillStyle = 'rgba(14,13,10,.85)'; ctx.fillRect(mx-tw/2, my-9, tw, 18); ctx.fillStyle = dist > 100 ? '#ff7b7f' : dist > 50 ? COL.D282 : COL.ink; ctx.textAlign='center'; ctx.fillText(txt, mx, my+4); }
+    }
+    // hits
+    c.events.forEach(e => {
+      if (e.k!=='hit' || e.t > t || t - e.t > 0.9 || !e.ap || !e.vp) return;
+      const f = 1 - (t-e.t)/0.9, ours = e.a==='D282'||e.a==='S821';
+      const tr = c.byLabel[e.a]; const col = ours ? COL[e.a] : (tr && !tr.fought ? COL.third : COL.enemy);
+      ctx.strokeStyle = alpha(col, .9*f); ctx.lineWidth = e.hs ? 3.2 : 1.6;
+      ctx.beginPath(); ctx.moveTo(X(e.ap[0]),Y(e.ap[1])); ctx.lineTo(X(e.vp[0]),Y(e.vp[1])); ctx.stroke();
+      ctx.fillStyle = alpha(col, f); ctx.beginPath(); ctx.arc(X(e.vp[0]),Y(e.vp[1]), e.hs?5:3.5, 0, 7); ctx.fill();
+      if (e.d >= 20) { ctx.font = `600 ${e.hs?13:11}px Oswald,system-ui`; ctx.textAlign='center'; ctx.fillStyle = alpha(col, f);
+        ctx.fillText(`${e.d}${e.hs?' HS':''}`, X(e.vp[0]), Y(e.vp[1]) - 10 - (1-f)*10); }
+    });
+    // knocks / kills / revives
+    c.events.forEach(e => {
+      if (!['knock','kill','revive'].includes(e.k) || e.t > t || t - e.t > 2.2 || !e.vp) return;
+      const f = (t-e.t)/2.2, col = e.k==='revive' ? COL.good : (e.v==='D282'||e.v==='S821') ? COL.enemy : '#ffffff';
+      ctx.strokeStyle = alpha(col, 1-f); ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(X(e.vp[0]),Y(e.vp[1]), 8+f*26, 0, 7); ctx.stroke();
+      ctx.font = '700 12px Oswald,system-ui'; ctx.textAlign='center'; ctx.fillStyle = alpha(col, 1-f*.7);
+      ctx.fillText(e.k==='knock'?'KNOCK':e.k==='kill'?'KILL':'REVIVE', X(e.vp[0]), Y(e.vp[1]) + 26 + f*6);
+    });
+    // heals
+    c.events.forEach(e => {
+      if (e.k!=='heal' || e.t > t || t - e.t > 2 || !e.ap) return;
+      const f = (t-e.t)/2; ctx.fillStyle = alpha(COL.good, 1-f); ctx.font = '700 18px system-ui'; ctx.textAlign='center';
+      ctx.fillText('+', X(e.ap[0])+12, Y(e.ap[1]) - 6 - f*14);
+    });
+    // players
+    const order = [...c.tracks].sort((a,b) => (a.us?1:0)-(b.us?1:0));
+    order.forEach(tr => {
+      const s = stateAt(tr, t); if (!s) return;
+      if (!tr.us && s.age > 25) return;
+      const x = X(s.x), y = Y(s.y);
+      if (tr.death!=null && t >= tr.death) {
+        ctx.strokeStyle = 'rgba(160,150,130,.8)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x-5,y-5); ctx.lineTo(x+5,y+5); ctx.moveTo(x+5,y-5); ctx.lineTo(x-5,y+5); ctx.stroke();
+        if (tr.us) { ctx.fillStyle = 'rgba(160,150,130,.9)'; ctx.font = '600 11px Oswald,system-ui'; ctx.textAlign='center'; ctx.fillText(tr.label, x, y-10); }
+        return;
+      }
+      const r = tr.us ? 7 : 5.5;
+      if (tr.us) { const g = ctx.createRadialGradient(x,y,0,x,y,22); g.addColorStop(0, alpha(tr.col,.45)); g.addColorStop(1, alpha(tr.col,0)); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x,y,22,0,7); ctx.fill(); }
+      if (s.dbno) { ctx.strokeStyle = tr.col; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.stroke(); }
+      else if (s.veh) { ctx.fillStyle = tr.col; ctx.strokeStyle = '#fff'; ctx.lineWidth = tr.us?1.5:0; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x-r,y-r,2*r,2*r,2) : ctx.rect(x-r,y-r,2*r,2*r); ctx.fill(); if (tr.us) ctx.stroke(); }
+      else { ctx.fillStyle = tr.col; ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fill(); if (tr.us) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke(); } }
+      ctx.font = `${tr.us?600:500} ${tr.us?12:10.5}px Oswald,system-ui`; ctx.textAlign='center';
+      ctx.fillStyle = 'rgba(14,13,10,.75)'; const lw = ctx.measureText(tr.label).width + 8; ctx.fillRect(x-lw/2, y-r-17, lw, 14);
+      ctx.fillStyle = tr.us ? tr.col : alpha(tr.col, .95); ctx.fillText(tr.label, x, y-r-6);
+    });
+    // coach annotations
+    const at = ([l, tt]) => { const tr = c.byLabel[l]; return tr ? stateAt(tr, tt) : null; };
+    const prog = Math.min(1, Math.max(0, (t - this.step.a) / Math.max(1, (this.step.b - this.step.a)*0.25)));
+    (this.step.ann||[]).forEach(a => {
+      const tone = a.tone==='good' ? COL.good : a.tone==='bad' ? '#ff7b7f' : COL.ink;
+      ctx.globalAlpha = REDUCED ? 1 : Math.max(.15, prog);
+      if (a.ring) { const p = at(a.ring); if (!p) return; const x = X(p.x), y = Y(p.y), r = Math.max(14, a.r*k);
+        ctx.setLineDash([6,4]); ctx.strokeStyle = tone; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.stroke(); ctx.setLineDash([]);
+        this.tag(ctx, a.text, x, y - r - 8, tone, w); }
+      if (a.pin) { const p = at(a.pin); if (!p) return; const x = X(p.x), y = Y(p.y);
+        ctx.strokeStyle = tone; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x,y-10); ctx.lineTo(x+18,y-34); ctx.stroke();
+        this.tag(ctx, a.text, x+18, y-40, tone, w); }
+      if (a.arrow) { const p = at(a.arrow[0]), q = at(a.arrow[1]); if (!p||!q) return;
+        const x1 = X(p.x), y1 = Y(p.y), x2 = X(q.x), y2 = Y(q.y), ang = Math.atan2(y2-y1, x2-x1);
+        ctx.setLineDash([8,5]); ctx.strokeStyle = tone; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = tone; ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(x2-12*Math.cos(ang-.45), y2-12*Math.sin(ang-.45)); ctx.lineTo(x2-12*Math.cos(ang+.45), y2-12*Math.sin(ang+.45)); ctx.fill();
+        this.tag(ctx, a.text, (x1+x2)/2, (y1+y2)/2 - 12, tone, w); }
+      ctx.globalAlpha = 1;
+    });
+    ctx.restore();
+    // HUD + scrub head
+    const hp = l => { const tr = c.byLabel[l]; if (!tr) return ''; if (tr.death!=null && t >= tr.death) return `<b style="color:${COL[l]}">${l}</b> dead`;
+      const s = stateAt(tr, t); if (!s) return ''; return `<b style="color:${COL[l]}">${l}</b> ${s.dbno ? '<span style="color:#ff7b7f">knocked</span>' : Math.round(s.hp)+' HP'}`; };
+    this.hud.innerHTML = `${c.map} · ${mmss(c.g0+t)} &nbsp; ${hp('D282')} &nbsp; ${hp('S821')}`;
+    this.headEl.style.left = (t/c.dur*100)+'%';
+  }
+  tag(ctx, text, x, y, col, w) {
+    ctx.font = '600 12px Oswald,system-ui'; const tw = ctx.measureText(text).width + 12;
+    const cx = Math.max(tw/2+4, Math.min(w - tw/2 - 4, x)), cy = Math.max(14, y);
+    ctx.fillStyle = 'rgba(14,13,10,.88)'; ctx.fillRect(cx-tw/2, cy-11, tw, 18);
+    ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.strokeRect(cx-tw/2, cy-11, tw, 18);
+    ctx.fillStyle = col; ctx.textAlign = 'center'; ctx.fillText(text, cx, cy+2);
+  }
+}
+
+/* ---------------- hero: every clip faintly, on loop ---------------- */
+function hero(cases) {
+  const cv = $('heroCanvas'); const c = cases.find(x => x.key==='lowground') || cases[0];
+  const img = new Image(); img.src = `map-images/film/${c.key}.jpg`;
+  let start = null;
+  function frame(ts) {
+    if (start===null) start = ts;
+    // off screen: don't draw, check again shortly
+    if (cv.getBoundingClientRect().bottom < 0) { setTimeout(() => requestAnimationFrame(frame), 400); return; }
+    const {ctx, w, h} = fitCanvas(cv);
+    const size = Math.max(w, h)*1.1, ox = (w-size)/2, oy = (h-size)/2, k = size/c.size_m;
+    ctx.fillStyle = '#0e0d0a'; ctx.fillRect(0,0,w,h);
+    if (img.complete && img.naturalWidth) { ctx.globalAlpha = .4; ctx.drawImage(img, ox, oy, size, size); ctx.globalAlpha = 1; }
+    const t = REDUCED ? c.dur : ((ts-start)/1000*10) % (c.dur+20);
+    c.tracks.forEach(tr => {
+      const pts = tr.pts.filter(p => p[0] <= t && p[0] >= t-60); if (pts.length < 2) return;
+      ctx.strokeStyle = alpha(tr.col, tr.us ? .8 : .45); ctx.lineWidth = tr.us ? 2.5 : 1.5;
+      ctx.beginPath(); pts.forEach((p,i) => i ? ctx.lineTo(ox+p[1]*k, oy+p[2]*k) : ctx.moveTo(ox+p[1]*k, oy+p[2]*k)); ctx.stroke();
+      const s = stateAt(tr, t); if (s && !(tr.death!=null && t>tr.death)) { ctx.fillStyle = tr.col; ctx.beginPath(); ctx.arc(ox+s.x*k, oy+s.y*k, tr.us?6:4, 0, 7); ctx.fill(); }
+    });
+    c.events.forEach(e => { if (e.k==='hit' && e.t <= t && t-e.t < 1 && e.ap && e.vp) { const ours = e.a==='D282'||e.a==='S821';
+      ctx.strokeStyle = alpha(ours ? COL[e.a] : COL.enemy, 1-(t-e.t)); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(ox+e.ap[0]*k, oy+e.ap[1]*k); ctx.lineTo(ox+e.vp[0]*k, oy+e.vp[1]*k); ctx.stroke(); } });
+    if (!REDUCED) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+function scorecard() {
+  $('score').innerHTML = Object.entries(RULES).map(([k,[tone,title,rule]], i) =>
+    `<a class="sc ${tone} reveal" href="#case-${k}"><div class="n">Case ${String(i+1).padStart(2,'0')} · ${tone==='bad'?'Mistake':tone==='good'?'Done right':'Mixed'}</div><h4>${title}</h4><p>${rule}</p></a>`).join('');
+  document.querySelectorAll('#score .reveal').forEach(el => onVisible(el, () => el.classList.add('in'), .95));
+}
+
+fetch('stats-data/filmroom.json').then(r => r.json()).then(F => {
+  const cases = F.cases.map(prepCase);
+  cases.forEach(c => {
+    const sec = $('case-'+c.key); if (!sec) return;
+    const R = new Replay(sec, c);
+    CHAPTERS[c.key] = {cur:-1, go: i => R.play(STEPS[c.key][i]), replay:R};
+    R.t = 0; R.draw();
+  });
+  hero(cases);
+  scorecard();
+  initScrolly();
+}).catch(err => { console.error(err); document.querySelectorAll('[data-hud]').forEach(el => el.textContent = 'Replay data could not be loaded.'); initScrolly(); });
+</script>
+</body>
+</html>
