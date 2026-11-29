@@ -525,6 +525,7 @@ tr.match-row.current td:first-child { border-left: 2px solid var(--accent); }
     <a href="stats.html">PUBG Stats</a>
     <a href="mapanalysis.html">Map Analysis</a>
     <a href="match.html" class="nav-cur">Match Analysis</a>
+    <a href="solo.html">Solo Analysis</a>
     <a href="weapons.html">Weapon Stats</a>
     <a href="records.html">Personal Records</a>
     <a href="filmroom.html">The Film Room</a>
@@ -779,6 +780,12 @@ let WS_DATA           = null;  // weapon_stats.json (top weapons per match)
 let ALL_MATCHES       = null;  // matches.json array (newest-first)
 let CURRENT_MATCH_IDX = -1;    // index of current match in ALL_MATCHES
 let excludeSolo       = true;  // hide solo-mode matches from the list by default
+// Solo mode (match.html?id=…&solo=1, opened from solo.html): list/navigation only covers
+// games where exactly one of D282/S821 played. Colours stay the same: D282 orange,
+// S821 blue, random teammates green (TEAMMATE_COLOR).
+const SOLO_MODE = new URLSearchParams(location.search).get('solo') === '1';
+let SOLO_BY_ID  = {};          // match_id -> solo_matches.json row
+const matchHref = mid => `match.html?id=${mid}${SOLO_MODE ? '&solo=1' : ''}`;
 
 const canvas = document.getElementById('mapCanvas');
 const ctx    = canvas.getContext('2d');
@@ -1367,6 +1374,23 @@ async function boot() {
     document.querySelector('.wrap').innerHTML =
       `<p style="padding:40px;color:#d7443e">Failed to load match list.</p>`;
     return;
+  }
+
+  if (SOLO_MODE) {
+    if (!id) { location.replace('solo.html'); return; }
+    let solo = [];
+    try { solo = await fetch('stats-data/solo_matches.json').then(r => r.json()); } catch {}
+    SOLO_BY_ID  = Object.fromEntries(solo.map(m => [m.match_id, m]));
+    ALL_MATCHES = ALL_MATCHES.filter(m => SOLO_BY_ID[m.match_id]);
+    excludeSolo = false;
+    document.querySelector('.bc-home').href        = 'solo.html';
+    document.querySelector('.bc-home').textContent = 'Solo Matches';
+    document.getElementById('bcMatchesLink').style.display = 'none';
+    document.getElementById('bcMatchesLink').previousElementSibling.style.display = 'none';
+    document.getElementById('soloFilterBtn').style.display = 'none';
+    document.querySelector('#matchListPanel .panel-title').textContent = 'Solo Matches';
+    document.querySelectorAll('#siteNavMenu a').forEach(a =>
+      a.classList.toggle('nav-cur', a.getAttribute('href') === 'solo.html'));
   }
 
   if (!id) {
@@ -4174,6 +4198,8 @@ function renderMatchTable(containerId, currentId) {
   const kdCell = (p, col) =>
     `<span style="color:${col}">${p.kills ?? 0}</span> <span style="color:var(--muted);font-size:11px">(${f0(p.damage || 0)})</span>`;
 
+  if (SOLO_MODE) { renderSoloTable(el, currentId); return; }
+
   const matches = excludeSolo
     ? ALL_MATCHES.filter(m => m.players?.D282?.present && m.players?.S821?.present)
     : ALL_MATCHES;
@@ -4223,6 +4249,38 @@ function renderMatchTable(containerId, currentId) {
     </div>`;
 }
 
+// Match list for solo mode: one row per game, coloured by whoever played it.
+function renderSoloTable(el, currentId) {
+  const fmts = s => s == null ? '—' : `${Math.floor(s / 60)}:${String(Math.round(s) % 60).padStart(2, '0')}`;
+  const fmtDt = iso => {
+    const d = new Date(iso);
+    return `${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')} `
+         + `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  };
+  const rows = ALL_MATCHES.map(m => SOLO_BY_ID[m.match_id]).filter(Boolean).map(r => {
+    const col  = PLAYER_COLOR[r.player];
+    const pl   = r.placement === 1 ? `<span style="color:var(--accent);font-weight:600">#1 ✦</span>`
+               : r.placement <= 10 ? `<span style="color:var(--ok)">#${r.placement}</span>` : `#${r.placement}`;
+    const mode = r.game_mode.replace('-fpp', '');
+    const mates = r.teammates.length
+      ? ` <span style="color:${TEAMMATE_COLOR};font-size:10px">+${r.teammates.length}</span>` : '';
+    return `<tr class="${r.match_id === currentId ? 'match-row current' : 'match-row'}" id="mrow-${r.match_id}"
+               onclick="location.href='${matchHref(r.match_id)}'">
+      <td style="white-space:nowrap">${fmtDt(r.created_at)}</td>
+      <td style="color:${col};font-weight:600">${r.player}</td>
+      <td>${r.map} <span style="font-size:10px;color:var(--muted)">${mode}</span>${mates}</td>
+      <td>${r.kills} <span style="color:var(--muted);font-size:11px">(${Math.round(r.damage)})</span></td>
+      <td style="white-space:nowrap">${fmts(r.survival_s)}</td>
+      <td>${pl}</td>
+    </tr>`;
+  }).join('');
+  el.innerHTML = `
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Date/Time</th><th>Player</th><th>Map</th><th>K (Dmg)</th><th>Survival</th><th>Place</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>`;
+}
+
 function toggleSoloFilter() {
   excludeSolo = !excludeSolo;
   document.querySelectorAll('.solo-filter-btn').forEach(btn => {
@@ -4254,12 +4312,12 @@ function setupNavButtons(currentId) {
   if (older) {
     btnP.disabled = false;
     btnP.title    = `${older.map} · ${older.created_at.slice(0, 10)}`;
-    btnP.onclick  = () => { location.href = `match.html?id=${older.match_id}`; };
+    btnP.onclick  = () => { location.href = matchHref(older.match_id); };
   }
   if (newer) {
     btnN.disabled = false;
     btnN.title    = `${newer.map} · ${newer.created_at.slice(0, 10)}`;
-    btnN.onclick  = () => { location.href = `match.html?id=${newer.match_id}`; };
+    btnN.onclick  = () => { location.href = matchHref(newer.match_id); };
   }
 }
 

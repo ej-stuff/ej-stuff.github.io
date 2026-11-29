@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solo Analysis — PUBG</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:     #14130f;
+  --panel:  #1e1c17;
+  --line:   #38342c;
+  --text:   #e8e3d8;
+  --muted:  #9a9385;
+  --accent: #f4a300;
+  --blue:   #4a9edd;
+  --mate:   #3cb371;
+  --ok:     #8fae5d;
+  --danger: #d7443e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-size: 14px; line-height: 1.5; padding: 24px 16px;
+}
+.wrap { max-width: 1100px; margin: 0 auto; }
+h1 {
+  font-family: Oswald, system-ui, sans-serif; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--accent); font-size: 28px; margin-bottom: 2px;
+}
+.subtitle { color: var(--muted); font-size: 13px; margin-bottom: 18px; max-width: 760px; }
+.panel {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+  padding: 16px 18px; margin-bottom: 14px;
+}
+.panel-title {
+  font-family: Oswald, system-ui, sans-serif; text-transform: uppercase; letter-spacing: .5px;
+  font-size: 13px; color: var(--muted); margin-bottom: 10px;
+}
+.loading { color: var(--muted); font-style: italic; padding: 20px 0; font-size: 13px; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 14px; }
+.fgroup { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+.fgroup .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; margin-right: 4px; }
+.btn {
+  background: var(--panel); border: 1px solid var(--line); color: var(--text);
+  border-radius: 6px; padding: 5px 11px; font-size: 12px; cursor: pointer;
+  font-family: Oswald, system-ui, sans-serif; text-transform: uppercase; letter-spacing: .4px;
+}
+.btn:hover { border-color: var(--accent); }
+.btn.active { border-color: var(--accent); color: var(--accent); background: rgba(244,163,0,.12); }
+.btn.p-D282.active { border-color: var(--accent); color: var(--accent); }
+.btn.p-S821.active { border-color: var(--blue); color: var(--blue); background: rgba(74,158,221,.12); }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
+.tile { background: rgba(255,255,255,.02); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.tile .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; }
+.tile .v { font-family: Oswald, system-ui, sans-serif; font-size: 24px; font-weight: 600; line-height: 1.2; }
+.prow { margin-bottom: 14px; }
+.prow:last-child { margin-bottom: 0; }
+.prow h3 { font-family: Oswald, system-ui, sans-serif; font-size: 15px; letter-spacing: .5px; margin-bottom: 8px; }
+
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 4px; }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+
+.tbl-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th {
+  font-family: Oswald, system-ui, sans-serif; text-transform: uppercase; letter-spacing: .4px;
+  font-size: 11px; color: var(--muted); text-align: left; padding: 8px 10px;
+  border-bottom: 1px solid var(--line); white-space: nowrap;
+}
+td { padding: 8px 10px; border-bottom: 1px solid rgba(56,52,44,.45); vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tr.row { cursor: pointer; }
+tr.row:hover td { background: rgba(244,163,0,.05); }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+.mates { color: var(--mate); font-size: 12px; }
+.empty { color: var(--muted); padding: 16px 0; }
+
+/* ── Site nav ──────────────────────────────────────────────────────────── */
+#siteNav { position: fixed; top: 10px; left: 10px; z-index: 9000; }
+#siteNavBtn {
+  width: 34px; height: 34px; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 8px; color: var(--accent); font-size: 17px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; transition: border-color .15s;
+}
+#siteNavBtn:hover { border-color: var(--accent); }
+#siteNavMenu {
+  display: none; position: absolute; top: 40px; left: 0;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 6px;
+  min-width: 200px; box-shadow: 0 8px 24px rgba(0,0,0,.6);
+}
+#siteNavMenu.open { display: block; }
+#siteNavMenu a {
+  display: block; padding: 9px 14px; color: var(--text); text-decoration: none;
+  border-radius: 7px; font-size: 13px; font-family: Oswald, system-ui, sans-serif;
+  text-transform: uppercase; letter-spacing: .5px; transition: background .1s, color .1s;
+}
+#siteNavMenu a:hover { background: rgba(244,163,0,.12); color: var(--accent); }
+#siteNavMenu a.nav-cur { color: var(--accent); pointer-events: none; }
+#siteNavMenu .nav-sep { height: 1px; background: var(--line); margin: 5px 8px; }
+@media (max-width: 700px) {
+  body { padding: 54px 12px 24px; }
+  h1 { font-size: 23px; }
+  .hide-sm { display: none; }
+}
+</style>
+</head>
+
+<body>
+<div id="siteNav">
+  <button id="siteNavBtn" onclick="toggleSiteNav()" title="Navigate">&#9776;</button>
+  <div id="siteNavMenu">
+    <a href="index.html">Home</a>
+    <div class="nav-sep"></div>
+    <a href="stats.html">PUBG Stats</a>
+    <a href="mapanalysis.html">Map Analysis</a>
+    <a href="match.html">Match Analysis</a>
+    <a href="solo.html" class="nav-cur">Solo Analysis</a>
+    <a href="weapons.html">Weapon Stats</a>
+    <a href="records.html">Personal Records</a>
+    <a href="filmroom.html">The Film Room</a>
+    <a href="evolution.html">The Evolution</a>
+    <a href="debrief.html">The Debrief</a>
+    <a href="engagements.html">Engagement Report</a>
+    <a href="engagement-stats.html">Engagement Stats</a>
+    <a href="pubg.html">Loadout Planner</a>
+    <a href="armory.html">The Armory</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <h1>Solo Analysis</h1>
+  <p class="subtitle">
+    Battle-royale games where only one of us played — solo queue, or duo/squad with random teammates.
+    These games are kept out of every other page. Click a game to open it in the match replay.
+  </p>
+
+  <div class="filters">
+    <div class="fgroup"><span class="lbl">Player</span>
+      <button class="btn active" data-f="player" data-v="all">Both</button>
+      <button class="btn p-D282" data-f="player" data-v="D282">D282</button>
+      <button class="btn p-S821" data-f="player" data-v="S821">S821</button>
+    </div>
+    <div class="fgroup"><span class="lbl">Type</span>
+      <button class="btn active" data-f="type" data-v="all">All</button>
+      <button class="btn" data-f="type" data-v="alone">Solo queue</button>
+      <button class="btn" data-f="type" data-v="team">With randoms</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">Summary</div>
+    <div id="summary"><p class="loading">Loading…</p></div>
+    <div class="legend">
+      <span><span class="dot" style="background:var(--accent)"></span>D282</span>
+      <span><span class="dot" style="background:var(--blue)"></span>S821</span>
+      <span><span class="dot" style="background:var(--mate)"></span>Random teammates (on the map)</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title" id="listTitle">Games</div>
+    <div class="tbl-wrap" id="list"><p class="loading">Loading…</p></div>
+  </div>
+</div>
+
+<script>
+const COLOR = { D282: 'var(--accent)', S821: 'var(--blue)' };
+const state = { player: 'all', type: 'all' };
+let ALL = [];
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const mmss = s => s == null ? '—' : `${Math.floor(s / 60)}:${String(Math.round(s) % 60).padStart(2, '0')}`;
+const fmtDt = iso => {
+  const d = new Date(iso);
+  return `${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getFullYear()).slice(-2)} `
+       + `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+};
+const modeLabel = m => {
+  const base = m.game_mode.replace('-fpp', '');
+  return base.charAt(0).toUpperCase() + base.slice(1) + (m.game_mode.endsWith('-fpp') ? '' : ' TPP');
+};
+
+function filtered() {
+  return ALL.filter(m =>
+    (state.player === 'all' || m.player === state.player) &&
+    (state.type === 'all' || (state.type === 'alone' ? !m.teammates.length : m.teammates.length > 0)));
+}
+
+function summaryRow(name, ms) {
+  const n = ms.length;
+  if (!n) return '';
+  const sum = k => ms.reduce((s, m) => s + (m[k] || 0), 0);
+  const deaths = ms.filter(m => m.placement !== 1).length;
+  const tiles = [
+    ['Games', n],
+    ['Wins', ms.filter(m => m.placement === 1).length],
+    ['Top 10', ms.filter(m => m.placement <= 10).length],
+    ['Avg place', `#${Math.round(sum('placement') / n)}`],
+    ['Kills', sum('kills')],
+    ['Kills / game', (sum('kills') / n).toFixed(2)],
+    ['K/D', deaths ? (sum('kills') / deaths).toFixed(2) : sum('kills')],
+    ['Dmg / game', Math.round(sum('damage') / n)],
+    ['Avg survival', mmss(sum('survival_s') / n)],
+  ];
+  const col = COLOR[name] || 'var(--text)';
+  return `<div class="prow"><h3 style="color:${col}">${name}</h3><div class="tiles">${
+    tiles.map(([k, v]) => `<div class="tile"><div class="k">${k}</div><div class="v" style="color:${col}">${v}</div></div>`).join('')
+  }</div></div>`;
+}
+
+function render() {
+  const ms = filtered();
+  const players = state.player === 'all' ? ['D282', 'S821'] : [state.player];
+  const rows = players.map(p => summaryRow(p, ms.filter(m => m.player === p))).join('');
+  document.getElementById('summary').innerHTML = rows || '<p class="empty">No games match these filters.</p>';
+
+  document.getElementById('listTitle').textContent = `Games (${ms.length})`;
+  if (!ms.length) { document.getElementById('list').innerHTML = '<p class="empty">No games match these filters.</p>'; return; }
+  document.getElementById('list').innerHTML = `<table>
+    <thead><tr>
+      <th>Date</th><th>Player</th><th>Map</th><th class="hide-sm">Mode</th>
+      <th class="num">Place</th><th class="num">Kills</th><th class="num hide-sm">Knocks</th>
+      <th class="num">Dmg</th><th class="num hide-sm">Taken</th><th class="num">Survival</th>
+      <th class="hide-sm">Teammates</th>
+    </tr></thead>
+    <tbody>${ms.map(m => {
+      const pl = m.placement === 1 ? `<span style="color:var(--accent);font-weight:600">#1 ✦</span>`
+               : m.placement <= 10 ? `<span style="color:var(--ok)">#${m.placement}</span>` : `#${m.placement}`;
+      const mates = m.teammates.length
+        ? `<span class="mates">${m.teammates.map(esc).join(', ')}</span>` : '<span class="muted">—</span>';
+      return `<tr class="row" onclick="location.href='match.html?id=${m.match_id}&solo=1'">
+        <td style="white-space:nowrap">${fmtDt(m.created_at)}</td>
+        <td style="color:${COLOR[m.player]};font-weight:600">${m.player}</td>
+        <td>${esc(m.map)}</td>
+        <td class="hide-sm muted">${modeLabel(m)}</td>
+        <td class="num">${pl}<span class="muted" style="font-size:11px"> /${m.teams}</span></td>
+        <td class="num">${m.kills}</td>
+        <td class="num hide-sm">${m.knockdowns}</td>
+        <td class="num">${Math.round(m.damage)}</td>
+        <td class="num hide-sm muted">${Math.round(m.damage_taken)}</td>
+        <td class="num">${mmss(m.survival_s)}</td>
+        <td class="hide-sm">${mates}</td>
+      </tr>`;
+    }).join('')}</tbody></table>`;
+}
+
+document.querySelectorAll('.btn[data-f]').forEach(b => b.addEventListener('click', () => {
+  state[b.dataset.f] = b.dataset.v;
+  document.querySelectorAll(`.btn[data-f="${b.dataset.f}"]`).forEach(x => x.classList.toggle('active', x === b));
+  render();
+}));
+
+async function boot() {
+  try {
+    ALL = await fetch('stats-data/solo_matches.json').then(r => { if (!r.ok) throw r; return r.json(); });
+  } catch {
+    document.getElementById('summary').innerHTML =
+      '<p class="empty">Could not load stats-data/solo_matches.json — run the refresh (py refresh.py).</p>';
+    document.getElementById('list').innerHTML = '';
+    return;
+  }
+  render();
+}
+
+function toggleSiteNav() { document.getElementById('siteNavMenu').classList.toggle('open'); }
+document.addEventListener('click', e => {
+  if (!document.getElementById('siteNav').contains(e.target))
+    document.getElementById('siteNavMenu').classList.remove('open');
+});
+
+boot();
+</script>
+</body>
+</html>
