@@ -75,6 +75,10 @@
   .verdict.bad { background:rgba(229,72,77,.15); color:var(--danger); border:1px solid rgba(229,72,77,.45); }
   .verdict.good { background:rgba(163,199,106,.14); color:var(--win); border:1px solid rgba(163,199,106,.45); }
   .verdict.mixed { background:rgba(244,163,0,.13); color:var(--accent); border:1px solid rgba(244,163,0,.45); }
+  .zone-note { max-width:640px; margin:14px auto 0; font-size:14px; color:var(--text); background:rgba(60,110,230,.1); border:1px solid rgba(91,140,255,.35);
+    border-radius:10px; padding:8px 12px; text-align:left; }
+  .zone-note span { font-family:Oswald,sans-serif; letter-spacing:2px; text-transform:uppercase; font-size:11.5px; color:#8fb0ff; margin-right:8px; }
+  .part-head .chap-head h2 { color:var(--accent); }
   .meta { font-size:13px; color:var(--muted); margin-top:8px; font-family:Oswald,sans-serif; letter-spacing:1px; text-transform:uppercase; }
 
   /* scrollytelling */
@@ -172,11 +176,11 @@
 <header class="hero">
   <canvas id="heroCanvas"></canvas>
   <div class="hero-inner">
-    <div class="kicker">D282 &amp; S821 · Duo FPP · 23 November 2026</div>
+    <div class="kicker">D282 &amp; S821 · Duo FPP · June – November 2026</div>
     <h1>The Film Room</h1>
-    <p class="hero-sub">Eight fights from one evening, replayed second by second from the match data.
-      For each one: what happened, what it cost or won, and what to do the next time you're in that exact spot.</p>
-    <div class="tally"><span style="color:var(--danger)">4 mistakes</span><span style="color:var(--accent)">2 mixed</span><span style="color:var(--win)">2 done right</span></div>
+    <p class="hero-sub">Eighteen fights replayed second by second from the match data, with the blue zone and the next circle on the map.
+      For each one: where the zone had you, what you were forced to do, what was still your choice, and what to do next time.</p>
+    <div class="tally"><span style="color:var(--danger)">3 mistakes</span><span style="color:var(--accent)">8 mixed</span><span style="color:var(--win)">7 done right</span></div>
   </div>
   <div class="scroll-cue">Scroll</div>
 </header>
@@ -197,14 +201,19 @@
     <div><svg width="18" height="18"><circle cx="9" cy="9" r="8" fill="rgba(200,200,200,.45)"/></svg>Smoke (where it was thrown from)</div>
     <div><svg width="18" height="18"><line x1="1" y1="9" x2="17" y2="9" stroke="#ece7dc" stroke-width="1.5" stroke-dasharray="3 3"/></svg>Distance between you two</div>
     <div><svg width="18" height="18"><circle cx="9" cy="9" r="7" fill="none" stroke="#a3c76a" stroke-width="2" stroke-dasharray="3 2"/></svg>Coach's note: where to be</div>
+    <div><svg width="18" height="18"><rect x="0" y="0" width="18" height="18" fill="rgba(40,90,220,.35)"/><circle cx="18" cy="18" r="14" fill="#1b1a15" stroke="#5b8cff" stroke-width="2"/></svg>Blue zone (outside the blue line)</div>
+    <div><svg width="18" height="18"><circle cx="9" cy="9" r="7" fill="none" stroke="#fff" stroke-width="1.5"/></svg>Next circle (white)</div>
   </div>
 </div>
 
+<!-- ============================== PART ONE ============================== -->
+<section class="wrap part-head"><div class="chap-head reveal"><div class="chap-num">PART ONE</div><h2>One Evening</h2><p>Eight fights from Monday 23 November, re-watched with the zone on the map.</p></div></section>
 <!-- ============================== 01 ============================== -->
 <section class="wrap" id="case-gap700">
   <div class="chap-head reveal"><div class="chap-num">CASE 01</div><h2>700 Metres</h2>
     <p>S821 fights a duo alone with the Mk12 while D282 is on the other side of the valley.</p>
-    <div class="verdict bad">Mistake</div><div class="meta">Erangel · game 1 · 31st place</div></div>
+    <div class="verdict bad">Mistake</div><div class="meta">Erangel · 23 Nov · game 1 · 31st</div>
+    <div class="zone-note"><span>Zone</span>First circle 2.7 km north-east. Blue closing at 14.5 m/s — it reaches S821 about a minute in. One car between you.</div></div>
   <div class="scrolly" data-chapter="gap700">
     <div class="graphic"><div class="gfx-box">
       <div class="gfx-top"><div class="gfx-title" data-hud></div><button class="replay-btn">&#8635; Replay</button></div>
@@ -213,38 +222,34 @@
     </div></div>
     <div class="steps">
       <div class="step" data-step="0"><div class="card"><span class="clock" data-clock></span>
-        <p><b class="s">S821</b> is on a ridge with the Mk12, trading shots with team <b class="e">A</b> 120 m away.
-          <b class="d">D282</b> is <b>760 m</b> to the east. Follow the dashed line between you.</p>
+        <p>You're 760 m apart and <b class="d">D282</b> has the only car. The next circle is 2.7 km away and the blue is sweeping in fast. <b class="s">S821</b> is on a field edge with the Mk12, trading shots with team <b class="e">A</b> 120 m away.</p>
       </div></div>
       <div class="step" data-step="1"><div class="card"><span class="clock" data-clock></span>
-        <p>A2 hits S821 for 20. S821 takes a painkiller and peeks again <b>from the same spot</b>: a 58 headshot on A2, then
-          a <b class="hot">77 headshot back</b> and a frag from A1. Knocked one minute into the fight.</p>
+        <p>A2 hits S821 for 20. S821 takes a painkiller and peeks again <b>from the same spot</b>: a 58 headshot on A2, then <b class="hot">a 77 headshot back</b> and a frag from A1. Knocked one minute in.</p>
       </div></div>
       <div class="step" data-step="2"><div class="card"><span class="clock" data-clock></span>
-        <p>D282 gets into a UAZ, but S821 is finished off before D282 is even halfway. D282 stops 200 m short, in the blue zone.</p>
+        <p><b class="d">D282</b> gets into a UAZ at 54 s and drives towards S821 — the right plan, a pickup. But S821 is knocked with D282 still 600 m away, and dead 8 seconds later.</p>
       </div></div>
       <div class="step" data-step="3"><div class="card"><span class="clock" data-clock></span>
-        <p>Then D282 drives up to S821's body. Team A hasn't moved: they're 100 m away, looking at the body.
-          Two Mk12 hits and a headshot through the window.</p>
+        <p>Then D282 waits 35 s in the blue beside the compound, 220 m from team A, and drives to the body — away from the zone. Team A is still there, looting in the blue too. Two Mk12 hits and a headshot through the window.</p>
       </div></div>
       <div class="step" data-step="4"><div class="card fix">
         <h3>In this fight you should</h3>
         <ul>
-          <li><b class="s">S821:</b> after the first hit, move 20–30 m before peeking again, or break off. You're alone against two,
-            and they know exactly where you are.</li>
-          <li><b class="d">D282:</b> when your teammate dies, the team that did it is still looking at the body. Don't drive up to it: come in from the side, or wait.</li>
+          <li><b class="s">S821</b>: after the first hit, walk east: towards D282's car <i>and</i> the zone. Every metre you walk is one the car doesn't drive. Breaking off costs nothing; team A has to leave too.</li>
+          <li><b class="d">D282</b>: once S821 is dead, drive to the zone. A 1-v-2 against a team on a rocky slope, with the blue on both of you, wins you nothing but loot.</li>
         </ul>
-        <div class="rule">Never more than 100 m apart outside the plane. At 700 m, you're two solo players.</div>
+        <div class="rule">Land and loot within reach of one car. With the first circle 3 km away, the one on foot walks to the car.</div>
       </div></div>
     </div>
   </div>
 </section>
-
 <!-- ============================== 02 ============================== -->
 <section class="wrap" id="case-compound">
   <div class="chap-head reveal"><div class="chap-num">CASE 02</div><h2>The Next House</h2>
     <p>Two minutes into the game, two other teams are already fighting around you.</p>
-    <div class="verdict bad">Mistake</div><div class="meta">Sanhok · game 2 · 40th place</div></div>
+    <div class="verdict bad">Mistake</div><div class="meta">Sanhok · 23 Nov · game 2 · 40th</div>
+    <div class="zone-note"><span>Zone</span>No zone yet — the first circle hasn't even been announced. This one is only about the landing.</div></div>
   <div class="scrolly" data-chapter="compound">
     <div class="graphic"><div class="gfx-box">
       <div class="gfx-top"><div class="gfx-title" data-hud></div><button class="replay-btn">&#8635; Replay</button></div>
@@ -253,37 +258,35 @@
     </div></div>
     <div class="steps">
       <div class="step" data-step="0"><div class="card"><span class="clock" data-clock></span>
-        <p>You're looting different houses, <b>75 m apart</b>. Teams <b class="e">A</b> and <b class="e">B</b> are in the compound with you,
-          already shooting at each other.</p>
+        <p>You land 61 m apart: <b class="d">D282</b> in the west compound with teams <b class="e">A</b> and <b class="e">B</b>, <b class="s">S821</b> across the road in the quiet one. They're already shooting each other.</p>
       </div></div>
       <div class="step" data-step="1"><div class="card"><span class="clock" data-clock></span>
-        <p><b class="d">D282</b> takes team B alone with the UMP: a knock at 21 m, then two kills at 8 m.
-          <b class="good">A great 1-v-2.</b></p>
+        <p>A1 has B1 down to 28 HP. D282 uses it: knocks B1 at 21 m, then kills both at 8 m with the UMP. <b class="good">A great 1-v-2</b> — but B2's MP5K hit him for 96 on the way. <b class="hot">D282 is on 5 HP.</b></p>
       </div></div>
       <div class="step" data-step="2"><div class="card"><span class="clock" data-clock></span>
-        <p>But team A was in the same fight, 25 m from D282. A frag, then an AUG burst: <b class="hot">knocked 7 seconds after the kills</b>.
-          S821 is 63 m away and can't shoot A in time.</p>
+        <p>A1 is 32 m away and saw all of it. Seven seconds on 5 HP, a frag, then one 5-damage hit: knocked. S821 is 63 m away across an open road.</p>
       </div></div>
       <div class="step" data-step="3"><div class="card"><span class="clock" data-clock></span>
-        <p>S821 then takes A1 alone at 55 m. Dragunov hit for 56, SLR headshot back. You're both dead before the third minute.</p>
+        <p>S821 stays 17 s in the same window with A1 55 m away, and A1 shoots first: SLR 36, Dragunov 56 back, then a 64 headshot.</p>
       </div></div>
       <div class="step" data-step="4"><div class="card fix">
         <h3>In this fight you should</h3>
         <ul>
-          <li>Loot the same house, or the house next door. Inside the green circle, S821 could have shot A1 the moment the frag landed.</li>
-          <li><b class="d">D282:</b> after winning a fight in a busy compound, reload behind a wall first. The shooting tells every team nearby where you are.</li>
+          <li>Land in the same compound. The road between you is 40 m of open ground: S821 could see the fight but not join it.</li>
+          <li><b class="d">D282</b>: on 5 HP the fight isn't won yet. Get out of sight and heal first — a frag and one bullet is all it takes.</li>
+          <li><b class="s">S821</b>: when your teammate dies to a player who knows where you are, move before you peek.</li>
         </ul>
-        <div class="rule">First five minutes: within 30 m of each other. The one who isn't fighting should be able to see the one who is.</div>
+        <div class="rule">First five minutes: within 30 m. After a fight, heal before anything else.</div>
       </div></div>
     </div>
   </div>
 </section>
-
 <!-- ============================== 03 ============================== -->
 <section class="wrap" id="case-cleanup">
   <div class="chap-head reveal"><div class="chap-num">CASE 03</div><h2>The Clean-Up</h2>
-    <p>A gap that opened in 20 seconds, then the best solo play of the evening.</p>
-    <div class="verdict mixed">Mixed</div><div class="meta">Sanhok · game 4 · 7th place</div></div>
+    <p>A gap that opened with nothing forcing it, then the best solo play of the evening.</p>
+    <div class="verdict mixed">Mixed</div><div class="meta">Sanhok · 23 Nov · game 4 · 7th</div>
+    <div class="zone-note"><span>Zone</span>Blue 2 km away, no hurry. S821 walked towards the circle; D282 stayed right on its edge.</div></div>
   <div class="scrolly" data-chapter="cleanup">
     <div class="graphic"><div class="gfx-box">
       <div class="gfx-top"><div class="gfx-title" data-hud></div><button class="replay-btn">&#8635; Replay</button></div>
@@ -292,39 +295,37 @@
     </div></div>
     <div class="steps">
       <div class="step" data-step="0"><div class="card"><span class="clock" data-clock></span>
-        <p><b class="s">S821</b> heads north-west, <b class="d">D282</b> stays put. In 20 seconds the gap goes from 100 m to <b class="hot">230 m</b>.</p>
+        <p><b class="s">S821</b> heads north-west, into the zone. <b class="d">D282</b> stays to loot. Nothing is pushing you — the blue is 2 km away — but in 20 seconds the gap goes from 160 m to <b class="hot">216 m</b>.</p>
       </div></div>
       <div class="step" data-step="1"><div class="card"><span class="clock" data-clock></span>
-        <p>Team A finds D282 alone. HK416 from 50 m, a 56 headshot in the middle of it: <b class="hot">knocked</b>. S821 is 216 m away.</p>
+        <p>Team A finds D282 alone. A2 is on the slope 8 m above him: HK416 from 50 m with a 56 headshot in it. <b class="hot">Knocked</b>, S821 216 m away.</p>
       </div></div>
       <div class="step" data-step="2"><div class="card"><span class="clock" data-clock></span>
-        <p>S821 can't get to D282 in time, and D282 bleeds out. But watch what S821 does next.</p>
+        <p>Team A doesn't finish him. For <b class="hot">100 seconds</b> they leave D282 knocked as bait: A1 sits 6–28 m from him, A2 watches from the high ground.</p>
       </div></div>
       <div class="step" data-step="3"><div class="card"><span class="clock" data-clock></span>
-        <p>S821 doesn't run straight at them. S821 spends almost two minutes circling round, then knocks <b class="e">A1</b> from 73 m with four
-          Mini 14 hits in two seconds.</p>
+        <p>S821 doesn't take the bait. S821 climbs to the high ground, 20–30 m above them. They finish D282 at 134 s — then S821 knocks <b class="e">A1</b> from 73 m: four Mini 14 hits in two seconds.</p>
       </div></div>
       <div class="step" data-step="4"><div class="card"><span class="clock" data-clock></span>
-        <p>A2 revives A1. S821 pushes while they're busy: <b class="good">two HK416 headshots on A2 at 18 m</b>, then finishes A1 at 30 m.
-          Two kills, no damage taken.</p>
+        <p>A2 revives A1 and they come at S821 with a frag. <b class="good">Two HK416 headshots on A2 at 18 m</b>, then A1 at 30 m. Two kills, no damage taken — with the blue arriving 50 m behind.</p>
       </div></div>
       <div class="step" data-step="5"><div class="card fix">
         <h3>In this fight you should</h3>
         <ul>
-          <li><b class="good">Keep:</b> S821's whole clean-up. Flank instead of rushing, knock from range, push the revive with the close-range gun.</li>
-          <li><b class="hot">Change:</b> the 230 m gap. Moving between compounds, walk together. If one of you has to stop, the other stops too.</li>
+          <li><b class="good">Keep:</b> all of S821's part. Refusing the bait, taking the high ground first, knocking from range, then pushing the revive with the close-range gun.</li>
+          <li><b class="hot">Change:</b> the gap. Nothing forced it. When one of you stops to loot, the other stops too.</li>
         </ul>
         <div class="rule">If one of you is knocked and the other is 200 m away, there's no revive. Stay close enough that there is one.</div>
       </div></div>
     </div>
   </div>
 </section>
-
 <!-- ============================== 04 ============================== -->
 <section class="wrap" id="case-cardoor">
   <div class="chap-head reveal"><div class="chap-num">CASE 04</div><h2>Shoot The Car</h2>
     <p>A duo drives straight at you. This one goes almost perfectly.</p>
-    <div class="verdict good">Done right</div><div class="meta">Erangel · game 9 · 4th place</div></div>
+    <div class="verdict good">Done right</div><div class="meta">Erangel · 23 Nov · game 9 · 4th</div>
+    <div class="zone-note"><span>Zone</span>100 m inside the circle, blue 150 m away at 4 m/s: about 40 s of time. Enough to fight, revive and heal.</div></div>
   <div class="scrolly" data-chapter="cardoor">
     <div class="graphic"><div class="gfx-box">
       <div class="gfx-top"><div class="gfx-title" data-hud></div><button class="replay-btn">&#8635; Replay</button></div>
@@ -336,33 +337,31 @@
         <p>A Dacia comes straight at you. You're <b class="good">30 m apart behind the same cover</b>. Nobody runs, nobody jumps into a car.</p>
       </div></div>
       <div class="step" data-step="1"><div class="card"><span class="clock" data-clock></span>
-        <p>You both shoot the same car at 55 m. D282's M249 hits the driver twice; S821 finishes him with an HK416 headshot.
-          <b class="good">The driver is knocked before the car stops.</b></p>
+        <p>You both shoot the same car at 55 m. D282's M249 hits the driver twice; S821 knocks him with an HK416 headshot. <b class="good">The driver is down before the car stops.</b></p>
       </div></div>
       <div class="step" data-step="2"><div class="card"><span class="clock" data-clock></span>
         <p>The passenger gets out and knocks S821 with two SCAR-L headshots. S821 had stayed in the same window to shoot again.</p>
       </div></div>
       <div class="step" data-step="3"><div class="card"><span class="clock" data-clock></span>
-        <p><b class="d">D282</b> throws a smoke, walks through it and kills the passenger at 12 m with the M249. Revive behind the smoke.
-          <b class="good">2 kills, back on your feet in 30 seconds.</b></p>
+        <p><b class="d">D282</b> throws a smoke, walks through it and kills the passenger at 12 m with the M249. Revive behind the smoke. <b class="good">2 kills, back on your feet in 30 seconds.</b></p>
       </div></div>
       <div class="step" data-step="4"><div class="card fix">
         <h3>Keep doing this</h3>
         <ul>
           <li>Wait for the car together, both shoot the same car, smoke before the revive.</li>
-          <li>One thing to change: after the driver is down, the other one is about to get out and look for you. <b class="s">S821</b> should drop behind cover for two seconds, then peek from somewhere else.</li>
+          <li>One thing to change: after the driver is down, the other one gets out and looks for you. <b class="s">S821</b> should drop behind cover for two seconds, then peek from somewhere else.</li>
         </ul>
         <div class="rule">A car coming at you is a gift if you're together: they can't shoot back until they stop.</div>
       </div></div>
     </div>
   </div>
 </section>
-
 <!-- ============================== 05 ============================== -->
 <section class="wrap" id="case-ram">
   <div class="chap-head reveal"><div class="chap-num">CASE 05</div><h2>Don't Drive At Him</h2>
-    <p>Four minutes later, same game. One enemy hasn't moved for a minute, 70 m south of you.</p>
-    <div class="verdict bad">Mistake</div><div class="meta">Erangel · game 9 · 4th place</div></div>
+    <p>Four minutes later, same game. A new circle sends you south — past a player who hasn't moved for a minute.</p>
+    <div class="verdict bad">Mistake</div><div class="meta">Erangel · 23 Nov · game 9 · 4th</div>
+    <div class="zone-note"><span>Zone</span>8 s in, the next circle appears to the south: you're 45–70 m outside it. But the blue doesn't move for the whole clip.</div></div>
   <div class="scrolly" data-chapter="ram">
     <div class="graphic"><div class="gfx-box">
       <div class="gfx-top"><div class="gfx-title" data-hud></div><button class="replay-btn">&#8635; Replay</button></div>
@@ -371,15 +370,13 @@
     </div></div>
     <div class="steps">
       <div class="step" data-step="0"><div class="card"><span class="clock" data-clock></span>
-        <p>You're together, 18 m apart. <b class="e">A2</b> sits 70 m south of you and doesn't move the whole time. Another team (B) is just behind him.</p>
+        <p>You're together, 15 m apart. <b class="e">A2</b> sits 85 m south. His teammate is already down, and team B is just behind him.</p>
       </div></div>
       <div class="step" data-step="1"><div class="card"><span class="clock" data-clock></span>
-        <p><b class="s">S821</b> takes the UAZ and drives south, <b>straight at him</b>. At 25 m: four HK416 hits through the window.
-          S821 jumps out and is knocked at 37 m.</p>
+        <p>At 8 s the next circle appears — south of you. You have to go that way, past A2. <b class="s">S821</b> takes the UAZ and drives <b>straight at him</b>. At 25 m: four HK416 hits through the window. S821 jumps out and is knocked at 37 m.</p>
       </div></div>
       <div class="step" data-step="2"><div class="card"><span class="clock" data-clock></span>
-        <p><b class="d">D282</b> hits A2 three times with the Mini 14 from 69 m, from roughly where you both started. 79 damage, none taken.
-          Then three smokes.</p>
+        <p><b class="d">D282</b> hits A2 three times with the Mini 14 from 69 m, from where you both started. <b class="good">79 damage, none taken.</b> Then three smokes.</p>
       </div></div>
       <div class="step" data-step="3"><div class="card"><span class="clock" data-clock></span>
         <p>But S821 is lying 35 m out in the open, and A2 is still there. No revive: S821 bleeds out.</p>
@@ -387,20 +384,20 @@
       <div class="step" data-step="4"><div class="card fix">
         <h3>In this fight you should</h3>
         <ul>
-          <li>Fight from where you were. D282's Mini 14 did 79 damage from 69 m without taking a hit. Two rifles on a player who isn't moving win that fight.</li>
-          <li>If you have to rotate past him, drive <b>away</b> from him and round, not at him.</li>
+          <li>You were right to go south. But the blue was static the whole minute, and A2 was alone and not moving. Kill him first from where you stood — two rifles on a player who isn't moving win that fight — then drive.</li>
+          <li>If you do have to drive past a player, go round him, not at him.</li>
         </ul>
-        <div class="rule">Use the car to leave a fight, not to start one with a player who's ready for you.</div>
+        <div class="rule">A new circle tells you where to go, not when. Check the blue before you rush.</div>
       </div></div>
     </div>
   </div>
 </section>
-
 <!-- ============================== 06 ============================== -->
 <section class="wrap" id="case-sks">
   <div class="chap-head reveal"><div class="chap-num">CASE 06</div><h2>One Down, One Watching</h2>
     <p>The best long-range shooting of the evening, and what the other enemy did straight after.</p>
-    <div class="verdict mixed">Mixed</div><div class="meta">Erangel · game 10 · 4th place</div></div>
+    <div class="verdict mixed">Mixed</div><div class="meta">Erangel · 23 Nov · game 10 · 4th</div>
+    <div class="zone-note"><span>Zone</span>80 m inside the circle, blue 250 m away: about 100 s of time. Time to heal — but not out in the open.</div></div>
   <div class="scrolly" data-chapter="sks">
     <div class="graphic"><div class="gfx-box">
       <div class="gfx-top"><div class="gfx-title" data-hud></div><button class="replay-btn">&#8635; Replay</button></div>
@@ -409,35 +406,34 @@
     </div></div>
     <div class="steps">
       <div class="step" data-step="0"><div class="card"><span class="clock" data-clock></span>
-        <p><b class="d">D282's SKS</b>: a knock at <b class="good">236 m</b>, and the kill eight seconds later. S821 shoots the same team with the Mini 14 at the same moment. Textbook.</p>
+        <p><b class="d">D282</b>'s SKS: a knock at <b class="good">236 m</b>, and the kill eight seconds later. Team A is 10–15 m above you. Textbook.</p>
       </div></div>
       <div class="step" data-step="1"><div class="card"><span class="clock" data-clock></span>
         <p>The other player, <b class="e">A1</b>, doesn't run. He moves 25 m to get a new angle on you.</p>
       </div></div>
       <div class="step" data-step="2"><div class="card"><span class="clock" data-clock></span>
-        <p>D282 moves 20 m from the spot he shot from, into open ground. Four SLR hits from 185 m: <b class="hot">knocked</b>.</p>
+        <p>D282 moves 20 m from the spot he shot from, into open ground. Four SLR hits from 185 m, from 9 m above: <b class="hot">knocked</b>.</p>
       </div></div>
       <div class="step" data-step="3"><div class="card"><span class="clock" data-clock></span>
-        <p>S821 revives in 15 seconds. Then D282 uses five bandages and a painkiller in the same place. A1 has driven off by now,
-          so it costs nothing this time.</p>
+        <p>S821 revives in 15 seconds. Then D282 uses five bandages and a painkiller in the same place. A1 has driven off by now, so it costs nothing this time.</p>
       </div></div>
       <div class="step" data-step="4"><div class="card fix">
         <h3>In this fight you should</h3>
         <ul>
           <li>After a long-range knock, the teammate who's still standing goes looking for a new angle on you. Stay behind your cover and watch for him, or pull back behind the hill.</li>
-          <li>Don't cross open ground while he's still alive. And heal behind something, not in the open.</li>
+          <li>The zone gave you time here — 100 s before the blue — so there was no reason to cross open ground. Heal behind something.</li>
         </ul>
         <div class="rule">The fight isn't over when you get the kill. It's over when the whole team is down.</div>
       </div></div>
     </div>
   </div>
 </section>
-
 <!-- ============================== 07 ============================== -->
 <section class="wrap" id="case-exitcar">
   <div class="chap-head reveal"><div class="chap-num">CASE 07</div><h2>The Car Door</h2>
-    <p>Three good decisions in a row, then one door opened too early.</p>
-    <div class="verdict mixed">Mixed</div><div class="meta">Erangel · game 10 · 4th place</div></div>
+    <p>Three good decisions in a row, a drive the zone forced on you — then one door opened too early.</p>
+    <div class="verdict mixed">Forced · mixed</div><div class="meta">Erangel · 23 Nov · game 10 · 4th</div>
+    <div class="zone-note"><span>Zone</span>At 10 s the next circle leaves you 100 m outside it. By the revive the blue is 5 m away. The drive was forced; where you stopped wasn't.</div></div>
   <div class="scrolly" data-chapter="exitcar">
     <div class="graphic"><div class="gfx-box">
       <div class="gfx-top"><div class="gfx-title" data-hud></div><button class="replay-btn">&#8635; Replay</button></div>
@@ -446,18 +442,16 @@
     </div></div>
     <div class="steps">
       <div class="step" data-step="0"><div class="card"><span class="clock" data-clock></span>
-        <p>You're standing 5 m apart in a compound. Team <b class="e">A</b> has crept up to 37 m. MP5K: 45 to D282's head, and S821 is knocked.</p>
+        <p>You're 5 m apart in a compound when the next circle appears — <b class="hot">100 m away</b>. Team <b class="e">A</b> has crept up to 37 m. MP5K: 45 to D282's head, and S821 is knocked.</p>
       </div></div>
       <div class="step" data-step="1"><div class="card"><span class="clock" data-clock></span>
         <p><b class="d">D282</b> throws three smokes and revives S821 behind them. <b class="good">Exactly right.</b></p>
       </div></div>
       <div class="step" data-step="2"><div class="card"><span class="clock" data-clock></span>
-        <p>Into the Dacia, then out right next to team A: in four seconds S821 knocks one with the HK416 and D282 kills the other with the AK.
-          S821 is knocked again, but <b class="good">the fight is won</b>.</p>
+        <p>Into the Dacia, then out right next to team A: in four seconds S821 knocks one with the HK416 and D282 kills the other with the AK. S821 is knocked again, but <b class="good">the fight is won</b>.</p>
       </div></div>
       <div class="step" data-step="3"><div class="card"><span class="clock" data-clock></span>
-        <p>Revive, back in the car. D282 has <b class="hot">25 HP</b>, S821 has <b class="hot">10</b>. You drive 150 m north-east, to
-          where team <b class="e">C</b> parked their car a few seconds earlier, and get out.</p>
+        <p>Now the blue is <b class="hot">5 m</b> away: you have to go. Revive, back in the car on <b class="hot">25 HP</b> and <b class="hot">10 HP</b>. You drive 150 m north-east into the circle — to where team <b class="e">C</b> parked a few seconds earlier — and get out.</p>
       </div></div>
       <div class="step" data-step="4"><div class="card"><span class="clock" data-clock></span>
         <p>3.6 seconds after the door opens: a Dragunov from team C at 81 m. D282 is knocked and killed 6 seconds later.</p>
@@ -466,20 +460,19 @@
         <h3>In this fight you should</h3>
         <ul>
           <li><b class="good">Keep:</b> the smokes before the revive, and using the car as cover to finish team A.</li>
-          <li><b class="hot">Change:</b> heal before you get out. A passenger can use meds in the car, and the driver can keep driving until you're both healed.</li>
-          <li>Never stop next to a car that just stopped. Its team is right there.</li>
+          <li><b class="hot">Change:</b> the stop. The circle was 200 m across. S821 heals in the passenger seat while D282 drives to a side where no car is parked, and you get out behind a wall, with HP.</li>
         </ul>
-        <div class="rule">Don't get out of a car on under 75 HP.</div>
+        <div class="rule">Don't get out of a car on under 75 HP. Heal on the way.</div>
       </div></div>
     </div>
   </div>
 </section>
-
 <!-- ============================== 08 ============================== -->
 <section class="wrap" id="case-lowground">
   <div class="chap-head reveal"><div class="chap-num">CASE 08</div><h2>The Hill</h2>
-    <p>Final six teams, Sanhok. Four minutes that decided 3rd place.</p>
-    <div class="verdict bad">Mistake</div><div class="meta">Sanhok · game 3 · 3rd place</div></div>
+    <p>Final six teams, Sanhok. The circle closed on a hill other teams already held — and moved away from you twice.</p>
+    <div class="verdict mixed">Forced · mixed</div><div class="meta">Sanhok · 23 Nov · game 3 · 3rd</div>
+    <div class="zone-note"><span>Zone</span>D282 starts 112 m outside the circle with the blue 26 m behind. The circle then shifts north-east twice, onto the hill. You had to keep climbing.</div></div>
   <div class="scrolly" data-chapter="lowground">
     <div class="graphic"><div class="gfx-box">
       <div class="gfx-top"><div class="gfx-title" data-hud></div><button class="replay-btn">&#8635; Replay</button></div>
@@ -488,32 +481,425 @@
     </div></div>
     <div class="steps">
       <div class="step" data-step="0"><div class="card"><span class="clock" data-clock></span>
-        <p><b class="s">S821</b> knocks a player from team <b class="e">E</b> at <b class="good">171 m</b> with the Mini 14. A great shot.</p>
+        <p>The zone first: D282 is <b class="hot">112 m outside the circle</b>, the blue 26 m behind and about to move. You have to go north, up the slope. On the way <b class="s">S821</b> knocks a player from team <b class="e">E</b> on the hilltop at <b class="good">171 m</b>.</p>
       </div></div>
       <div class="step" data-step="1"><div class="card"><span class="clock" data-clock></span>
-        <p>E revives him. Then you walk north, <b>up towards team E</b>, who are on the hill about 23 m above you.</p>
+        <p>E revives him. You climb to the long barracks on the slope — the only hard cover between the blue and the hill. Team E holds the ruin on top, 20–30 m above you.</p>
       </div></div>
       <div class="step" data-step="2"><div class="card"><span class="clock" data-clock></span>
-        <p>A Kar98k from the hill: 62 to D282 at 112 m. <b class="hot">D282 heals where he stands.</b> 25 seconds later the same rifle knocks S821 at 99 m.</p>
+        <p>Kar98k from the ruin: 62 to D282 at 112 m. <b class="hot">D282 heals beside the barracks, still in the same line.</b> 25 seconds later the same rifle knocks S821 at 99 m.</p>
       </div></div>
       <div class="step" data-step="3"><div class="card"><span class="clock" data-clock></span>
-        <p>D282 smokes and revives. You're lucky: <b class="e">B1</b>, a player with an MP5K, wipes team E right next to you.</p>
+        <p>D282 smokes and revives. <b class="e">B1</b>, a player with an MP5K, wipes team C and then team E on the hilltop. Then the circle moves again, north-east and away from you, and the blue takes the barracks.</p>
       </div></div>
       <div class="step" data-step="4"><div class="card"><span class="clock" data-clock></span>
-        <p>Moving west, D282 takes a Mk12 headshot from team <b class="e">D</b> at 90 m, drops to 10 HP, and then
-          <b class="hot">heals six times in a row while D keeps hitting him</b> from 45–80 m. S821 throws three smokes.</p>
+        <p>Uphill again, now north-west — towards team <b class="e">D</b>, who hold the top, 15–22 m above. Mk12 headshot on D282 at 90 m, then <b class="hot">six heals in a row while D keeps hitting him</b> from 45–80 m. S821 throws three smokes.</p>
       </div></div>
       <div class="step" data-step="5"><div class="card"><span class="clock" data-clock></span>
-        <p>B1, who has just wiped two teams, comes for you: a frag on S821, MP5K at 20 m, then D282. D282's HK416 hits him for 92, not quite enough. 3rd place.</p>
+        <p>The last circle: the blue 8 m behind you, D above you, B1 57 m to the east. B1 frags S821, and S821 starts a 6-second med kit with B1 at 32 m — knocked halfway through. D282's HK416 hits B1 for 92. Not quite enough. 3rd place.</p>
+      </div></div>
+      <div class="step" data-step="6"><div class="card fix">
+        <h3>Were you forced?</h3>
+        <ul>
+          <li>Mostly, yes. The blue was at your back the whole final, and the circle twice moved onto teams that already held the hill. From that start, 3rd is a good result, and holding the barracks was right.</li>
+          <li><b class="d">D282</b>: when you're hit, move first and heal second — behind the barracks wall or below the slope edge, not where the shooter can still see you.</li>
+          <li><b class="s">S821</b>: a med kit takes 6 seconds. With B1 at 32 m, shoot or smoke; don't heal.</li>
+        </ul>
+        <div class="rule">When the zone forces you uphill: move between smokes, and heal only behind cover.</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+<!-- ============================== PART TWO ============================== -->
+<section class="wrap part-head"><div class="chap-head reveal"><div class="chap-num">PART TWO</div><h2>The Highlight Reel</h2><p>Ten more from the whole history: big fights, finals you lost by a little, and three chicken dinners.</p></div></section>
+<!-- ============================== 09 ============================== -->
+<section class="wrap" id="case-hotdrop">
+  <div class="chap-head reveal"><div class="chap-num">CASE 09</div><h2>Four On The Drop</h2>
+    <p>Karakin, landing among two other teams. D282 takes three of them, S821 the fourth.</p>
+    <div class="verdict good">Done right</div><div class="meta">Karakin · 9 Aug · 5th</div>
+    <div class="zone-note"><span>Zone</span>First circle not even announced until 20 s in, then 250–390 m away with the blue standing still. Only the landing matters.</div></div>
+  <div class="scrolly" data-chapter="hotdrop">
+    <div class="graphic"><div class="gfx-box">
+      <div class="gfx-top"><div class="gfx-title" data-hud></div><button class="replay-btn">&#8635; Replay</button></div>
+      <div class="gfx-body"><canvas></canvas></div>
+      <div class="scrub"></div>
+    </div></div>
+    <div class="steps">
+      <div class="step" data-step="0"><div class="card"><span class="clock" data-clock></span>
+        <p>You land 220 m apart. <b class="d">D282</b> comes down in a compound with team <b class="e">A</b> and one of team <b class="e">B</b>. S686 shotgun: A2 knocked at 14 m, then 98 into A1 at 3 m. <b class="good">Both dead in nine seconds.</b></p>
+      </div></div>
+      <div class="step" data-step="1"><div class="card"><span class="clock" data-clock></span>
+        <p>B2 is 4–16 m away the whole time. D282 waits for him to show, then the Micro UZI: <b class="good">five hits in 0.2 s</b>, knocked. Kill at 68 s. D282 hasn't taken a single hit.</p>
+      </div></div>
+      <div class="step" data-step="2"><div class="card"><span class="clock" data-clock></span>
+        <p><b class="s">S821</b> landed alone. B1 is 171 m away. ACE32: four hits at 171 m, one hit back, and the kill at 124 s.</p>
+      </div></div>
+      <div class="step" data-step="3"><div class="card fix">
+        <h3>Keep doing this</h3>
+        <ul>
+          <li>D282's opener: shotgun first, then wait for the last one to come to you instead of hunting him.</li>
+          <li>S821 taking a long shot nobody else had.</li>
+          <li>One thing to change: landing 220 m apart. If D282 loses the first duel, there's nobody to revive him.</li>
+        </ul>
+        <div class="rule">Hot drop: land in the same compound. You won this one alone; you won't always.</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+<!-- ============================== 10 ============================== -->
+<section class="wrap" id="case-fourkill">
+  <div class="chap-head reveal"><div class="chap-num">CASE 10</div><h2>The Hill At The Edge</h2>
+    <p>Two teams fighting below you, the blue 50 m behind you and about to move at 10 m/s.</p>
+    <div class="verdict good">Done right</div><div class="meta">Erangel · 5 Jun · 3rd</div>
+    <div class="zone-note"><span>Zone</span>You're 1.1 km outside the next circle with the blue 40–55 m behind. 65 s in, it starts closing at 10 m/s.</div></div>
+  <div class="scrolly" data-chapter="fourkill">
+    <div class="graphic"><div class="gfx-box">
+      <div class="gfx-top"><div class="gfx-title" data-hud></div><button class="replay-btn">&#8635; Replay</button></div>
+      <div class="gfx-body"><canvas></canvas></div>
+      <div class="scrub"></div>
+    </div></div>
+    <div class="steps">
+      <div class="step" data-step="0"><div class="card"><span class="clock" data-clock></span>
+        <p>Team <b class="e">A</b> (HK416) is shooting team <b class="e">B</b> from 110 m. You're on the hill, above B. <b class="s">S821</b>: two Mini 14 hits on B2, A knocks him, S821 finishes.</p>
+      </div></div>
+      <div class="step" data-step="1"><div class="card"><span class="clock" data-clock></span>
+        <p>D282 finishes B1 with the M249 at 30 m. Then trades Mk12 shots with A1 at 119 m: three hits, and a 54 headshot back.</p>
+      </div></div>
+      <div class="step" data-step="2"><div class="card"><span class="clock" data-clock></span>
+        <p>D282 uses a med kit behind the crest. <b class="s">S821</b> knocks A2 from 112 m: <b class="good">three Mini 14 hits in under a second</b>.</p>
+      </div></div>
+      <div class="step" data-step="3"><div class="card"><span class="clock" data-clock></span>
+        <p>The blue arrives at 10 m/s. Instead of running, you push team A — they're stuck in it too. At 22 m: D282's M249 kills A1, S821 finishes A2. <b class="good">4 kills, none lost.</b></p>
+      </div></div>
+      <div class="step" data-step="4"><div class="card"><span class="clock" data-clock></span>
+        <p>Then <b class="hot">40 seconds of looting in the blue</b> — about 25 HP and an adrenaline for D282 — before a motorbike gets you out. You reach the circle 1.2 km away with S821 bandaging on the back.</p>
+      </div></div>
+      <div class="step" data-step="5"><div class="card fix">
+        <h3>Keep doing this</h3>
+        <ul>
+          <li>High ground, third-partying a fight that's already going, both of you shooting the same team.</li>
+          <li>Pushing team A in the blue: they had to cross it too, and they were weaker.</li>
+          <li>One thing to change: the loot stop. 40 s in a blue moving at 10 m/s, 1.1 km from safety, only works if a vehicle turns up.</li>
+        </ul>
+        <div class="rule">On the edge of a moving blue, win fast and leave fast. Loot what you need, not what's there.</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+<!-- ============================== 11 ============================== -->
+<section class="wrap" id="case-caughtcar">
+  <div class="chap-head reveal"><div class="chap-num">CASE 11</div><h2>Out Of The Car</h2>
+    <p>Hit in the car on the way to the circle, then a duo walks in on you. You heal first.</p>
+    <div class="verdict good">Done right</div><div class="meta">Erangel · 15 Nov · 3rd</div>
+    <div class="zone-note"><span>Zone</span>You get out right on the circle's edge, the blue behind you: 300 m at first, 10–20 m by the end. Only one side to watch.</div></div>
+  <div class="scrolly" data-chapter="caughtcar">
+    <div class="graphic"><div class="gfx-box">
+      <div class="gfx-top"><div class="gfx-title" data-hud></div><button class="replay-btn">&#8635; Replay</button></div>
+      <div class="gfx-body"><canvas></canvas></div>
+      <div class="scrub"></div>
+    </div></div>
+    <div class="steps">
+      <div class="step" data-step="0"><div class="card"><span class="clock" data-clock></span>
+        <p>Driving south to the circle, team <b class="e">B</b> hits D282 through the car. You get out on the circle's edge by the water, 2 m apart.</p>
+      </div></div>
+      <div class="step" data-step="1"><div class="card"><span class="clock" data-clock></span>
+        <p>Team <b class="e">A</b> walks in at 22–40 m. MP5K: 40 to D282's head, 41 to S821.</p>
+      </div></div>
+      <div class="step" data-step="2"><div class="card"><span class="clock" data-clock></span>
+        <p>Instead of shooting back hurt, <b class="good">you both heal</b>: D282's med kit back to 100, S821's first aid kit. Team A doesn't push.</p>
+      </div></div>
+      <div class="step" data-step="3"><div class="card"><span class="clock" data-clock></span>
+        <p>Then you take the fight back. S821's M249 on A1 at 28–34 m, D282's frag hits him for 54, S821 knocks him. D282's M249: <b class="good">66 headshot on A2 at 20 m</b>. Both dead.</p>
+      </div></div>
+      <div class="step" data-step="4"><div class="card"><span class="clock" data-clock></span>
+        <p>The blue is 10–20 m behind you and nobody can come from that side. The next circle appears 210 m away as the clip ends.</p>
+      </div></div>
+      <div class="step" data-step="5"><div class="card fix">
+        <h3>Keep doing this</h3>
+        <ul>
+          <li>Healing to full before taking the fight back. A team that has to cross open ground to you loses that fight.</li>
+          <li>Frags first, then both of you on the same player.</li>
+          <li>Playing the edge with the blue behind you: one direction to watch.</li>
+        </ul>
+        <div class="rule">Hurt at the start of a fight? Heal first. They have to come to you.</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+<!-- ============================== 12 ============================== -->
+<section class="wrap" id="case-rondo4">
+  <div class="chap-head reveal"><div class="chap-num">CASE 12</div><h2>Along The Blue</h2>
+    <p>Three minutes on the blue's edge with four teams shooting. You win every close fight — and pay for every long one.</p>
+    <div class="verdict mixed">Mixed</div><div class="meta">Rondo · 12 Nov · 2nd</div>
+    <div class="zone-note"><span>Zone</span>The whole clip is on the blue's edge (0–40 m) and 50–120 m outside the next circle. Everyone inside is looking out at you.</div></div>
+  <div class="scrolly" data-chapter="rondo4">
+    <div class="graphic"><div class="gfx-box">
+      <div class="gfx-top"><div class="gfx-title" data-hud></div><button class="replay-btn">&#8635; Replay</button></div>
+      <div class="gfx-body"><canvas></canvas></div>
+      <div class="scrub"></div>
+    </div></div>
+    <div class="steps">
+      <div class="step" data-step="0"><div class="card"><span class="clock" data-clock></span>
+        <p>On a hill right at the blue. <b class="e">J1</b> runs into S821: HK416, 44 then a <b class="good">56 headshot at 15 m</b>. Knock and kill.</p>
+      </div></div>
+      <div class="step" data-step="1"><div class="card"><span class="clock" data-clock></span>
+        <p><b class="e">B1</b> is on higher ground 125 m away, 13 m above. Kar98k: <b class="hot">89 headshot</b> on S821. 11 HP. Smokes.</p>
+      </div></div>
+      <div class="step" data-step="2"><div class="card"><span class="clock" data-clock></span>
+        <p>S821 heals — and B1 hits again: 68. Heals again — A2's SLR, <b class="hot">68 headshot</b>. Three heals in the same sightline, about 225 damage taken.</p>
+      </div></div>
+      <div class="step" data-step="3"><div class="card"><span class="clock" data-clock></span>
+        <p>You follow the blue edge south-east. A1's Mini 14 hits S821 for 71 and D282 for a 58 headshot from 114 m.</p>
+      </div></div>
+      <div class="step" data-step="4"><div class="card"><span class="clock" data-clock></span>
+        <p>Team <b class="e">I</b> walks into you at 29–37 m. S821's HK416 five hits, D282's JS9 the knock, then <b class="good">D282 kills both at 15 m</b>.</p>
+      </div></div>
+      <div class="step" data-step="5"><div class="card"><span class="clock" data-clock></span>
+        <p>Through the blue and into the circle, D282 down to 33 HP. You finish 2nd.</p>
       </div></div>
       <div class="step" data-step="6"><div class="card fix">
         <h3>In this fight you should</h3>
         <ul>
-          <li>After the long-range knock, don't walk up to that team. They're above you and you're in the open. Hold where you are, or go round the hill.</li>
-          <li><b class="d">D282:</b> after a hit, get out of the line of fire before you heal. One bandage behind cover is worth more than six in the open.</li>
-          <li>When a third party wipes a team next to you, you're next. Smoke, move, and aim where he'll come from.</li>
+          <li><b class="good">Keep:</b> the close fights. Three kills at 15–37 m without losing one.</li>
+          <li><b class="hot">Change:</b> after a long-range hit, move before you heal. The rifles were all inside the circle, so the far side of the hill was safe; the side facing in wasn't.</li>
         </ul>
-        <div class="rule">Heal behind cover, never where you were hit.</div>
+        <div class="rule">On a blue edge the shooters are all on one side. Put the hill between you and them before you heal.</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+<!-- ============================== 13 ============================== -->
+<section class="wrap" id="case-rondofinal">
+  <div class="chap-head reveal"><div class="chap-num">CASE 13</div><h2>The Rock</h2>
+    <p>Last three teams. The final circle sits on a wooded rock — and team B is on top of it.</p>
+    <div class="verdict mixed">Mixed</div><div class="meta">Rondo · 12 Nov · 2nd</div>
+    <div class="zone-note"><span>Zone</span>Final circle on top of the rock team B holds, 45 m above you. Blue 60–150 m away at 1 m/s: no hurry, but no way up either.</div></div>
+  <div class="scrolly" data-chapter="rondofinal">
+    <div class="graphic"><div class="gfx-box">
+      <div class="gfx-top"><div class="gfx-title" data-hud></div><button class="replay-btn">&#8635; Replay</button></div>
+      <div class="gfx-body"><canvas></canvas></div>
+      <div class="scrub"></div>
+    </div></div>
+    <div class="steps">
+      <div class="step" data-step="0"><div class="card"><span class="clock" data-clock></span>
+        <p><b class="s">S821</b>'s Mini 14 at 91 m knocks <b class="e">C2</b>. B1, up on the rock, finishes him.</p>
+      </div></div>
+      <div class="step" data-step="1"><div class="card"><span class="clock" data-clock></span>
+        <p>S821 keeps peeking at C1. C1 has an AWM: <b class="hot">84 at 89 m</b>. Knocked.</p>
+      </div></div>
+      <div class="step" data-step="2"><div class="card"><span class="clock" data-clock></span>
+        <p>D282 revives in 13 seconds. Team B kills C1. It's you two against team B — and they're above you.</p>
+      </div></div>
+      <div class="step" data-step="3"><div class="card"><span class="clock" data-clock></span>
+        <p>S821 starts a first aid kit. <b class="e">B1</b> is coming down the rock: 98 m, 42 m, 9 m.</p>
+      </div></div>
+      <div class="step" data-step="4"><div class="card"><span class="clock" data-clock></span>
+        <p>Groza: 99 to D282 in 0.3 s. S821 hits B1 four times. And the frag D282 throws as he goes down lands at S821's feet: <b class="hot">7 damage, on 7 HP</b>. 2nd place.</p>
+      </div></div>
+      <div class="step" data-step="5"><div class="card fix">
+        <h3>Could you have won it?</h3>
+        <ul>
+          <li>You couldn't get on the rock; B had it. So the question was where B could come from. While S821 heals, D282 aims at the one path down — B1 got the first shot from 10 m above.</li>
+          <li>After the knock on C2, stop peeking at the player with the AWM.</li>
+          <li>A frag at 9 m with your teammate on 7 HP: don't.</li>
+        </ul>
+        <div class="rule">Final circle on their rock: let them come down to you, with a gun on the path.</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+<!-- ============================== 14 ============================== -->
+<section class="wrap" id="case-miramar3">
+  <div class="chap-head reveal"><div class="chap-num">CASE 14</div><h2>Last Three</h2>
+    <p>A ridge, a team below you, a team above you, and a final circle that pulls you off your ridge.</p>
+    <div class="verdict mixed">Mixed</div><div class="meta">Miramar · 29 Jun · 2nd</div>
+    <div class="zone-note"><span>Zone</span>Final four teams. Your ridge is inside the last circle at first, but it closes north-west, towards team A's side, and pulls you down.</div></div>
+  <div class="scrolly" data-chapter="miramar3">
+    <div class="graphic"><div class="gfx-box">
+      <div class="gfx-top"><div class="gfx-title" data-hud></div><button class="replay-btn">&#8635; Replay</button></div>
+      <div class="gfx-body"><canvas></canvas></div>
+      <div class="scrub"></div>
+    </div></div>
+    <div class="steps">
+      <div class="step" data-step="0"><div class="card"><span class="clock" data-clock></span>
+        <p>You hold a small ridge 20 m above team <b class="e">B</b>. D282's HK416 from above: five hits, B2 knocked at 39 m.</p>
+      </div></div>
+      <div class="step" data-step="1"><div class="card"><span class="clock" data-clock></span>
+        <p>D282's Mk12 on B1 at 39–60 m: four hits, the last a headshot. <b class="good">Team B gone.</b> Team A kills C. Two teams left.</p>
+      </div></div>
+      <div class="step" data-step="2"><div class="card"><span class="clock" data-clock></span>
+        <p>Two minutes of chip damage against team <b class="e">A</b>, 100 m away and 10–20 m higher. S821's SLR hits A1 six times; he heals every time. The circle pulls you off the ridge.</p>
+      </div></div>
+      <div class="step" data-step="3"><div class="card"><span class="clock" data-clock></span>
+        <p>D282's Mk12: 59 headshot on A2. Team A answers: SKS 24, then a Kar98k <b class="hot">74 headshot</b>. S821 knocked.</p>
+      </div></div>
+      <div class="step" data-step="4"><div class="card"><span class="clock" data-clock></span>
+        <p>D282 revives (S821 on 10 HP), then smokes. A2 comes down with an MP5K: you kill him together at 38 m.</p>
+      </div></div>
+      <div class="step" data-step="5"><div class="card"><span class="clock" data-clock></span>
+        <p>A1 comes in with a Vector at 20 m. D282 on 80 HP, <b class="hot">S821 still on 10</b>. Five hits, both down. 2nd place.</p>
+      </div></div>
+      <div class="step" data-step="6"><div class="card fix">
+        <h3>Could you have won it?</h3>
+        <ul>
+          <li><b class="good">Keep:</b> the ridge against team B. Height and D282's Mk12 won that fight.</li>
+          <li><b class="hot">Change:</b> the chip war. Single body shots at 100 m on a player who can heal don't win. Either both shoot A1 at once, or save it for when he moves.</li>
+          <li>After the revive, S821 heals before anything else. On 10 HP S821 couldn't help in the last duel.</li>
+        </ul>
+        <div class="rule">In the final, a revive isn't done until the teammate has healed.</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+<!-- ============================== 15 ============================== -->
+<section class="wrap" id="case-building">
+  <div class="chap-head reveal"><div class="chap-num">CASE 15</div><h2>One Left On 21 HP</h2>
+    <p>Final four teams around one big building. The moment to win it lasted ten seconds.</p>
+    <div class="verdict mixed">Mixed</div><div class="meta">Miramar · 2 Nov · 2nd</div>
+    <div class="zone-note"><span>Zone</span>Last four teams; the final circle is on you. No zone pressure, but no room to move either.</div></div>
+  <div class="scrolly" data-chapter="building">
+    <div class="graphic"><div class="gfx-box">
+      <div class="gfx-top"><div class="gfx-title" data-hud></div><button class="replay-btn">&#8635; Replay</button></div>
+      <div class="gfx-body"><canvas></canvas></div>
+      <div class="scrub"></div>
+    </div></div>
+    <div class="steps">
+      <div class="step" data-step="0"><div class="card"><span class="clock" data-clock></span>
+        <p><b class="e">A1</b>'s M24: <b class="hot">100 to D282 in one headshot</b> from 52 m. Knocked instantly.</p>
+      </div></div>
+      <div class="step" data-step="1"><div class="card"><span class="clock" data-clock></span>
+        <p><b class="s">S821</b>: three smokes, revive. <b class="good">Exactly right.</b></p>
+      </div></div>
+      <div class="step" data-step="2"><div class="card"><span class="clock" data-clock></span>
+        <p>Heal and hold. A1's M24 hits S821 for 64. Teams B and C wipe each other.</p>
+      </div></div>
+      <div class="step" data-step="3"><div class="card"><span class="clock" data-clock></span>
+        <p>D282's Mini 14: 59 headshot on A2; the SKS back leaves D282 on 5 HP. Then A1 dies to the blue. <b class="good">A2 is alone, on 21 HP, 37 m away.</b></p>
+      </div></div>
+      <div class="step" data-step="4"><div class="card"><span class="clock" data-clock></span>
+        <p>You don't go. A2 heals to 100. You drift 35–40 m apart, and A2 meets D282 alone: AKM at 21 m, <b class="hot">knocked</b>. S821 is 35 m away with C2 close by.</p>
+      </div></div>
+      <div class="step" data-step="5"><div class="card"><span class="clock" data-clock></span>
+        <p>D282 bleeds out. S821 is alone against A2 and C2. 2nd place.</p>
+      </div></div>
+      <div class="step" data-step="6"><div class="card fix">
+        <h3>Could you have won it?</h3>
+        <ul>
+          <li>The moment was A2 alone on 21 HP, 37 m away. A 2-v-1 against a hurt player is the best fight you'll get in a final. D282 was on 5 HP, so S821 pushes with D282 covering, or you both go after a 4-second bandage.</li>
+          <li>After that, stay together: 35 m apart in a final turns a 2-v-1 into two 1-v-1s.</li>
+        </ul>
+        <div class="rule">Last team down to one hurt player? Push it now, together.</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+<!-- ============================== 16 ============================== -->
+<section class="wrap" id="case-dinner617">
+  <div class="chap-head reveal"><div class="chap-num">CASE 16</div><h2>The Edge</h2>
+    <p>Six teams left. You let them fight in front of you, with the blue at your backs as a wall.</p>
+    <div class="verdict good">Done right</div><div class="meta">Erangel · 17 Jun · Winner</div>
+    <div class="zone-note"><span>Zone</span>The blue is 2–30 m behind you for the whole final. Nobody can come from behind; you only watch one way.</div></div>
+  <div class="scrolly" data-chapter="dinner617">
+    <div class="graphic"><div class="gfx-box">
+      <div class="gfx-top"><div class="gfx-title" data-hud></div><button class="replay-btn">&#8635; Replay</button></div>
+      <div class="gfx-body"><canvas></canvas></div>
+      <div class="scrub"></div>
+    </div></div>
+    <div class="steps">
+      <div class="step" data-step="0"><div class="card"><span class="clock" data-clock></span>
+        <p>Six teams left. You sit 4–8 m apart on the blue's edge. Teams A, D and E fight each other in front of you, and you hardly shoot.</p>
+      </div></div>
+      <div class="step" data-step="1"><div class="card"><span class="clock" data-clock></span>
+        <p>S821 trades with <b class="e">B1</b> at 57 m: SLR 25, then an <b class="hot">AWM 93 headshot</b> back. Knocked. D282 smokes.</p>
+      </div></div>
+      <div class="step" data-step="2"><div class="card"><span class="clock" data-clock></span>
+        <p>B1 walks in to finish S821. <b class="d">D282</b>: M249, 42 headshot and two more at 5 m. <b class="good">Kill.</b> Revive.</p>
+      </div></div>
+      <div class="step" data-step="3"><div class="card"><span class="clock" data-clock></span>
+        <p><b class="e">F2</b> is hiding 3–25 m from you on 6–35 HP. D282's frag finishes him. Team E's second player dies to the blue.</p>
+      </div></div>
+      <div class="step" data-step="4"><div class="card"><span class="clock" data-clock></span>
+        <p>Final circle. Team D kills team E: two teams left. You move with the blue, 6–30 m apart.</p>
+      </div></div>
+      <div class="step" data-step="5"><div class="card"><span class="clock" data-clock></span>
+        <p>2-v-2 at 28–30 m. D282: M249, <b class="good">54 headshot knock on D2</b>. S821: ACE32, four hits on D1. <b class="good">Chicken dinner.</b></p>
+      </div></div>
+      <div class="step" data-step="6"><div class="card fix">
+        <h3>Keep doing this</h3>
+        <ul>
+          <li>The edge, with one side to watch. Letting the others fight. Smoke, then revive. Killing the player who comes to finish your teammate.</li>
+          <li>The last fight together, 6 m apart: both of you won your own duel at the same moment.</li>
+        </ul>
+        <div class="rule">In a final, the blue behind you is a wall. Let the others fight in front of it.</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+<!-- ============================== 17 ============================== -->
+<section class="wrap" id="case-dinnertaego">
+  <div class="chap-head reveal"><div class="chap-num">CASE 17</div><h2>The Pincer</h2>
+    <p>The last enemy is one player. One of you holds, the other walks round.</p>
+    <div class="verdict good">Done right</div><div class="meta">Taego · 22 Sep · Winner</div>
+    <div class="zone-note"><span>Zone</span>Last two teams, inside the final circle; the blue 15–25 m behind you.</div></div>
+  <div class="scrolly" data-chapter="dinnertaego">
+    <div class="graphic"><div class="gfx-box">
+      <div class="gfx-top"><div class="gfx-title" data-hud></div><button class="replay-btn">&#8635; Replay</button></div>
+      <div class="gfx-body"><canvas></canvas></div>
+      <div class="scrub"></div>
+    </div></div>
+    <div class="steps">
+      <div class="step" data-step="0"><div class="card"><span class="clock" data-clock></span>
+        <p>Last two teams: you, and one player, <b class="e">A1</b>, 75–85 m away and 8 m above. Mk14: 37 on S821.</p>
+      </div></div>
+      <div class="step" data-step="1"><div class="card"><span class="clock" data-clock></span>
+        <p>S821 heals and lands an M24 hit (36). D282 starts walking round to the side: the gap goes from 25 m to 67 m. Three frags to keep A1's head down.</p>
+      </div></div>
+      <div class="step" data-step="2"><div class="card"><span class="clock" data-clock></span>
+        <p>A1 turns on D282: P90 from 34–44 m, knocked. In that same second <b class="s">S821</b>'s M24: <b class="good">44 and 39 from 86 m</b>. Chicken dinner.</p>
+      </div></div>
+      <div class="step" data-step="3"><div class="card fix">
+        <h3>Keep doing this</h3>
+        <ul>
+          <li>A pincer: one keeps a long gun on him, the other walks round. He can only look one way, and whichever way he picks, the other one shoots.</li>
+          <li>This is the one time splitting up is right: two against one, both of you able to see him.</li>
+        </ul>
+        <div class="rule">Last enemy on his own? Split on purpose: one holds with a rifle, one flanks.</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+<!-- ============================== 18 ============================== -->
+<section class="wrap" id="case-dinner1110">
+  <div class="chap-head reveal"><div class="chap-num">CASE 18</div><h2>Five For The Win</h2>
+    <p>Five teams in the final circle. Every kill on a player who was already hurt.</p>
+    <div class="verdict good">Done right</div><div class="meta">Erangel · 10 Nov · Winner</div>
+    <div class="zone-note"><span>Zone</span>Last five teams, final circle. The blue comes within 5 m of you once; you step back in and keep going.</div></div>
+  <div class="scrolly" data-chapter="dinner1110">
+    <div class="graphic"><div class="gfx-box">
+      <div class="gfx-top"><div class="gfx-title" data-hud></div><button class="replay-btn">&#8635; Replay</button></div>
+      <div class="gfx-body"><canvas></canvas></div>
+      <div class="scrub"></div>
+    </div></div>
+    <div class="steps">
+      <div class="step" data-step="0"><div class="card"><span class="clock" data-clock></span>
+        <p>Five teams. <b class="e">B2</b> wipes team A in front of you with an MP5K. You're 5–12 m apart.</p>
+      </div></div>
+      <div class="step" data-step="1"><div class="card"><span class="clock" data-clock></span>
+        <p><b class="s">S821</b>'s HK416: 42 headshot, <b class="e">C1</b> knocked at 59 m, then C2 at 24 m. <b class="good">Team C gone.</b></p>
+      </div></div>
+      <div class="step" data-step="2"><div class="card"><span class="clock" data-clock></span>
+        <p>The blue reaches you at 40 s; you step back in. S821: <b class="good">56 headshot on D1</b> at 47 m. Dead.</p>
+      </div></div>
+      <div class="step" data-step="3"><div class="card"><span class="clock" data-clock></span>
+        <p><b class="d">D282</b>'s Mini 14: <b class="good">59 headshot on B2</b> at 48 m, knocked. Then the M249 on B1 at 16–19 m. <b class="good">Chicken dinner</b> — and S821's lowest HP was 72.</p>
+      </div></div>
+      <div class="step" data-step="4"><div class="card fix">
+        <h3>Keep doing this</h3>
+        <ul>
+          <li>Every kill was on a player who'd just been in a fight: hurt, knocked, or being revived.</li>
+          <li>4–12 m apart the whole time, both shooting the same team.</li>
+        </ul>
+        <div class="rule">In the final, shoot the team that just fought. Never the one that's waiting.</div>
       </div></div>
     </div>
   </div>
@@ -521,19 +907,21 @@
 
 <!-- ============================== SCORECARD ============================== -->
 <section class="wrap">
-  <div class="chap-head reveal"><div class="chap-num">THE RULES</div><h2>Eight Fights, Eight Rules</h2>
+  <div class="chap-head reveal"><div class="chap-num">THE RULES</div><h2>Eighteen Fights, Eighteen Rules</h2>
     <p>One line from each fight. Tap a card to see that replay again.</p></div>
   <div class="score" id="score"></div>
 </section>
 
 <footer>
-  <div class="sign">8 fights from 10 games · Monday 23 November 2026</div>
+  <div class="sign">18 fights · 23 November 2026, plus ten from June – November</div>
   Replays are built by <code>filmroom_extract.py</code> from the raw match data and stored in <code>stats-data/filmroom.json</code>.
   The text was written by hand after reading each fight.
   <ul class="method">
     <li><b>Positions:</b> every event that carries a player's location (position pings every 10 s, plus every shot, hit, heal and throw),
       joined up in straight lines. Between events the path is an estimate, so players can seem to cut corners or pass through walls.</li>
     <li><b>Hits, knocks, kills, revives, heals</b> are exact, to the tenth of a second.</li>
+    <li><b>Zone:</b> the blue edge and the white (next) circle come from the game's own zone updates, every ~10 s, drawn between them.
+      Every case was read against them: how far each of you was from the blue and from the next circle, and whether the blue was moving.</li>
     <li><b>Throwables</b> are drawn where they were thrown from. The data doesn't say where they landed.</li>
     <li><b>Enemies</b> are labelled by team (A, B, …) and number, not by name. Red = a team that hit you or that you hit in this clip;
       purple = other players inside the frame.</li>
@@ -557,13 +945,13 @@ const STEPS = {
   gap700: [
     {a:0,b:40, ann:[{pin:['S821',30],text:'Mk12, 120 m from team A'}]},
     {a:38,b:70, ann:[{ring:['S821',50],r:14,text:'three peeks from this spot',tone:'bad'}]},
-    {a:68,b:118, ann:[]},
-    {a:118,b:160, ann:[{ring:['A1',145],r:22,text:'team A never left',tone:'bad'}]},
+    {a:50,b:80, ann:[{arrow:[['D282',55],['S821',60]],text:'the pickup',tone:'good'}]},
+    {a:78,b:160, ann:[{ring:['A1',145],r:22,text:'team A never left',tone:'bad'}]},
     {a:0,b:160, fix:true, ann:[{ring:['S821',30],r:100,text:'D282 should be inside here',tone:'good'}]},
   ],
   compound: [
     {a:0,b:20, ann:[]},
-    {a:18,b:52, ann:[{pin:['D282',50],text:'2 kills, UMP45',tone:'good'}]},
+    {a:18,b:52, ann:[{pin:['D282',50],text:'2 kills · 5 HP left',tone:'good'}]},
     {a:50,b:72, ann:[{ring:['D282',56],r:25,text:'S821 should be inside this circle',tone:'good'}]},
     {a:70,b:100, ann:[]},
     {a:0,b:100, fix:true, ann:[{ring:['D282',40],r:30,text:'loot inside 30 m',tone:'good'}]},
@@ -571,7 +959,7 @@ const STEPS = {
   cleanup: [
     {a:0,b:28, ann:[]},
     {a:24,b:42, ann:[{ring:['D282',31],r:20,text:'knocked alone',tone:'bad'}]},
-    {a:40,b:136, ann:[]},
+    {a:40,b:136, ann:[{ring:['A1',70],r:14,text:'A1 guards the body',tone:'bad'},{pin:['D282',80],text:'the bait',tone:'bad'}]},
     {a:134,b:176, ann:[{pin:['S821',170],text:'4 hits in 2 s at 73 m',tone:'good'}]},
     {a:174,b:245, ann:[{pin:['S821',224],text:'pushes the revive',tone:'good'}]},
     {a:0,b:245, fix:true, ann:[{arrow:[['S821',20],['D282',20]],text:'stay together'}]},
@@ -584,9 +972,9 @@ const STEPS = {
     {a:0,b:65, fix:true, ann:[]},
   ],
   ram: [
-    {a:0,b:12, ann:[{ring:['A2',5],r:10,text:"A2: hasn't moved",tone:'bad'}]},
-    {a:8,b:30, ann:[{arrow:[['S821',10],['A2',20]],text:'straight at him',tone:'bad'}]},
-    {a:27,b:40, ann:[{pin:['D282',29],text:'79 dmg from 69 m',tone:'good'}]},
+    {a:0,b:10, ann:[{ring:['A2',5],r:10,text:"A2: hasn't moved",tone:'bad'}]},
+    {a:6,b:22, ann:[{arrow:[['S821',10],['A2',20]],text:'straight at him',tone:'bad'}]},
+    {a:20,b:40, ann:[{pin:['D282',29],text:'79 dmg from 69 m',tone:'good'}]},
     {a:38,b:60, ann:[]},
     {a:0,b:60, fix:true, ann:[{ring:['D282',5],r:16,text:'fight from here, both rifles',tone:'good'}]},
   ],
@@ -607,23 +995,112 @@ const STEPS = {
   ],
   lowground: [
     {a:0,b:20, ann:[{pin:['S821',10],text:'knock at 171 m',tone:'good'}]},
-    {a:18,b:74, ann:[{ring:['E1',45],r:25,text:'team E: on the hill',tone:'bad'}]},
+    {a:18,b:74, ann:[{ring:['E1',45],r:25,text:'team E: the ruin on top',tone:'bad'},{pin:['D282',47],text:'barracks: cover',tone:'good'}]},
     {a:72,b:102, ann:[{ring:['D282',84],r:10,text:'heals where he was hit',tone:'bad'}]},
     {a:100,b:150, ann:[{pin:['B1',125],text:'third party wipes E',tone:'bad'}]},
     {a:148,b:206, ann:[{ring:['D282',195],r:10,text:'six heals, still in sight',tone:'bad'}]},
     {a:204,b:230, ann:[{pin:['B1',219],text:'B1 comes for you',tone:'bad'}]},
-    {a:0,b:230, fix:true, ann:[{ring:['E1',45],r:25,text:'stay off this hill',tone:'good'},{ring:['D282',80],r:12,text:'heal behind cover',tone:'good'}]},
+    {a:0,b:230, fix:true, ann:[{pin:['D282',60],text:'hold the barracks',tone:'good'},{ring:['D282',80],r:12,text:'heal behind cover',tone:'good'}]},
+  ],
+  hotdrop: [
+    {a:0,b:22, ann:[{pin:['D282',21],text:'2 kills, S686',tone:'good'}]},
+    {a:20,b:70, ann:[{pin:['D282',50],text:'Micro UZI, 5 hits',tone:'good'}]},
+    {a:68,b:128, ann:[{pin:['S821',84],text:'ACE32 at 171 m',tone:'good'}]},
+    {a:0,b:135, fix:true, ann:[]},
+  ],
+  fourkill: [
+    {a:0,b:24, ann:[{pin:['S821',22],text:'Mini 14 from the hill',tone:'good'}]},
+    {a:22,b:42, ann:[{pin:['D282',31],text:'M249, B1 down',tone:'good'}]},
+    {a:40,b:62, ann:[{pin:['S821',52],text:'knock at 112 m',tone:'good'}]},
+    {a:62,b:95, ann:[{pin:['D282',91],text:'push in the blue',tone:'good'}]},
+    {a:95,b:140, ann:[{ring:['D282',115],r:20,text:'40 s in the blue',tone:'bad'}]},
+    {a:0,b:140, fix:true, ann:[]},
+  ],
+  caughtcar: [
+    {a:0,b:20, ann:[{pin:['D282',17],text:'out at the edge',tone:'good'}]},
+    {a:20,b:55, ann:[]},
+    {a:55,b:72, ann:[{pin:['D282',59],text:'med kit: back to 100',tone:'good'}]},
+    {a:72,b:122, ann:[{pin:['S821',110],text:'M249 knock',tone:'good'},{pin:['D282',119],text:'66 HS at 20 m',tone:'good'}]},
+    {a:118,b:135, ann:[]},
+    {a:0,b:135, fix:true, ann:[]},
+  ],
+  rondo4: [
+    {a:0,b:20, ann:[{pin:['S821',16],text:'J1 at 15 m',tone:'good'}]},
+    {a:20,b:48, ann:[{ring:['B1',33],r:12,text:'B1: Kar98k, 13 m above',tone:'bad'}]},
+    {a:45,b:100, ann:[{ring:['S821',70],r:10,text:'healing in their line',tone:'bad'}]},
+    {a:95,b:150, ann:[]},
+    {a:148,b:175, ann:[{pin:['D282',171],text:'JS9, 2 kills',tone:'good'}]},
+    {a:172,b:195, ann:[]},
+    {a:0,b:195, fix:true, ann:[{ring:['S821',70],r:18,text:'heal on the far side',tone:'good'}]},
+  ],
+  rondofinal: [
+    {a:0,b:25, ann:[{pin:['S821',21],text:'knock at 91 m',tone:'good'}]},
+    {a:22,b:36, ann:[{ring:['C1',30],r:12,text:'AWM',tone:'bad'}]},
+    {a:34,b:50, ann:[]},
+    {a:48,b:58, ann:[{arrow:[['B1',45],['B1',57]],text:'B1 comes down',tone:'bad'}]},
+    {a:56,b:70, ann:[{pin:['D282',58],text:'own frag',tone:'bad'}]},
+    {a:0,b:70, fix:true, ann:[]},
+  ],
+  miramar3: [
+    {a:0,b:52, ann:[{pin:['D282',49],text:'from 20 m above',tone:'good'}]},
+    {a:50,b:88, ann:[{pin:['D282',83],text:'Mk12, B1 dead',tone:'good'}]},
+    {a:85,b:182, ann:[{ring:['A1',140],r:12,text:'heals after every hit',tone:'bad'}]},
+    {a:180,b:212, ann:[]},
+    {a:208,b:236, ann:[{pin:['D282',232],text:'A2 down',tone:'good'}]},
+    {a:234,b:245, ann:[{pin:['S821',238],text:'still 10 HP',tone:'bad'}]},
+    {a:0,b:245, fix:true, ann:[]},
+  ],
+  building: [
+    {a:0,b:12, ann:[{pin:['A1',9],text:'M24 from 52 m',tone:'bad'}]},
+    {a:10,b:36, ann:[{pin:['S821',30],text:'3 smokes, revive',tone:'good'}]},
+    {a:34,b:100, ann:[]},
+    {a:98,b:122, ann:[{pin:['A2',110],text:'alone · 21 HP',tone:'good'}]},
+    {a:118,b:145, ann:[{ring:['D282',140],r:12,text:'1-v-1, not 2-v-1',tone:'bad'}]},
+    {a:145,b:180, ann:[]},
+    {a:0,b:180, fix:true, ann:[]},
+  ],
+  dinner617: [
+    {a:0,b:52, ann:[]},
+    {a:50,b:72, ann:[{pin:['B1',53],text:'AWM',tone:'bad'}]},
+    {a:70,b:80, ann:[{pin:['D282',74],text:'M249 at 5 m',tone:'good'}]},
+    {a:78,b:155, ann:[{pin:['F2',150],text:'frag',tone:'good'}]},
+    {a:152,b:216, ann:[]},
+    {a:214,b:230, ann:[{pin:['D282',219],text:'D2 knocked',tone:'good'},{pin:['S821',220],text:'D1 dead',tone:'good'}]},
+    {a:0,b:230, fix:true, ann:[]},
+  ],
+  dinnertaego: [
+    {a:0,b:25, ann:[{ring:['A1',15],r:10,text:'the last one',tone:'bad'}]},
+    {a:25,b:62, ann:[{arrow:[['D282',40],['D282',72]],text:'D282 flanks',tone:'good'}]},
+    {a:60,b:85, ann:[{pin:['S821',79],text:'M24 from 86 m',tone:'good'}]},
+    {a:0,b:85, fix:true, ann:[]},
+  ],
+  dinner1110: [
+    {a:0,b:15, ann:[]},
+    {a:14,b:36, ann:[{pin:['S821',17],text:'C1 knocked at 59 m',tone:'good'}]},
+    {a:34,b:64, ann:[{pin:['S821',61],text:'D1 dead',tone:'good'}]},
+    {a:62,b:90, ann:[{pin:['D282',72],text:'B2 knocked',tone:'good'}]},
+    {a:0,b:90, fix:true, ann:[]},
   ],
 };
 const RULES = {
-  gap700:   ['bad',  '700 Metres',            'Never more than 100 m apart. At 700 m you\'re two solo players.'],
-  compound: ['bad',  'The Next House',        'First five minutes: loot within 30 m, so one of you can shoot back straight away when the other is fighting.'],
-  cleanup:  ['mixed','The Clean-Up',          'Flank, knock from range, push the revive. And don\'t let the gap open in the first place.'],
-  cardoor:  ['good', 'Shoot The Car',         'A car driving at you is a gift: wait together, shoot the same car, smoke before you revive.'],
-  ram:      ['bad',  'Don\'t Drive At Him',   'Use the car to leave a fight, not to start one with a player who\'s waiting for you.'],
-  sks:      ['mixed','One Down, One Watching','After a knock, the other player is looking for a new angle. Stay in cover until the whole team is down.'],
-  exitcar:  ['mixed','The Car Door',          'Heal in the car, and get out with 75 HP or more. Never stop where another car just stopped.'],
-  lowground:['bad',  'The Hill',              'Don\'t walk uphill into a team, and heal behind cover, never where you were hit.'],
+  gap700: ["bad", "700 Metres", "Land and loot within reach of one car. The first circle can be 3 km away."],
+  compound: ["bad", "The Next House", "First five minutes: within 30 m. After a fight, heal before anything else."],
+  cleanup: ["mixed", "The Clean-Up", "Flank, knock from range, push the revive. And don't let the gap open in the first place."],
+  cardoor: ["good", "Shoot The Car", "A car driving at you is a gift: wait together, shoot the same car, smoke before you revive."],
+  ram: ["bad", "Don't Drive At Him", "A new circle tells you where to go, not when. Check the blue before you rush."],
+  sks: ["mixed", "One Down, One Watching", "After a knock, the other player is looking for a new angle. Stay in cover until the whole team is down."],
+  exitcar: ["mixed", "The Car Door", "Heal in the car, and get out with 75 HP or more. Never stop where another car just stopped."],
+  lowground: ["mixed", "The Hill", "When the zone forces you uphill: move between smokes, and heal only behind cover."],
+  hotdrop: ["good", "Four On The Drop", "Hot drop: land in the same compound. You won this one alone; you won't always."],
+  fourkill: ["good", "The Hill At The Edge", "On the edge of a moving blue, win fast and leave fast. Loot what you need, not what's there."],
+  caughtcar: ["good", "Out Of The Car", "Hurt at the start of a fight? Heal first. They have to come to you."],
+  rondo4: ["mixed", "Along The Blue", "On a blue edge the shooters are all on one side. Put the hill between you and them before you heal."],
+  rondofinal: ["mixed", "The Rock", "Final circle on their rock: let them come down to you, with a gun on the path."],
+  miramar3: ["mixed", "Last Three", "In the final, a revive isn't done until the teammate has healed."],
+  building: ["mixed", "One Left On 21 HP", "Last team down to one hurt player? Push it now, together."],
+  dinner617: ["good", "The Edge", "In a final, the blue behind you is a wall. Let the others fight in front of it."],
+  dinnertaego: ["good", "The Pincer", "Last enemy on his own? Split on purpose: one holds with a rifle, one flanks."],
+  dinner1110: ["good", "Five For The Win", "In the final, shoot the team that just fought. Never the one that's waiting."],
 };
 
 /* ---------------- reveal + progress ---------------- */
@@ -684,6 +1161,17 @@ function stateAt(tr, t) {
   while (hi-lo > 1) { const m = (lo+hi)>>1; if (p[m][0] <= t) lo = m; else hi = m; }
   const A = p[lo], B = p[hi], f = (t-A[0])/((B[0]-A[0])||1);
   return {x:A[1]+(B[1]-A[1])*f, y:A[2]+(B[2]-A[2])*f, hp:A[3], veh:A[4], dbno:A[5], age:Math.min(t-A[0], B[0]-t)};
+}
+
+// zone at clip time t: blue edge (bx,by,br) + next circle (wx,wy,wr), linear between the ~10 s game updates
+function zoneAt(c, t) {
+  const Z = c.zone; if (!Z || !Z.length) return null;
+  const i = Z.findIndex(z => z[0] > t);            // first update after t
+  const A = i < 0 ? Z[Z.length-1] : Z[Math.max(0, i-1)], B = i < 0 ? A : Z[i];
+  const f = B[0] > A[0] ? Math.max(0, Math.min(1, (t-A[0])/(B[0]-A[0]))) : 0, L = (u, v) => u + (v-u)*f;
+  // the next circle jumps when it's announced, so use the last update at or before t (A), never a blend
+  const W = A;
+  return {bx:L(A[1],B[1]), by:L(A[2],B[2]), br:L(A[3],B[3]), wx:W[4], wy:W[5], wr:W[6], teams:A[7], moving:B[3] < A[3] - 1};
 }
 
 class Replay {
@@ -761,6 +1249,16 @@ class Replay {
       ctx.drawImage(this.img, (V.cx-V.half)*q, (V.cy-V.half)*q, 2*V.half*q, 2*V.half*q, ox, oy, size, size); }
     else { ctx.fillStyle='#1b1a15'; ctx.fillRect(ox,oy,size,size); }
     ctx.fillStyle = 'rgba(14,13,10,.32)'; ctx.fillRect(ox,oy,size,size);
+    // zone: blue outside the blue edge, white line = next circle
+    const Z = zoneAt(c, t);
+    if (Z) {
+      ctx.beginPath(); ctx.rect(ox,oy,size,size); ctx.arc(X(Z.bx), Y(Z.by), Math.max(0, Z.br*k), 0, Math.PI*2);
+      ctx.fillStyle = 'rgba(40,90,220,.24)'; ctx.fill('evenodd');
+      ctx.beginPath(); ctx.arc(X(Z.bx), Y(Z.by), Math.max(0, Z.br*k), 0, Math.PI*2);
+      ctx.strokeStyle = 'rgba(91,140,255,.95)'; ctx.lineWidth = 2.5; ctx.stroke();
+      if (Z.wr > 0) { ctx.beginPath(); ctx.arc(X(Z.wx), Y(Z.wy), Z.wr*k, 0, Math.PI*2);
+        ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 1.8; ctx.stroke(); }
+    }
     // scale bar
     const nice = [10,20,25,50,100,200,250,500].find(v => v*k > size*0.14) || 500;
     ctx.fillStyle = 'rgba(14,13,10,.7)'; ctx.fillRect(ox+size-nice*k-24, oy+size-30, nice*k+16, 22);
@@ -863,7 +1361,9 @@ class Replay {
     // HUD + scrub head
     const hp = l => { const tr = c.byLabel[l]; if (!tr) return ''; if (tr.death!=null && t >= tr.death) return `<b style="color:${COL[l]}">${l}</b> dead`;
       const s = stateAt(tr, t); if (!s) return ''; return `<b style="color:${COL[l]}">${l}</b> ${s.dbno ? '<span style="color:#ff7b7f">knocked</span>' : Math.round(s.hp)+' HP'}`; };
-    this.hud.innerHTML = `${c.map} · ${mmss(c.g0+t)} &nbsp; ${hp('D282')} &nbsp; ${hp('S821')}`;
+    const Zh = zoneAt(c, t);
+    this.hud.innerHTML = `${c.map} · ${mmss(c.g0+t)} &nbsp; ${hp('D282')} &nbsp; ${hp('S821')}`
+      + (Zh ? ` &nbsp;<span style="color:var(--muted)">${Zh.teams} teams · blue <span style="color:${Zh.moving ? '#8fb0ff' : 'inherit'}">${Zh.moving ? 'moving' : 'still'}</span></span>` : '');
     this.headEl.style.left = (t/c.dur*100)+'%';
   }
   tag(ctx, text, x, y, col, w) {

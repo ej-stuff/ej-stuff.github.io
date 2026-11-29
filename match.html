@@ -105,8 +105,10 @@ h1 {
   border-radius: 10px;
   overflow: hidden;
   aspect-ratio: 1;
-  width: 100%;
-  max-height: 78vh;
+  /* Square box sized to the map: on wide screens 100% width is taller than 78vh, which left
+     an empty band beside the (square) canvas. min() keeps the window exactly map-sized. */
+  width: min(100%, 78vh);
+  margin: 0 auto;
   user-select: none;
 }
 .map-wrap canvas {
