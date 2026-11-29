@@ -525,7 +525,7 @@ tr.match-row.current td:first-child { border-left: 2px solid var(--accent); }
     <a href="stats.html">PUBG Stats</a>
     <a href="mapanalysis.html">Map Analysis</a>
     <a href="match.html" class="nav-cur">Match Analysis</a>
-    <a href="solo.html">Solo Analysis</a>
+    <a href="match.html?solo=1">Solo Analysis</a>
     <a href="weapons.html">Weapon Stats</a>
     <a href="records.html">Personal Records</a>
     <a href="filmroom.html">The Film Room</a>
@@ -780,7 +780,8 @@ let WS_DATA           = null;  // weapon_stats.json (top weapons per match)
 let ALL_MATCHES       = null;  // matches.json array (newest-first)
 let CURRENT_MATCH_IDX = -1;    // index of current match in ALL_MATCHES
 let excludeSolo       = true;  // hide solo-mode matches from the list by default
-// Solo mode (match.html?id=…&solo=1, opened from solo.html): list/navigation only covers
+// Solo mode (match.html?solo=1 — the "Solo Analysis" nav entry): same page, different input.
+// The match list / selector / navigation only cover
 // games where exactly one of D282/S821 played. Colours stay the same: D282 orange,
 // S821 blue, random teammates green (TEAMMATE_COLOR).
 const SOLO_MODE = new URLSearchParams(location.search).get('solo') === '1';
@@ -1377,20 +1378,17 @@ async function boot() {
   }
 
   if (SOLO_MODE) {
-    if (!id) { location.replace('solo.html'); return; }
     let solo = [];
     try { solo = await fetch('stats-data/solo_matches.json').then(r => r.json()); } catch {}
     SOLO_BY_ID  = Object.fromEntries(solo.map(m => [m.match_id, m]));
     ALL_MATCHES = ALL_MATCHES.filter(m => SOLO_BY_ID[m.match_id]);
     excludeSolo = false;
-    document.querySelector('.bc-home').href        = 'solo.html';
-    document.querySelector('.bc-home').textContent = 'Solo Matches';
-    document.getElementById('bcMatchesLink').style.display = 'none';
-    document.getElementById('bcMatchesLink').previousElementSibling.style.display = 'none';
+    document.getElementById('bcMatchesLink').href        = 'match.html?solo=1';
+    document.getElementById('bcMatchesLink').textContent = 'Solo Matches';
     document.getElementById('soloFilterBtn').style.display = 'none';
     document.querySelector('#matchListPanel .panel-title').textContent = 'Solo Matches';
     document.querySelectorAll('#siteNavMenu a').forEach(a =>
-      a.classList.toggle('nav-cur', a.getAttribute('href') === 'solo.html'));
+      a.classList.toggle('nav-cur', a.getAttribute('href') === 'match.html?solo=1'));
   }
 
   if (!id) {
@@ -4152,6 +4150,7 @@ function updateLoadout(t) {
    MATCH SELECTOR — full-page list when no ?id= in URL
 ============================================================================ */
 function showMatchSelector() {
+  if (SOLO_MODE) { showSoloSelector(); return; }
   document.title = 'Match History — PUBG';
   document.querySelector('.wrap').innerHTML = `
     <nav class="breadcrumb">
@@ -4249,6 +4248,38 @@ function renderMatchTable(containerId, currentId) {
     </div>`;
 }
 
+// Solo selector (match.html?solo=1, no id): player filter + summary + solo match list.
+let soloPlayerFilter = 'all';
+function showSoloSelector() {
+  document.title = 'Solo Analysis — PUBG';
+  document.querySelector('.wrap').innerHTML = `
+    <nav class="breadcrumb">
+      <a href="stats.html" class="bc-home">PUBG Stats</a>
+      <span class="bc-sep">▸</span>
+      <span class="bc-cur">Solo Matches</span>
+    </nav>
+    <div class="hd">
+      <h1>Solo Analysis</h1>
+      <div class="subtitle">Games only one of us played — solo, or duo/squad with random teammates
+        (<span style="color:${TEAMMATE_COLOR}">green</span> on the map). Kept out of every other page.
+        Select a match to open the interactive map.</div>
+    </div>
+    <div class="panel">
+      <div style="margin-bottom:10px;display:flex;gap:6px;flex-wrap:wrap">
+        ${['all', 'D282', 'S821'].map(p => `<button class="nav-btn solo-player-btn${p === soloPlayerFilter ? ' active' : ''}"
+           data-p="${p}" onclick="setSoloPlayer('${p}')">${p === 'all' ? 'Both' : p}</button>`).join('')}
+      </div>
+      <div id="soloSummary" style="font-size:13px;color:var(--muted);margin-bottom:10px"></div>
+      <div id="matchSelectorContainer"></div>
+    </div>`;
+  renderMatchTable('matchSelectorContainer', null);
+}
+function setSoloPlayer(p) {
+  soloPlayerFilter = p;
+  document.querySelectorAll('.solo-player-btn').forEach(b => b.classList.toggle('active', b.dataset.p === p));
+  renderMatchTable('matchSelectorContainer', null);
+}
+
 // Match list for solo mode: one row per game, coloured by whoever played it.
 function renderSoloTable(el, currentId) {
   const fmts = s => s == null ? '—' : `${Math.floor(s / 60)}:${String(Math.round(s) % 60).padStart(2, '0')}`;
@@ -4257,7 +4288,20 @@ function renderSoloTable(el, currentId) {
     return `${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')} `
          + `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
   };
-  const rows = ALL_MATCHES.map(m => SOLO_BY_ID[m.match_id]).filter(Boolean).map(r => {
+  const list = ALL_MATCHES.map(m => SOLO_BY_ID[m.match_id]).filter(Boolean)
+    .filter(r => soloPlayerFilter === 'all' || r.player === soloPlayerFilter);
+  const sumEl = document.getElementById('soloSummary');
+  if (sumEl) sumEl.innerHTML = ['D282', 'S821'].map(p => {
+    const ms = list.filter(r => r.player === p);
+    if (!ms.length) return '';
+    const n = ms.length, sum = k => ms.reduce((s, r) => s + (r[k] || 0), 0);
+    const deaths = ms.filter(r => r.placement !== 1).length;
+    return `<div><b style="color:${PLAYER_COLOR[p]}">${p}</b> · ${n} games · ${ms.filter(r => r.placement === 1).length} wins`
+         + ` · ${ms.filter(r => r.placement <= 10).length} top 10 · avg #${Math.round(sum('placement') / n)}`
+         + ` · ${(sum('kills') / n).toFixed(2)} kills/game · K/D ${(deaths ? sum('kills') / deaths : sum('kills')).toFixed(2)}`
+         + ` · ${Math.round(sum('damage') / n)} dmg/game · ${fmts(sum('survival_s') / n)} avg survival</div>`;
+  }).join('');
+  const rows = list.map(r => {
     const col  = PLAYER_COLOR[r.player];
     const pl   = r.placement === 1 ? `<span style="color:var(--accent);font-weight:600">#1 ✦</span>`
                : r.placement <= 10 ? `<span style="color:var(--ok)">#${r.placement}</span>` : `#${r.placement}`;
