@@ -6,19 +6,19 @@
       "kills": 35,
       "headshot_kills": 10,
       "headshot_kill_pct": 0.286,
-      "hits": 394,
-      "total_damage": 8009.8,
-      "avg_damage_per_hit": 20.3
+      "hits": 395,
+      "total_damage": 8078.4,
+      "avg_damage_per_hit": 20.5
     },
     {
       "weapon": "M249",
       "category": "LMG",
-      "kills": 31,
+      "kills": 32,
       "headshot_kills": 3,
-      "headshot_kill_pct": 0.097,
-      "hits": 336,
-      "total_damage": 6142.8,
-      "avg_damage_per_hit": 18.3
+      "headshot_kill_pct": 0.094,
+      "hits": 340,
+      "total_damage": 6174.2,
+      "avg_damage_per_hit": 18.2
     },
     {
       "weapon": "AK-M",
@@ -76,9 +76,9 @@
       "kills": 6,
       "headshot_kills": 1,
       "headshot_kill_pct": 0.167,
-      "hits": 77,
-      "total_damage": 1506.8,
-      "avg_damage_per_hit": 19.6
+      "hits": 80,
+      "total_damage": 1581.2,
+      "avg_damage_per_hit": 19.8
     },
     {
       "weapon": "UMP45",
@@ -136,9 +136,9 @@
       "kills": 4,
       "headshot_kills": 1,
       "headshot_kill_pct": 0.25,
-      "hits": 42,
-      "total_damage": 690.6,
-      "avg_damage_per_hit": 16.4
+      "hits": 43,
+      "total_damage": 713.4,
+      "avg_damage_per_hit": 16.6
     },
     {
       "weapon": "ACE32",
@@ -345,21 +345,21 @@
     {
       "weapon": "HK416",
       "category": "AR",
-      "kills": 45,
+      "kills": 46,
       "headshot_kills": 6,
-      "headshot_kill_pct": 0.133,
-      "hits": 401,
-      "total_damage": 6266.8,
-      "avg_damage_per_hit": 15.6
+      "headshot_kill_pct": 0.13,
+      "hits": 412,
+      "total_damage": 6514.1,
+      "avg_damage_per_hit": 15.8
     },
     {
       "weapon": "ACE32",
       "category": "AR",
-      "kills": 44,
+      "kills": 45,
       "headshot_kills": 11,
-      "headshot_kill_pct": 0.25,
-      "hits": 421,
-      "total_damage": 6952.7,
+      "headshot_kill_pct": 0.244,
+      "hits": 427,
+      "total_damage": 7065.5,
       "avg_damage_per_hit": 16.5
     },
     {
@@ -415,12 +415,12 @@
     {
       "weapon": "SLR",
       "category": "DMR",
-      "kills": 15,
+      "kills": 16,
       "headshot_kills": 5,
-      "headshot_kill_pct": 0.333,
-      "hits": 180,
-      "total_damage": 4774.8,
-      "avg_damage_per_hit": 26.5
+      "headshot_kill_pct": 0.312,
+      "hits": 183,
+      "total_damage": 4873.7,
+      "avg_damage_per_hit": 26.6
     },
     {
       "weapon": "Mk12 SPR",
@@ -468,9 +468,9 @@
       "kills": 6,
       "headshot_kills": 0,
       "headshot_kill_pct": 0.0,
-      "hits": 61,
-      "total_damage": 1423.6,
-      "avg_damage_per_hit": 23.3
+      "hits": 63,
+      "total_damage": 1512.5,
+      "avg_damage_per_hit": 24.0
     },
     {
       "weapon": "AUG A3",
