@@ -723,6 +723,10 @@ tr.match-row.current td:first-child { border-left: 2px solid var(--accent); }
 ============================================================================ */
 const PLAYER_COLOR   = { D282: '#f4a300', S821: '#4a9edd' };
 const TEAMMATE_COLOR = '#3cb371';
+// AI bots (account id "ai.*"): bright cyan, kept clear of S821's blue and the zone blue.
+const BOT_COLOR = '#00e5ff';
+let _botNames = new Set();   // filled per match from MD.enemies[].bot
+const isBot = n => _botNames.has(n);
 function pColor(player) { return PLAYER_COLOR[player] || TEAMMATE_COLOR; }
 
 // Layer ids MUST match event.type strings from the match JSON exactly
@@ -730,6 +734,7 @@ const LAYER_DEFS = [
   { id: 'paths',            label: 'Movement Paths',    color: null,      default: false },
   { id: 'enemies',          label: 'Enemy Positions',   color: '#ff4444', default: true  },
   { id: 'enemy_deaths',     label: 'Enemy Deaths',      color: '#cc2222', default: true  },
+  { id: 'bots',             label: 'Bots',              color: BOT_COLOR, default: true  },
   { id: 'circles',          label: 'Blue Zone',         color: '#4a9edd', default: true  },
   { id: 'kill',             label: 'Kills',             color: '#f4a300', default: true  },
   { id: 'knockdown',        label: 'Knocks Out',        color: '#f4a300', default: false },
@@ -988,7 +993,8 @@ function drawEventIcon(c, cx, cy, r, lw, type, col) {
       c.stroke();
       break;
     }
-    case 'enemies': {
+    case 'enemies':
+    case 'bots': {
       c.beginPath(); c.arc(cx, cy, r*0.7, 0, Math.PI*2); c.fill();
       break;
     }
@@ -1829,6 +1835,8 @@ function drawEnemies(maxT) {
   for (const en of enemies) {
     const pos = en.pos;
     if (!pos || !pos.length) continue;
+    if (en.bot && !state.layers.bots) continue;
+    const enCol = en.bot ? BOT_COLOR : '#ff4444';
     let lo = 0, hi = pos.length - 1, idx = -1;
     while (lo <= hi) {
       const mid = (lo + hi) >> 1;
@@ -1842,6 +1850,8 @@ function drawEnemies(maxT) {
     // samples after death_t, so keep drawing only when the sample we actually
     // picked is from after the death — not merely when a later sample exists.
     if (en.death_t != null && effectiveT >= en.death_t && sampleT <= en.death_t) continue;
+    // Bots keep pinging ~45 s after dying and are never revived: their death is final.
+    if (en.bot && en.death_t != null && effectiveT >= en.death_t) continue;
 
     // Never draw a stale ghost. Enemy pings land every ~10s (p99 20s), so a
     // sample older than STALE_POS_S means we no longer know where they are:
@@ -1860,15 +1870,15 @@ function drawEnemies(maxT) {
       ctx.lineTo(cx + r, cy - r * 0.7);
       ctx.lineTo(cx - r, cy - r * 0.7);
       ctx.closePath();
-      ctx.fillStyle   = '#ff4444';
+      ctx.fillStyle   = enCol;
       ctx.globalAlpha = 0.9;
       ctx.fill();
       ctx.globalAlpha = 1;
     } else {
       ctx.beginPath();
       ctx.arc(cx, cy, r, 0, Math.PI * 2);
-      ctx.fillStyle   = '#ff4444';
-      ctx.globalAlpha = 0.7;
+      ctx.fillStyle   = enCol;
+      ctx.globalAlpha = en.bot ? 0.85 : 0.7;
       ctx.fill();
       ctx.globalAlpha = 1;
 
@@ -1908,7 +1918,9 @@ function drawEnemyDeaths(maxT) {
   ctx.globalAlpha = 0.85;
   for (const d of _enemyDeaths) {
     if (d.t > effectiveT) continue;
+    if (d.bot && !state.layers.bots) continue;
     const { cx, cy } = w2c(d.x, d.y);
+    ctx.strokeStyle = d.bot ? BOT_COLOR : '#cc2222';
     ctx.beginPath();
     ctx.moveTo(cx - s, cy - s); ctx.lineTo(cx + s, cy + s);
     ctx.moveTo(cx + s, cy - s); ctx.lineTo(cx - s, cy + s);
@@ -2644,7 +2656,7 @@ function buildPlayerCards() {
 }
 
 const LAYER_GROUPS = [
-  { id: 'map',       label: 'Map',       ids: ['paths', 'circles', 'enemies', 'enemy_deaths', 'transport', 'crate_land'] },
+  { id: 'map',       label: 'Map',       ids: ['paths', 'circles', 'enemies', 'enemy_deaths', 'bots', 'transport', 'crate_land'] },
   { id: 'events',    label: 'Events',    ids: ['kill', 'knockdown', 'knocked', 'death', 'revive', 'blue_chip_revive'] },
   { id: 'damage',    label: 'Damage',    ids: ['dmg_dealt', 'dmg_taken', 'engagement', 'armor_break'] },
   { id: 'items',     label: 'Items',     ids: ['heal', 'boost', 'throwable', 'carepack'] },
@@ -2873,7 +2885,7 @@ function drawEngagements(maxT) {
     const age   = isFinite(maxT) ? maxT - ev.t : 0;
     const alpha = isFinite(maxT) ? 0.7 * (1 - age / WINDOW) + 0.1 : 0.35;
 
-    const col = ev.type === 'dmg_dealt' ? '#44ff88' : '#ff4444';
+    const col = ev.type === 'dmg_dealt' ? '#44ff88' : (isBot(ev.attacker) ? BOT_COLOR : '#ff4444');
 
     // Dash: solid for high damage (likely kill/knock), small gaps ≥40, big gaps <40
     const dmg = ev.damage || 0;
@@ -3225,13 +3237,13 @@ function enterFight(idx, fromUrl) {
     const en = (MD.enemies || []).find(e => e.name === name);
     if (!en) continue;
     if (!teamCol.has(en.team)) teamCol.set(en.team, FIGHT_ENEMY_COLS[teamCol.size % FIGHT_ENEMY_COLS.length]);
-    enemies.set(name, { en, col: teamCol.get(en.team), involved: true });
+    enemies.set(name, { en, col: en.bot ? BOT_COLOR : teamCol.get(en.team), involved: true });
   }
   // Their teammates too, even if they never shot or got hit: where the second
   // player was is often the whole story of the fight.
   for (const en of (MD.enemies || [])) {
     if (!teamCol.has(en.team) || enemies.has(en.name)) continue;
-    enemies.set(en.name, { en, col: teamCol.get(en.team), involved: false });
+    enemies.set(en.name, { en, col: en.bot ? BOT_COLOR : teamCol.get(en.team), involved: false });
   }
   // Stretch the window past the last hit so a teammate knocked in this fight is seen
   // getting picked up (or dying).
@@ -3671,19 +3683,20 @@ function precomputeMatchData() {
   // Enemy death markers: deaths NOT caused by our team (ours show as kill stars).
   // Position = last known position at/near death time.
   _enemyDeaths = [];
+  _botNames = new Set((MD.enemies || []).filter(en => en.bot).map(en => en.name));
   const ourKillVictims = new Set(
     (MD.killfeed || []).filter(kf => !kf.is_knock && ourKeys.has(kf.killer)).map(kf => kf.victim));
   for (const en of (MD.enemies || [])) {
     if (en.death_t == null || !en.pos || !en.pos.length) continue;
     const lastPosT = en.pos[en.pos.length - 1][0];
-    if (lastPosT > en.death_t + 10) continue;       // revived (Comeback BR / recall) and survived
+    if (!en.bot && lastPosT > en.death_t + 10) continue;   // revived (Comeback BR / recall) and survived; bots ping on after death
     if (ourKillVictims.has(en.name)) continue;      // our kill — already a kill star
     let px = null, py = null;
     for (let i = en.pos.length - 1; i >= 0; i--) {
       if (en.pos[i][0] <= en.death_t + 5) { px = en.pos[i][1]; py = en.pos[i][2]; break; }
     }
     if (px == null) { px = en.pos[0][1]; py = en.pos[0][2]; }
-    _enemyDeaths.push({ name: en.name, t: en.death_t, x: px, y: py });
+    _enemyDeaths.push({ name: en.name, t: en.death_t, x: px, y: py, bot: !!en.bot });
   }
 
   // Enemy knock intervals — use full killfeed when available for complete tracking
@@ -3799,8 +3812,8 @@ function drawKillFeed(maxT) {
     const age   = maxT === Infinity ? 0 : effectiveT - entry.t;
     const alpha = maxT === Infinity ? 0.92 : Math.max(0.18, 0.92 - age / WINDOW * 0.78);
 
-    const dealerCol = entry.dealer === 'D282' ? D : entry.dealer === 'S821' ? S : entry.dealer in PLAYER_COLOR ? PLAYER_COLOR[entry.dealer] : (entry.dealer?.startsWith?.('T') ? T : '#ff8888');
-    const victimCol = entry.victim === 'D282' ? D : entry.victim === 'S821' ? S : entry.victim?.startsWith?.('T') ? T : 'rgba(232,227,216,0.9)';
+    const dealerCol = entry.dealer === 'D282' ? D : entry.dealer === 'S821' ? S : entry.dealer in PLAYER_COLOR ? PLAYER_COLOR[entry.dealer] : isBot(entry.dealer) ? BOT_COLOR : (entry.dealer?.startsWith?.('T') ? T : '#ff8888');
+    const victimCol = entry.victim === 'D282' ? D : entry.victim === 'S821' ? S : isBot(entry.victim) ? BOT_COLOR : entry.victim?.startsWith?.('T') ? T : 'rgba(232,227,216,0.9)';
     const actionCol = entry.positive
       ? (entry.action === 'killed' ? '#7bc26a' : '#b2d97a')
       : (entry.action === 'killed' ? '#e05555' : '#e08040');
