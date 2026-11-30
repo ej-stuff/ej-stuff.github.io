@@ -750,7 +750,7 @@ async function boot() {
     state.dateIdxMax = DATES.length - 1;
 
     const n = duoMatches.length;
-    let subtitle = `D282 & S821 — duo-fpp, ${n} shared matches`;
+    let subtitle = `D282 & S821 — duo-fpp, ${n} shared matches · kills exclude bots`;
     if (lastUpdated?.ts) {
       const d = new Date(lastUpdated.ts);
       const fmt = d.toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' });
