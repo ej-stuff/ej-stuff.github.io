@@ -7240,5 +7240,175 @@
       "damage": 146.3,
       "placement": 8
     }
+  },
+  {
+    "match_id": "c35e19aa-e96c-4600-b608-8cf728498ab6",
+    "created_at": "2026-12-01T19:24:48Z",
+    "date": "2026-12-01",
+    "map": "Karakin",
+    "game_mode": "duo-fpp",
+    "D282": {
+      "kills": 0,
+      "damage": 26.4,
+      "placement": 20
+    },
+    "S821": {
+      "kills": 0,
+      "damage": 66.5,
+      "placement": 20
+    }
+  },
+  {
+    "match_id": "1aa83f19-5429-435e-bccc-ce50afea9376",
+    "created_at": "2026-12-01T19:29:53Z",
+    "date": "2026-12-01",
+    "map": "Karakin",
+    "game_mode": "duo-fpp",
+    "D282": {
+      "kills": 0,
+      "damage": 34.8,
+      "placement": 27
+    },
+    "S821": {
+      "kills": 0,
+      "damage": 0,
+      "placement": 27
+    }
+  },
+  {
+    "match_id": "75005110-5c46-46c0-a17f-86c67b5fe8a9",
+    "created_at": "2026-12-01T19:33:33Z",
+    "date": "2026-12-01",
+    "map": "Taego",
+    "game_mode": "duo-fpp",
+    "D282": {
+      "kills": 0,
+      "damage": 136.7,
+      "placement": 17
+    },
+    "S821": {
+      "kills": 2,
+      "damage": 114.3,
+      "placement": 17
+    }
+  },
+  {
+    "match_id": "4db3a4b2-f5fe-43c7-9fca-655a18ced98e",
+    "created_at": "2026-12-01T19:49:33Z",
+    "date": "2026-12-01",
+    "map": "Karakin",
+    "game_mode": "duo-fpp",
+    "D282": {
+      "kills": 0,
+      "damage": 52.5,
+      "placement": 4
+    },
+    "S821": {
+      "kills": 4,
+      "damage": 438.6,
+      "placement": 4
+    }
+  },
+  {
+    "match_id": "3d7a5659-befb-4af4-a74b-873543cbe76b",
+    "created_at": "2026-12-01T20:08:08Z",
+    "date": "2026-12-01",
+    "map": "Karakin",
+    "game_mode": "duo-fpp",
+    "D282": {
+      "kills": 1,
+      "damage": 190.7,
+      "placement": 5
+    },
+    "S821": {
+      "kills": 1,
+      "damage": 213.2,
+      "placement": 5
+    }
+  },
+  {
+    "match_id": "2a710e22-252a-41d0-9199-98e87bb06855",
+    "created_at": "2026-12-01T20:22:14Z",
+    "date": "2026-12-01",
+    "map": "Karakin",
+    "game_mode": "duo-fpp",
+    "D282": {
+      "kills": 0,
+      "damage": 0,
+      "placement": 24
+    },
+    "S821": {
+      "kills": 0,
+      "damage": 39.6,
+      "placement": 24
+    }
+  },
+  {
+    "match_id": "0815be3b-2cca-4899-ad2e-1d34ca63bb42",
+    "created_at": "2026-12-01T20:27:03Z",
+    "date": "2026-12-01",
+    "map": "Karakin",
+    "game_mode": "duo-fpp",
+    "D282": {
+      "kills": 0,
+      "damage": 0,
+      "placement": 6
+    },
+    "S821": {
+      "kills": 1,
+      "damage": 147.8,
+      "placement": 6
+    }
+  },
+  {
+    "match_id": "161c8653-7d4a-4baf-a5f2-147ad17fad84",
+    "created_at": "2026-12-01T20:41:02Z",
+    "date": "2026-12-01",
+    "map": "Taego",
+    "game_mode": "duo-fpp",
+    "D282": {
+      "kills": 0,
+      "damage": 0,
+      "placement": 35
+    },
+    "S821": {
+      "kills": 0,
+      "damage": 58.2,
+      "placement": 35
+    }
+  },
+  {
+    "match_id": "0280d41c-f4f5-4d7d-bc4d-13d07de41fe9",
+    "created_at": "2026-12-01T20:47:13Z",
+    "date": "2026-12-01",
+    "map": "Taego",
+    "game_mode": "duo-fpp",
+    "D282": {
+      "kills": 1,
+      "damage": 150.8,
+      "placement": 3
+    },
+    "S821": {
+      "kills": 3,
+      "damage": 455.1,
+      "placement": 3
+    }
+  },
+  {
+    "match_id": "35a66f01-b4d5-435b-8918-15d9ad94afe6",
+    "created_at": "2026-12-01T21:13:14Z",
+    "date": "2026-12-01",
+    "map": "Karakin",
+    "game_mode": "duo-fpp",
+    "D282": {
+      "kills": 3,
+      "damage": 270.4,
+      "placement": 5
+    },
+    "S821": {
+      "kills": 3,
+      "damage": 291.8,
+      "placement": 5
+    }
   }
 ]
