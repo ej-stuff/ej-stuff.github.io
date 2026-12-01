@@ -816,7 +816,7 @@ let highlightEv = null;   // event to highlight on the map (set from timeline ho
    Works on any canvas 2D context. r and lw are already in the target coordinate
    space (scale-compensated for the map, fixed pixels for timeline/layer icons).
 ============================================================================ */
-function drawEventIcon(c, cx, cy, r, lw, type, col) {
+function drawEventIcon(c, cx, cy, r, lw, type, col, dash) {
   c.strokeStyle = col;
   c.fillStyle   = col;
   c.lineWidth   = lw;
@@ -824,12 +824,15 @@ function drawEventIcon(c, cx, cy, r, lw, type, col) {
 
   switch (type) {
     case 'kill': {
+      // dash = [on, off]: a bot kill, drawn as a dashed ✕ in the killer's colour
       const s = r * 1.0;
       c.lineWidth = lw * 1.5;
+      if (dash) { c.setLineDash(dash); c.lineCap = 'butt'; }
       c.beginPath();
       c.moveTo(cx-s, cy-s); c.lineTo(cx+s, cy+s);
       c.moveTo(cx+s, cy-s); c.lineTo(cx-s, cy+s);
       c.stroke();
+      if (dash) c.setLineDash([]);
       c.lineWidth = lw;
       break;
     }
@@ -1978,8 +1981,10 @@ function drawMarker(ev, cx, cy) {
       return;
     }
   }
-  const r = ev.type === 'kill' ? 9 / view.scale : 7 / view.scale;
-  drawEventIcon(ctx, cx, cy, r, 2 / view.scale, ev.type, markerColor(ev));
+  // Kill ✕ a little larger than the other markers; a bot victim gets a dashed ✕
+  const r = ev.type === 'kill' ? 6 / view.scale : 7 / view.scale;
+  const dash = ev.type === 'kill' && isBot(ev.victim) ? [2.4 / view.scale, 1.6 / view.scale] : null;
+  drawEventIcon(ctx, cx, cy, r, 2 / view.scale, ev.type, markerColor(ev), dash);
 }
 
 /* ============================================================================
