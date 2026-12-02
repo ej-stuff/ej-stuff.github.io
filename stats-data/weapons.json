@@ -36,9 +36,9 @@
       "kills": 22,
       "headshot_kills": 3,
       "headshot_kill_pct": 0.136,
-      "hits": 256,
-      "total_damage": 4747.8,
-      "avg_damage_per_hit": 18.5
+      "hits": 259,
+      "total_damage": 4861.6,
+      "avg_damage_per_hit": 18.8
     },
     {
       "weapon": "Mk12 SPR",
@@ -126,9 +126,9 @@
       "kills": 4,
       "headshot_kills": 2,
       "headshot_kill_pct": 0.5,
-      "hits": 44,
-      "total_damage": 968.7,
-      "avg_damage_per_hit": 22.0
+      "hits": 45,
+      "total_damage": 996.6,
+      "avg_damage_per_hit": 22.1
     },
     {
       "weapon": "AUG A3",
@@ -358,9 +358,9 @@
       "kills": 46,
       "headshot_kills": 6,
       "headshot_kill_pct": 0.13,
-      "hits": 416,
-      "total_damage": 6592.7,
-      "avg_damage_per_hit": 15.8
+      "hits": 422,
+      "total_damage": 6729.8,
+      "avg_damage_per_hit": 15.9
     },
     {
       "weapon": "RPD",

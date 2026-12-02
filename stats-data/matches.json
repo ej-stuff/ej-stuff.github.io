@@ -1,5 +1,55 @@
 [
   {
+    "match_id": "a2db986a-65bd-4956-8b86-86b4b2a70618",
+    "created_at": "2026-12-01T21:26:37Z",
+    "map": "Karakin",
+    "game_mode": "duo-fpp",
+    "duration_s": 1043,
+    "duo_survival_s": 464,
+    "players": {
+      "D282": {
+        "present": true,
+        "kills": 0,
+        "hs_kills": 0,
+        "knockdowns": 0,
+        "assists": 0,
+        "damage": 141.7,
+        "placement": 13,
+        "survival_s": 464,
+        "revives": 0,
+        "heals": 0,
+        "boosts": 0,
+        "blue_chips": 0,
+        "damage_taken": 100.0,
+        "times_knocked": 0,
+        "shots_fired": 20,
+        "parachute_dist": 417.0,
+        "throwables": 0,
+        "revive_response_s": null
+      },
+      "S821": {
+        "present": true,
+        "kills": 0,
+        "hs_kills": 0,
+        "knockdowns": 0,
+        "assists": 0,
+        "damage": 137.1,
+        "placement": 13,
+        "survival_s": 464,
+        "revives": 0,
+        "heals": 3,
+        "boosts": 1,
+        "blue_chips": 0,
+        "damage_taken": 150.1,
+        "times_knocked": 1,
+        "shots_fired": 20,
+        "parachute_dist": 321.0,
+        "throwables": 0,
+        "revive_response_s": null
+      }
+    }
+  },
+  {
     "match_id": "35a66f01-b4d5-435b-8918-15d9ad94afe6",
     "created_at": "2026-12-01T21:13:14Z",
     "map": "Karakin",

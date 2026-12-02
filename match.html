@@ -826,7 +826,7 @@ function drawEventIcon(c, cx, cy, r, lw, type, col, dash) {
     case 'kill': {
       // dash = [on, off]: a bot kill, drawn as a dashed ✕ in the killer's colour
       const s = r * 1.0;
-      c.lineWidth = lw * 1.5;
+      c.lineWidth = lw * 0.9;
       if (dash) { c.setLineDash(dash); c.lineCap = 'butt'; }
       c.beginPath();
       c.moveTo(cx-s, cy-s); c.lineTo(cx+s, cy+s);

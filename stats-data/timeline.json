@@ -7410,5 +7410,22 @@
       "damage": 291.8,
       "placement": 5
     }
+  },
+  {
+    "match_id": "a2db986a-65bd-4956-8b86-86b4b2a70618",
+    "created_at": "2026-12-01T21:26:37Z",
+    "date": "2026-12-01",
+    "map": "Karakin",
+    "game_mode": "duo-fpp",
+    "D282": {
+      "kills": 0,
+      "damage": 141.7,
+      "placement": 13
+    },
+    "S821": {
+      "kills": 0,
+      "damage": 137.1,
+      "placement": 13
+    }
   }
 ]
