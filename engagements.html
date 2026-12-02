@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Engagement Report — D282 &amp; S821</title>
-<meta name="description" content="583 mid- and late-game fights, 553 of them read one by one: what changed since the last update, the mistakes that keep costing us, the plays that keep working, and what to change.">
+<meta name="description" content="602 mid- and late-game fights, 571 of them read one by one: what changed since the last update, the mistakes that keep costing us, the plays that keep working, and what to change.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -179,11 +179,11 @@
 </div>
 
 <div class="hero">
-  <div class="kicker">583 FIGHTS · 553 READ ONE BY ONE</div>
+  <div class="kicker">602 FIGHTS · 571 READ ONE BY ONE</div>
   <h1>The Engagement Report</h1>
   <p class="hero-sub">Every mid- and late-game fight, written out second by second and read one at a time.
     What changed since the last update, what we keep getting wrong, what keeps working, and what to change next session.</p>
-  <div class="hero-meta"><span class="d">D282</span> &amp; <span class="s">S821</span> · Duo FPP · 387 matches · 2 Jun – 23 Nov 2026</div>
+  <div class="hero-meta"><span class="d">D282</span> &amp; <span class="s">S821</span> · Duo FPP · 399 matches · 2 Jun – 1 Dec 2026</div>
 </div>
 
 <div class="wrap">
@@ -192,11 +192,12 @@
     <p>Each fight was turned into a timeline: where both of us were, how far apart, every shot,
       hit, knock, revive, grenade, heal and vehicle entry, from 60 seconds before the first hit to
       60 seconds after the last. I read every fight that started after the 5-minute mark (379 up to
-      23 September, 37 from the 6 October session, 59 from 26 October – 5 November, 60 from 10–18 November and 18 from 23 November), noted what decided each one,
+      23 September, 37 from the 6 October session, 59 from 26 October – 5 November, 60 from 10–18 November, 18 from 23 November and 23 from 29 November – 1 December), noted what decided each one,
       then counted how often each pattern happens. A data fix in September found kills of ours the old data
-      had missed, which added 30 more fights (almost all clean kills) that are counted but weren't read.
-      So the counts below cover 583 fights, 553 of them read by hand.</p>
-    <p>Across those 583 fights: <b>184 won, 162 traded, 237 lost</b> (31.6% win rate). A <i>win</i>
+      had missed, which added 30 more fights (almost all clean kills) that are counted but weren't read,
+      plus one late 23 November game the PUBG API listed a week late.
+      So the counts below cover 602 fights, 571 of them read by hand.</p>
+    <p>Across those 602 fights: <b>191 won, 168 traded, 243 lost</b> (31.7% win rate). A <i>win</i>
       means we downed at least one enemy and nobody on our side went down, or we killed every enemy in
       the fight and nobody on our side died. A <i>trade</i> means both sides lost someone. Links open
       the match on the map.</p>
@@ -205,110 +206,117 @@
   <!-- ============================================================ -->
   <section class="chapter" id="since-last">
     <div class="chapter-num">01</div>
-    <h2>Since Last Update · 23 Nov</h2>
-    <p class="lede">One evening, 10 games and 18 mid- and late-game fights since the 18 November update:
-      <b>4 won, 6 traded, 8 lost</b>. Win rate 22% (37% on 10–18 Nov), loss rate 44% (38%). Average place 23.6 against 17.4, with
-      three good runs (3rd, 4th, 4th) and four games over inside six minutes. Eight of tonight's fights are replayed move by move,
-      with what to do instead, in <a href="filmroom.html">The Film Room</a>.</p>
+    <h2>Since Last Update · 29 Nov – 1 Dec</h2>
+    <p class="lede">Two evenings, 15 games and 23 mid- and late-game fights since the 23 November update:
+      <b>9 won, 7 traded, 7 lost</b>. Loss rate 30%, the lowest of any period (41% on 6–23 Nov and before). Average place 15.1, the best yet
+      (18.2 on 6–23 Nov), and on 1 December five of eleven games ended in the top 6, with a 3rd place on Taego. The cost was the start:
+      four games over inside 4½ minutes, three of them on Karakin.</p>
 
     <div class="statrow">
-      <div class="stat bad"><div class="num">6 of 8</div><div class="label">Early fights, one of us knocked</div><div class="sub">first 7 min · 75% started 50m+ apart</div></div>
-      <div class="stat bad"><div class="num">7 of 11</div><div class="label">Lost after 18 min</div><div class="sub">52% on 10–18 Nov</div></div>
-      <div class="stat ok"><div class="num">8 of 18</div><div class="label">Opened with a knock</div><div class="sub">44% · the most yet</div></div>
-      <div class="stat ok"><div class="num">0 of 3</div><div class="label">Revives knocked again</div><div class="sub">5 of 10 on 10–18 Nov</div></div>
+      <div class="stat ok"><div class="num">7 of 23</div><div class="label">Fights lost</div><div class="sub">30% · 41% on 6–23 Nov</div></div>
+      <div class="stat ok"><div class="num">7 of 8</div><div class="label">Long-range openers won</div><div class="sub">first hit 80m+ · none lost</div></div>
+      <div class="stat ok"><div class="num">3 of 23</div><div class="label">Knocked alone, 40m+ apart</div><div class="sub">13% · 23% on 6–23 Nov · D282 none</div></div>
+      <div class="stat bad"><div class="num">5 of 9</div><div class="label">Early fights lost</div><div class="sub">first 7 min · all 5 started within 26m</div></div>
     </div>
 
     <div class="panel" style="overflow-x:auto">
-      <h3>Game by game, 23 November</h3>
+      <h3>Game by game, 29 November and 1 December</h3>
       <table class="dtable">
         <thead><tr><th>Game</th><th class="pad">Map</th><th class="pad">Place</th><th class="pad">Over at</th><th>What decided it</th></tr></thead>
         <tbody>
-          <tr><td class="name">1</td><td class="pad">Erangel</td><td class="pad">31</td><td class="pad">9:35</td><td>700m apart; S821 alone vs a duo, D282 drove into the same team (<a href="filmroom.html#case-gap700">Film Room 01</a>)</td></tr>
-          <tr><td class="name">2</td><td class="pad">Sanhok</td><td class="pad">40</td><td class="pad bad">2:30</td><td>Two houses 75m apart; D282's 1-v-2, then knocked by the third team (<a href="filmroom.html#case-compound">02</a>)</td></tr>
-          <tr><td class="name">3</td><td class="pad">Sanhok</td><td class="pad good">3</td><td class="pad">22:00</td><td>Below the hill, healing in the line, then the MP5K third party (<a href="filmroom.html#case-lowground">08</a>)</td></tr>
-          <tr><td class="name">4</td><td class="pad">Sanhok</td><td class="pad good">7</td><td class="pad">18:30</td><td>D282 knocked alone at 5 min; S821's clean-up; AWM headshot on S821 at 58m (<a href="filmroom.html#case-cleanup">03</a>)</td></tr>
-          <tr><td class="name">5</td><td class="pad">Erangel</td><td class="pad">38</td><td class="pad bad">6:00</td><td>Compound fight 54m apart, S821 down at 4 min, D282 alone</td></tr>
-          <tr><td class="name">6</td><td class="pad">Rondo</td><td class="pad">39</td><td class="pad bad">3:10</td><td>S821 opened at 23m with D282 84m away (26 damage)</td></tr>
-          <tr><td class="name">7</td><td class="pad">Rondo</td><td class="pad">20</td><td class="pad">14:00</td><td>S821 knocked a player at 171m from high ground; a third team's Mk12 knocked S821 at 85m; D282 alone after</td></tr>
-          <tr><td class="name">8</td><td class="pad">Sanhok</td><td class="pad dim">50</td><td class="pad">9:30</td><td class="dim">D282 without S821, landed late, no fight</td></tr>
-          <tr><td class="name">9</td><td class="pad">Erangel</td><td class="pad good">4</td><td class="pad">25:40</td><td>The car fight done right (<a href="filmroom.html#case-cardoor">04</a>), then S821 drove at a waiting player (<a href="filmroom.html#case-ram">05</a>)</td></tr>
-          <tr><td class="name">10</td><td class="pad">Erangel</td><td class="pad good">4</td><td class="pad">28:00</td><td>SKS 236m knock (<a href="filmroom.html#case-sks">06</a>); smoked revives; out of the car at 25 HP (<a href="filmroom.html#case-exitcar">07</a>)</td></tr>
+          <tr><td class="name">29 · 1</td><td class="pad">Erangel</td><td class="pad good">10</td><td class="pad">20:17</td><td>A minute standing still 220m from a team; Kar98k headshot knock on D282 from 152m. S821 knocked one in their UAZ, then died at 16 HP</td></tr>
+          <tr><td class="name">29 · 2</td><td class="pad">Taego</td><td class="pad">36</td><td class="pad bad">4:21</td><td>D282 fired 14 Mk12 shots at 80–120m and hit nothing; the UZI player closed in, knocked S821 at 43m and D282 at 3m</td></tr>
+          <tr><td class="name">29 · 3</td><td class="pad">Taego</td><td class="pad">14</td><td class="pad">14:37</td><td>S821's FAL killed a player at 206m as he left his car; then out of the UAZ 44m from a team: AK knock on D282, S821 killed him, a third team killed S821 during a first aid</td></tr>
+          <tr><td class="name">29 · 4</td><td class="pad">Erangel</td><td class="pad good">8</td><td class="pad">18:30</td><td>Drove in between two fighting teams; S821 got a kill, then an M24 knock from 243m. Blue chip, a car knock and kill, then a drive into a fourth team at 31m</td></tr>
+          <tr><td class="name">1 · 1</td><td class="pad">Karakin</td><td class="pad">20</td><td class="pad bad">3:24</td><td>S821 knocked at 88m with D282 still 60–140m back; the revive worked, then the second player pushed to 3m</td></tr>
+          <tr><td class="name">1 · 2</td><td class="pad">Karakin</td><td class="pad">27</td><td class="pad bad">1:42</td><td>Landed 13m from a team with an Mk12 and no gun; UMP through a wall</td></tr>
+          <tr><td class="name">1 · 3</td><td class="pad">Taego</td><td class="pad">17</td><td class="pad">14:17</td><td>D282 traded at 12m at 4 min; S821 finished both with the K2 on 3 HP. Later drove to 180m of two teams and got out in the open: dead in 7.6 seconds</td></tr>
+          <tr><td class="name">1 · 4</td><td class="pad">Karakin</td><td class="pad good">4</td><td class="pad">16:18</td><td>S821's game: a Saiga kill at 9m, a 100-damage FAL kill at 104m, then 2 kills after D282 went down in the final five</td></tr>
+          <tr><td class="name">1 · 5</td><td class="pad">Karakin</td><td class="pad good">5</td><td class="pad">11:32</td><td>Two clean wins with the M16A4 at 166 and 218m, then the run down into the circle under a Win94 (<a href="#since-last-rotate">below</a>)</td></tr>
+          <tr><td class="name">1 · 6</td><td class="pad">Karakin</td><td class="pad">24</td><td class="pad bad">2:42</td><td>D282 hit himself with the mortar for 46; MP5K and a sticky bomb on S821 at 13m</td></tr>
+          <tr><td class="name">1 · 7</td><td class="pad">Karakin</td><td class="pad good">6</td><td class="pad">11:42</td><td>S821 chipped a player at 213m for 96 seconds until he died; then, walking in the open with the blue 35m behind, an Mk12 at 121m killed both in 3 seconds</td></tr>
+          <tr><td class="name">1 · 8</td><td class="pad">Taego</td><td class="pad">35</td><td class="pad bad">4:14</td><td>Four bandages while the team walked from 76m to 30m; S821's Panzerfaust at close range killed himself</td></tr>
+          <tr><td class="name">1 · 9</td><td class="pad">Taego</td><td class="pad good">3</td><td class="pad">24:14</td><td>SKS knock, Thompson push, two kills; an M24 double kill from 177m with no damage taken; S821's M24 headshot in the final four, then a walk to 32m</td></tr>
+          <tr><td class="name">1 · 10</td><td class="pad">Karakin</td><td class="pad good">5</td><td class="pad">11:34</td><td>S821's AK knock off the drop; a knock and kill 175m apart on two halves of a team; D282's clutch: knock, two kills, revive on 33 HP</td></tr>
+          <tr><td class="name">1 · 11</td><td class="pad">Karakin</td><td class="pad">13</td><td class="pad">7:44</td><td>Dragunov from 46m above, three bandages, then into the compound: D282's 66 headshot, UMP knocks on both at 7–27m</td></tr>
         </tbody>
       </table>
     </div>
 
     <div class="panel">
-      <h3>Last update's advice, checked against 23 Nov</h3>
-      <p><b class="good">&#10003; One car, nobody rides ahead.</b> 2 of 18 fights started from a vehicle (18% on 10–18 Nov). Both were still bad ones:
-        S821 drove the UAZ at a player who'd been waiting for a minute, and you got out at 25 and 10 HP next to a team that had just parked.</p>
-      <p><b class="good">&#10003; Revives.</b> 3 revives, none knocked again. D282 threw three smokes before two of them.</p>
-      <p><b class="bad">&#10007; Never heal where you were hit.</b> In the Sanhok final D282 healed six times in a row while team D kept hitting him from 45&ndash;80m.</p>
-      <p><b class="bad">&#10007; Stay within 40m.</b> 5 of 18 fights had one of us down 40m+ from the other (28%, the most yet), none won; S821 was the one caught in 4.
-        And the early game was worse: 6 of 8 fights in the first 7 minutes started 50m+ apart.</p>
+      <h3>Last update's advice, checked</h3>
+      <p><b class="good">&#10003; Loot within 30m for the first five minutes.</b> 3 of 9 early fights started 50m+ apart (71% on 6–23 Nov), and all three were won.
+        But together wasn't enough: the five early fights we lost all started 3–26m apart. They were lost on what we carried and what we did there.
+        In one game you landed with an Mk12 and no gun. In another, D282 took 46 from his own mortar. In a third, S821's Panzerfaust went off at his feet.</p>
+      <p><b class="bad">&#10007; Heal behind cover, never where you were hit.</b> Half done. Healing behind something worked twice in the middle of fights we won
+        (S821's first aid on 22 HP before the Thompson push, both of you in the Karakin clutch). Healing in sight cost two:
+        S821's first aid 14m from the AUG player on Taego, and four bandages on Taego while a team walked from 76m to 30m.</p>
     </div>
 
     <div class="panel" style="overflow-x:auto">
       <table class="dtable">
-        <thead><tr><th>Mistake</th><th class="pad">Before 6 Nov (505 fights)</th><th class="pad">10–18 Nov (60)</th><th class="pad">23 Nov (18)</th><th>Trend</th></tr></thead>
+        <thead><tr><th>Mistake</th><th class="pad">Before 6 Nov (500 fights)</th><th class="pad">6–23 Nov (79)</th><th class="pad">29 Nov – 1 Dec (23)</th><th>Trend</th></tr></thead>
         <tbody>
-          <tr><td class="name">Knocked alone, 40m+ apart</td><td class="pad">84 (17%) · 46 lost</td><td class="pad">13 (22%) · 10 lost, 0 won</td><td class="pad">5 (28%) · 3 lost, 0 won</td><td class="bad"><b>Worse, four updates running</b></td></tr>
-          <tr><td class="name">Starting 50m+ apart</td><td class="pad">124 (25%) · 61 lost</td><td class="pad">17 (28%) · 7 lost</td><td class="pad">6 (33%) · 2 lost</td><td class="bad"><b>Creeping up</b></td></tr>
-          <tr><td class="name">Early fights (first 7 min) 50m+ apart</td><td class="pad">38% of 320</td><td class="pad">55% of 33</td><td class="pad">6 of 8 (75%) · 0 won</td><td class="bad"><b>New, and growing</b></td></tr>
-          <tr><td class="name">Arriving by vehicle</td><td class="pad">68 (13%) · 32 lost</td><td class="pad">11 (18%) · 5 lost</td><td class="pad">2 (11%) · 1 lost</td><td class="good"><b>Down again</b></td></tr>
-          <tr><td class="name">Bolt-action one-shot on us</td><td class="pad">75 (15%) · 48 lost</td><td class="pad">8 (13%) · 5 lost</td><td class="pad">2 (11%) · 2 lost</td><td class=""><b>About the same</b></td></tr>
-          <tr><td class="name">Enemy 10m+ above us</td><td class="pad">39 (8%) · 23 lost</td><td class="pad">6 (10%) · 4 lost</td><td class="pad">2 (11%) · 1 lost</td><td class=""><b>About the same</b></td></tr>
-          <tr><td class="name">Revive re-knocked within 15 s</td><td class="pad">23 of 79 (29%)</td><td class="pad">5 of 10 (50%)</td><td class="pad">0 of 3</td><td class="good"><b>Better (small sample)</b></td></tr>
-          <tr><td class="name">Fights after 18 min</td><td class="pad">180 · 46% lost</td><td class="pad">29 · 52% lost</td><td class="pad">11 · 7 lost (64%)</td><td class="bad"><b>Worse again</b></td></tr>
+          <tr><td class="name">Knocked alone, 40m+ apart</td><td class="pad">84 (17%) · 46 lost</td><td class="pad">18 (23%) · 13 lost, 0 won</td><td class="pad">3 (13%) · 1 lost</td><td class="good"><b>Better, after four updates getting worse</b></td></tr>
+          <tr><td class="name">Starting 50m+ apart</td><td class="pad">124 (25%) · 61 lost</td><td class="pad">23 (29%) · 9 lost</td><td class="pad">5 (22%) · 1 lost</td><td class="good"><b>Better</b></td></tr>
+          <tr><td class="name">Early fights (first 7 min) 50m+ apart</td><td class="pad">35% of 257</td><td class="pad">71% of 21</td><td class="pad">3 of 9 (33%) · all won</td><td class="good"><b>Fixed</b></td></tr>
+          <tr><td class="name">Arriving by vehicle</td><td class="pad">68 (14%) · 32 lost</td><td class="pad">13 (16%) · 6 lost</td><td class="pad">4 (17%) · 1 lost</td><td class=""><b>About the same</b></td></tr>
+          <tr><td class="name">Bolt-action one-shot on us</td><td class="pad">75 (15%) · 48 lost</td><td class="pad">10 (13%) · 7 lost</td><td class="pad">2 (9%) · 1 lost</td><td class=""><b>About the same</b></td></tr>
+          <tr><td class="name">Enemy 10m+ above us</td><td class="pad">39 (8%) · 23 lost</td><td class="pad">8 (10%) · 5 lost</td><td class="pad">2 (9%) · 2 lost</td><td class="bad"><b>Rare, but both lost</b></td></tr>
+          <tr><td class="name">Revive re-knocked within 15 s</td><td class="pad">23 of 79 (29%)</td><td class="pad">5 of 13 (38%)</td><td class="pad">0 of 1</td><td class=""><b>Too few to say</b></td></tr>
+          <tr><td class="name">Fights after 18 min</td><td class="pad">177 · 46% lost</td><td class="pad">40 · 55% lost</td><td class="pad">4 · 1 lost</td><td class=""><b>Too few to say</b></td></tr>
         </tbody>
       </table>
     </div>
 
     <div class="panel" style="overflow-x:auto">
       <table class="dtable">
-        <thead><tr><th>Good habit</th><th class="pad">Before 6 Nov</th><th class="pad">10–18 Nov</th><th class="pad">23 Nov</th><th>Trend</th></tr></thead>
+        <thead><tr><th>Good habit</th><th class="pad">Before 6 Nov</th><th class="pad">6–23 Nov</th><th class="pad">29 Nov – 1 Dec</th><th>Trend</th></tr></thead>
         <tbody>
-          <tr><td class="name">Opening with a knock</td><td class="pad">118 (23%) · 71 won, 1 lost</td><td class="pad">17 (28%) · 8 won, 0 lost</td><td class="pad">8 (44%) · 3 won, 4 traded, 1 lost</td><td class="good"><b>Most often yet</b></td></tr>
-          <tr><td class="name">We hit first</td><td class="pad">50% · 17% of those lost</td><td class="pad">53% · 3 of 32 lost</td><td class="pad">9 of 18 · 1 lost</td><td class="good"><b>Still rarely lost</b></td></tr>
-          <tr><td class="name">Both shooting the same player</td><td class="pad">80 (16%) · 45 won</td><td class="pad">17 (28%) · 8 won</td><td class="pad">2 (11%) · 1 won</td><td class="bad"><b>Dropped: one of us fought alone</b></td></tr>
-          <tr><td class="name">Both of us hitting someone</td><td class="pad">41%</td><td class="pad">50%</td><td class="pad">22% (4 of 18)</td><td class="bad"><b>Lowest yet</b></td></tr>
-          <tr><td class="name">Third-partying a fight</td><td class="pad">48 · 11 lost</td><td class="pad">5 · 1 lost</td><td class="pad">3 · 0 lost</td><td class="good"><b>Working</b></td></tr>
+          <tr><td class="name">Opening with a knock</td><td class="pad">116 (23%) · 69 won, 1 lost</td><td class="pad">25 (32%) · 11 won, 1 lost</td><td class="pad">6 (26%) · 5 won, 0 lost</td><td class="good"><b>Still never lost</b></td></tr>
+          <tr><td class="name">We hit first</td><td class="pad">49% · 17% of those lost</td><td class="pad">52% · 4 of 41 lost</td><td class="pad">10 of 23 · 0 lost</td><td class="good"><b>Never lost</b></td></tr>
+          <tr><td class="name">First hit from 80m+</td><td class="pad">118 · 56 won, 25 lost</td><td class="pad">20 · 9 won, 4 lost</td><td class="pad">8 · 7 won, 0 lost</td><td class="good"><b>Best yet</b></td></tr>
+          <tr><td class="name">Both shooting the same player</td><td class="pad">80 (16%) · 45 won</td><td class="pad">19 (24%) · 9 won</td><td class="pad">3 (13%) · 3 won</td><td class=""><b>Rarer, all won</b></td></tr>
+          <tr><td class="name">Both of us hitting someone</td><td class="pad">42%</td><td class="pad">44%</td><td class="pad">39% (9 of 23)</td><td class=""><b>About the same</b></td></tr>
+          <tr><td class="name">Third-partying a fight</td><td class="pad">44 · 10 lost</td><td class="pad">8 · 1 lost</td><td class="pad">4 · 0 lost</td><td class="good"><b>Working</b></td></tr>
         </tbody>
       </table>
     </div>
 
     <div class="callout ok">
-      <b>Better: the shooting, and the revives.</b> S821 knocked at 171m on Sanhok and 172m on Rondo with the Mini 14; D282's SKS knocked and killed
-      at 236m with S821 on the same team at the same moment (<a class="fref" href="match.html?id=d0f76a7b-bdda-4985-96ab-a2fd9022bbd2&amp;fight=4">23 Nov · Erangel</a>, 4th).
-      The car fight was the template: both on the same Dacia from cover, driver knocked before it stopped, smoke, push, revive
-      (<a class="fref" href="match.html?id=2a6b2a92-4378-41c6-9cdb-f590109e0897&amp;fight=1">23 Nov · Erangel</a>, 4th). And S821's clean-up: a two-minute flank,
-      a Mini 14 knock at 73m, then the push during their revive, two kills and no damage taken
-      (<a class="fref" href="match.html?id=b7f4a2f6-ab52-49a8-b64a-de0cd95e0bfb&amp;fight=2">23 Nov · Sanhok</a>, 7th).
+      <b>Better: the long shots, and the clutches.</b> Both on the same player with the M16A4 at 218m: knocked in 2 seconds
+      (<a class="fref" href="match.html?id=3d7a5659-befb-4af4-a74b-873543cbe76b&amp;fight=2">1 Dec · Karakin</a>, 5th). S821's M24 took two kills from 177m on a team a third
+      party had already hurt, with no damage taken (<a class="fref" href="match.html?id=0280d41c-f4f5-4d7d-bc4d-13d07de41fe9&amp;fight=5">1 Dec · Taego</a>, 3rd).
+      And three clutches by whoever was left standing: S821 killed both after D282 went down in the final five
+      (<a class="fref" href="match.html?id=4db3a4b2-f5fe-43c7-9fca-655a18ced98e&amp;fight=3">1 Dec · Karakin</a>, 4th). D282 knocked one with the M249, killed two and revived S821 on 33 HP
+      (<a class="fref" href="match.html?id=35a66f01-b4d5-435b-8918-15d9ad94afe6&amp;fight=2">1 Dec · Karakin</a>, 5th). S821 finished a duo with the K2 on 3 HP
+      (<a class="fref" href="match.html?id=75005110-5c46-46c0-a17f-86c67b5fe8a9&amp;fight=0">1 Dec · Taego</a>).
     </div>
 
     <div class="callout bad">
-      <b>Worse: the first five minutes.</b> Three games were over inside six minutes, all the same way: a compound fight at 11&ndash;33m with
-      the other one 54&ndash;130m away and 11&ndash;43 seconds late. D282 won a 1-v-2 with the UMP and was knocked by the third team 7 seconds later,
-      S821 63m away (<a class="fref" href="match.html?id=18149629-20c8-4987-8ae1-c0d2a11a36a5&amp;fight=0">23 Nov · Sanhok</a>, 40th); S821 opened at 23m
-      with D282 84m away (<a class="fref" href="match.html?id=71660c0e-909d-452c-b1c0-9a4494e8d5c9&amp;fight=0">23 Nov · Rondo</a>, 39th); D282 knocked at 11m with S821 83m
-      away (<a class="fref" href="match.html?id=d0f76a7b-bdda-4985-96ab-a2fd9022bbd2&amp;fight=0">23 Nov · Erangel</a>). In the first game you were 700m apart at minute 9
-      (<a class="fref" href="match.html?id=ab1b8af8-b590-4f41-8fc9-40daca16f465&amp;fight=0">23 Nov · Erangel</a>, 31st).
+      <b>Worse: the first five minutes on Karakin.</b> Three of seven Karakin games were over by 3:24, all at 13–88m with both of you close.
+      You landed 13m from a team with an Mk12 and no gun (<a class="fref" href="match.html?id=1aa83f19-5429-435e-bccc-ce50afea9376&amp;fight=0">1 Dec · Karakin</a>, 27th).
+      D282 took 46 from his own mortar a minute before the fight (<a class="fref" href="match.html?id=2a710e22-252a-41d0-9199-98e87bb06855&amp;fight=1">1 Dec · Karakin</a>, 24th).
+      S821 was revived 35m from the player who'd knocked him (<a class="fref" href="match.html?id=c35e19aa-e96c-4600-b608-8cf728498ab6&amp;fight=0">1 Dec · Karakin</a>, 20th).
+      On Taego S821's Panzerfaust killed himself at close range (<a class="fref" href="match.html?id=161c8653-7d4a-4baf-a5f2-147ad17fad84&amp;fight=1">1 Dec · Taego</a>, 35th).
     </div>
 
-    <div class="callout bad">
-      <b>The last fight, again.</b> 7 of 11 fights after 18 minutes lost. On Sanhok you walked uphill towards a team after S821's long knock, took a Kar98k on the spot,
-      then D282 healed six times in the open; the MP5K player who had just wiped two teams finished you
-      (<a class="fref" href="match.html?id=50e8d6d3-6485-4ccb-92f2-7c3747b0d5a4&amp;fight=3">23 Nov · Sanhok</a>, 3rd). On Erangel, after winning the fight at the car,
-      you drove 150m and got out at 25 and 10 HP next to a team that had just parked: Dragunov knock 3.6 seconds later
-      (<a class="fref" href="match.html?id=d0f76a7b-bdda-4985-96ab-a2fd9022bbd2&amp;fight=7">23 Nov · Erangel</a>, 4th).
+    <div class="callout bad" id="since-last-rotate">
+      <b>New: losing on the move, not in the fight.</b> 4 of the 7 losses came while crossing open ground with a team above or ahead, usually with the zone pushing.
+      After the 218m knock you ran down into the circle: a Win94 from 22m above knocked D282, and a minute after the revive a VSS and the Win94 killed you both
+      (<a class="fref" href="match.html?id=3d7a5659-befb-4af4-a74b-873543cbe76b&amp;fight=3">1 Dec · Karakin</a>, 5th). With the blue 35m behind you, you walked side by side in the open:
+      an Mk12 from 121m killed both in 3 seconds (<a class="fref" href="match.html?id=0815be3b-2cca-4899-ad2e-1d34ca63bb42&amp;fight=2">1 Dec · Karakin</a>, 6th).
+      It was the same player who had killed you both from a UAZ on 29 November. And you drove a Pony to 180m of two teams and got out with no cover: two Kar98ks and an SKS, 7.6 seconds
+      (<a class="fref" href="match.html?id=75005110-5c46-46c0-a17f-86c67b5fe8a9&amp;fight=1">1 Dec · Taego</a>).
     </div>
 
-    <p><b>The verdict:</b> the shooting is the best it has been (opening knocks in 44% of fights) and the revive advice stuck. But tonight we
-      mostly fought one at a time: in only 4 of 18 fights did both of us hit someone. That started in the first minutes, with separate houses.</p>
-    <p><b>Next session, two things:</b> loot within 30m for the first five minutes, the same house or the next one. And heal behind cover, never where
-      you were hit, including in the car before you get out.</p>
-    <p class="dim" style="font-size:13.5px">18 fights in one evening is a very small sample: one fight moves these percentages by about 6 points.
-      Treat it as a direction. The early-game row counts fights in the first 7 minutes, which the rest of this report leaves out;
-      all 18 mid- and late-game fights were read one by one.</p>
+    <p><b>The verdict:</b> the best evening of the autumn by results, and the together-advice landed: D282 wasn't caught alone once.
+      The fights are mostly won now. What loses games is the first two minutes on a hot Karakin drop, and moving across open ground late.</p>
+    <p><b>Next session, two things:</b> rotate before the blue makes you, along an edge or a ridge with one of you watching while the other moves,
+      not straight down a slope. And still: heal where they can't see you.</p>
+    <p class="dim" style="font-size:13.5px">23 fights is a small sample: one fight moves these percentages by about 4 points.
+      Treat it as a direction. The early-game rows count fights in the first 7 minutes, which the rest of this report leaves out;
+      all 23 mid- and late-game fights and all 9 early ones were read one by one.</p>
   </section>
 
   <!-- ============================================================ -->
@@ -317,34 +325,34 @@
     <h2>The Short Version</h2>
 
     <div class="statrow">
-      <div class="stat bad"><div class="num">102</div><div class="label">Knocked alone</div><div class="sub">teammate 40m+ away · in 24% of fights where one of us went down</div></div>
-      <div class="stat bad"><div class="num">85</div><div class="label">Sniper one-shots</div><div class="sub">Kar98k / M24 / AWM / L6 / Win94</div></div>
-      <div class="stat bad"><div class="num">30%</div><div class="label">Revives re-knocked</div><div class="sub">28 of 92 within 15 seconds</div></div>
-      <div class="stat ok"><div class="num">57%</div><div class="label">Win rate after an opening knock</div><div class="sub">vs 23% without · 143 fights</div></div>
+      <div class="stat bad"><div class="num">105</div><div class="label">Knocked alone</div><div class="sub">teammate 40m+ away · in 24% of fights where one of us went down</div></div>
+      <div class="stat bad"><div class="num">87</div><div class="label">Sniper one-shots</div><div class="sub">Kar98k / M24 / AWM / L6 / Win94</div></div>
+      <div class="stat bad"><div class="num">30%</div><div class="label">Revives re-knocked</div><div class="sub">28 of 93 within 15 seconds</div></div>
+      <div class="stat ok"><div class="num">58%</div><div class="label">Win rate after an opening knock</div><div class="sub">vs 23% without · 147 fights</div></div>
     </div>
 
     <div class="chart-box"><div class="cv"><canvas id="patChart"></canvas></div></div>
     <p class="chart-cap">Result split for fights where each pattern showed up. "All fights" is the baseline.
       Loss is the useful number here — a fight with an opening knock ends in a loss 1% of the time,
-      a fight fought from 10m+ below the enemy 60% of the time.</p>
+      a fight fought from 10m+ below the enemy 61% of the time.</p>
 
     <div class="panel">
       <h3>Stop doing</h3>
-      <p><b>1. Getting caught alone.</b> One of us goes down with the other 40m+ away in 102 fights, and it has got more common at every update since October (Chapter 01).
+      <p><b>1. Getting caught alone.</b> One of us goes down with the other 40m+ away in 105 fights. It got more common at every update from October to 23 November, then dropped to 3 of 23 (Chapter 01).
         It usually starts with pushing a knock or walking ahead.</p>
-      <p><b>2. Driving into teams.</b> We're in a vehicle in the 10 seconds before 81 fights. 47% of those are losses, and several were over in under 3 seconds.</p>
+      <p><b>2. Driving into teams.</b> We're in a vehicle in the 10 seconds before 85 fights. 46% of those are losses, and several were over in under 3 seconds.</p>
       <p><b>3. Staying where the sniper can see you.</b> The second bolt-action shot usually lands on the same spot a few seconds after the first.</p>
       <p><b>4. Reviving in the line of fire.</b> Smoke doesn't fix it. Smoked revives were re-knocked just as often.</p>
-      <p><b>5. Fighting from below.</b> 47 fights with the enemy 10m+ higher: 10 wins.</p>
+      <p><b>5. Fighting from below.</b> 49 fights with the enemy 10m+ higher: 10 wins.</p>
       <p><b>6. Hanging around after a win.</b> Third teams arrive while we bandage in the same spot. Rarer in November after mid-game wins, but it is how most final-circle fights were lost (Chapter 01).</p>
     </div>
 
     <div class="panel">
       <h3>Keep doing</h3>
-      <p><b>1. Opening with a knock.</b> S821 did it 90 times and only one of those fights was lost. D282 did it 53 times and lost one.</p>
-      <p><b>2. Both shooting the same player.</b> 55% win and 7% loss, against 27% and 48% otherwise. 1 fight in 6 overall: more than 1 in 4 on 10–18 November, but only 2 of 18 on 23 November.</p>
-      <p><b>3. Shooting teams in or leaving their car.</b> 20 fights: 12 wins, 7 trades, 1 loss (and that one was us driving into them).</p>
-      <p><b>4. Third-partying.</b> Loss rate drops to 21% (from 43%) when the first enemy we hit was already fighting someone else. It went wrong half the time in late October, then 1 loss in 8 in November.</p>
+      <p><b>1. Opening with a knock.</b> S821 did it 95 times and only one of those fights was lost. D282 did it 52 times and lost one.</p>
+      <p><b>2. Both shooting the same player.</b> 56% win and 7% loss, against 27% and 47% otherwise. 1 fight in 6 overall: 1 in 4 on 6–23 November, 3 of 23 since (all three won).</p>
+      <p><b>3. Shooting teams in or leaving their car.</b> 21 fights: 12 wins, 8 trades, 1 loss (and that one was us driving into them).</p>
+      <p><b>4. Third-partying.</b> Loss rate drops to 20% (from 42%) when the first enemy we hit was already fighting someone else. It went wrong half the time in late October, then 1 loss in 12 since 6 November.</p>
       <p><b>5. Healing before the push, and the clutches.</b> Several of our best fights come from this. See Chapter 04.</p>
     </div>
   </section>
@@ -686,18 +694,20 @@
     <div class="chapter-num">06</div>
     <h2>Next Session</h2>
     <div class="exp hi"><h4>1. Stay within 40 metres, from the first fight on</h4>
-      <p class="do">One car, get out together, nobody rides ahead. On 10–18 November one of us went down alone in 13 fights and none was won; on 23 November 5 of 18, none won, and 6 of 8 early fights started 50m+ apart.</p></div>
+      <p class="do">One car, get out together, nobody rides ahead. On 10–18 November one of us went down alone in 13 fights and none was won; on 23 November 5 of 18, none won, and 6 of 8 early fights started 50m+ apart. On 29 November – 1 December: 3 of 23, D282 not once. Keep it.</p></div>
     <div class="exp hi"><h4>2. Sniper hit = move</h4>
       <p class="do">Both of you out of that line before anyone heals. Don't re-peek the same angle, and don't trade shots with the same team from the same spot for minutes. Five one-shots on 12 November alone.</p></div>
     <div class="exp hi"><h4>3. Final circles: never heal or revive where you got hit</h4>
       <p class="do">Move out of the line first, then heal. If the reviver would stand in the same line, kill or blind the shooter first. In the final five teams we lost 5 of 8 fights on 10–18 November, nearly all this way, and 7 of 11 fights after 18 minutes on 23 November (<a href="filmroom.html#case-lowground">Film Room 08</a>).</p></div>
     <div class="exp"><h4>4. One car, parked 150–300m short</h4>
-      <p class="do">Never drive at a team you can see, and never arrive in two cars. 11 of 60 fights started from a vehicle on 10–18 November, 2 of 18 on 23 November (<a href="filmroom.html#case-ram">Film Room 05</a>).</p></div>
+      <p class="do">Never drive at a team you can see, and never arrive in two cars. 11 of 60 fights started from a vehicle on 10–18 November, 2 of 18 on 23 November, 4 of 23 since. On 1 December you got out of a Pony 180m from two teams with no cover: dead in 7.6 seconds (<a href="filmroom.html#case-ram">Film Room 05</a>).</p></div>
     <div class="exp"><h4>5. Revive behind hard cover only</h4>
       <p class="do">Smoke is not cover. Deal with the shooter or move first. 5 of 10 re-knocked on 10–18 November, 0 of 3 on 23 November.</p></div>
     <div class="exp"><h4>6. Keep the high ground</h4>
-      <p class="do">Don't duel from below. Don't leave good ground to rotate down past teams.</p></div>
-    <div class="exp ok"><h4>7. Open together, on the same player</h4>
+      <p class="do">Don't duel from below. Don't leave good ground to rotate down past teams. Rotate before the blue makes you, along an edge or a ridge, one of you watching while the other moves. On 1 December 4 of 7 losses happened crossing open ground (<a href="filmroom.html#case-downhill">Film Room 20</a>).</p></div>
+    <div class="exp"><h4>7. The first two minutes: a gun before a fight</h4>
+      <p class="do">On 1 December three of seven Karakin games were over by 3:24: landing 13m from a team with an Mk12 and no gun, 46 damage from our own mortar, a revive 35m from the shooter. Land a building away from the next team, and no Panzerfaust or mortar near yourselves.</p></div>
+    <div class="exp ok"><h4>8. Open together, on the same player</h4>
       <p class="do">Call the target, both shoot it. When a car stops near you, shoot the car.</p></div>
   </section>
 
@@ -748,14 +758,14 @@
     <h2>How This Was Made</h2>
     <div class="panel">
       <ul class="method">
-        <li><b>Data:</b> raw PUBG telemetry for 387 duo matches (2 Jun – 23 Nov 2026). Solo, team
+        <li><b>Data:</b> raw PUBG telemetry for 399 duo matches (2 Jun – 1 Dec 2026). Solo, team
           deathmatch and arcade modes are excluded.</li>
         <li><b>A fight</b> = all combat involving either of us, split when 45 seconds pass without any.
-          778 decisive fights; 583 start after 5:00 and are the ones counted here (553 of them were read by hand).</li>
+          802 decisive fights; 602 start after 5:00 and are the ones counted here (571 of them were read by hand).</li>
         <li><b>Reading:</b> each fight was written out as a timeline (positions every ~10 s, distance
           between us, height, every shot burst, hit, knock, kill, revive, throwable, heal, boost and
           vehicle entry/exit, blue-zone ticks) and read one by one.</li>
-        <li><b>Counting:</b> the patterns were then tagged automatically across all 583 fights.
+        <li><b>Counting:</b> the patterns were then tagged automatically across all 602 fights.
           "Knocked alone" = one of us knocked with the other 40m+ away. "Sniper one-shot" = a single
           Kar98k/M24/AWM/Mosin/Win94/L6 hit of 60+ that downed us. "Low ground" = enemy 10m+ higher at
           first contact. "Opening knock" = our first hit's target downed within 10 s.
@@ -771,8 +781,8 @@
 </div>
 
 <footer>
-  <div class="sign">583 fights counted, 553 read one by one · companion to <a href="engagement-stats.html">Engagement Stats</a> and <a href="debrief.html">The Debrief</a></div>
-  Written from matches up to 23 Nov 2026. The fight table in Chapter 07 and the Engagement Stats page update themselves; this text doesn't.
+  <div class="sign">602 fights counted, 571 read one by one · companion to <a href="engagement-stats.html">Engagement Stats</a> and <a href="debrief.html">The Debrief</a></div>
+  Written from matches up to 1 Dec 2026. The fight table in Chapter 07 and the Engagement Stats page update themselves; this text doesn't.
 </footer>
 
 <script>
@@ -790,14 +800,14 @@ const TT={backgroundColor:SURF,borderColor:LINE,borderWidth:1,titleColor:'#e8e3d
   bodyColor:'#e8e3d8',padding:10,titleFont:{family:'Oswald',size:13},boxPadding:4};
 
 const PAT=[
-  ['Opening knock (143)',57.3,41.3,1.4],
-  ['Both on same player (99)',54.5,38.4,7.1],
-  ['Hit them in their car (20)',60.0,35.0,5.0],
-  ['Third-party (56)',46.4,32.1,21.4],
-  ['All fights (583)',31.6,27.8,40.7],
-  ['Arrived by vehicle (81)',28.4,24.7,46.9],
-  ['Started 50m+ apart (147)',29.3,23.1,47.6],
-  ['Enemy 10m+ above (47)',21.3,19.1,59.6]];
+  ['Opening knock (147)',57.8,40.8,1.4],
+  ['Both on same player (102)',55.9,37.3,6.9],
+  ['Hit them in their car (21)',57.1,38.1,4.8],
+  ['Third-party (56)',46.4,33.9,19.6],
+  ['All fights (602)',31.7,27.9,40.4],
+  ['Arrived by vehicle (85)',28.2,25.9,45.9],
+  ['Started 50m+ apart (152)',30.3,23.0,46.7],
+  ['Enemy 10m+ above (49)',20.4,18.4,61.2]];
 new Chart(document.getElementById('patChart'),{
   type:'bar',
   data:{labels:PAT.map(r=>r[0]),datasets:[
