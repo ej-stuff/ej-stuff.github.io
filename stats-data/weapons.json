@@ -6,8 +6,8 @@
       "kills": 35,
       "headshot_kills": 10,
       "headshot_kill_pct": 0.286,
-      "hits": 395,
-      "total_damage": 8078.4,
+      "hits": 396,
+      "total_damage": 8104.9,
       "avg_damage_per_hit": 20.5
     },
     {
@@ -16,8 +16,8 @@
       "kills": 35,
       "headshot_kills": 3,
       "headshot_kill_pct": 0.086,
-      "hits": 349,
-      "total_damage": 6350.2,
+      "hits": 350,
+      "total_damage": 6368.6,
       "avg_damage_per_hit": 18.2
     },
     {
@@ -36,8 +36,8 @@
       "kills": 22,
       "headshot_kills": 3,
       "headshot_kill_pct": 0.136,
-      "hits": 259,
-      "total_damage": 4861.6,
+      "hits": 260,
+      "total_damage": 4885.6,
       "avg_damage_per_hit": 18.8
     },
     {
@@ -358,9 +358,9 @@
       "kills": 46,
       "headshot_kills": 6,
       "headshot_kill_pct": 0.13,
-      "hits": 422,
-      "total_damage": 6729.8,
-      "avg_damage_per_hit": 15.9
+      "hits": 424,
+      "total_damage": 6770.6,
+      "avg_damage_per_hit": 16.0
     },
     {
       "weapon": "RPD",
@@ -378,9 +378,9 @@
       "kills": 23,
       "headshot_kills": 8,
       "headshot_kill_pct": 0.348,
-      "hits": 376,
-      "total_damage": 7815.0,
-      "avg_damage_per_hit": 20.8
+      "hits": 386,
+      "total_damage": 7915.0,
+      "avg_damage_per_hit": 20.5
     },
     {
       "weapon": "M249",
@@ -405,12 +405,12 @@
     {
       "weapon": "MP5K",
       "category": "SMG",
-      "kills": 18,
-      "headshot_kills": 5,
-      "headshot_kill_pct": 0.278,
-      "hits": 219,
-      "total_damage": 3286.9,
-      "avg_damage_per_hit": 15.0
+      "kills": 19,
+      "headshot_kills": 6,
+      "headshot_kill_pct": 0.316,
+      "hits": 234,
+      "total_damage": 3453.1,
+      "avg_damage_per_hit": 14.8
     },
     {
       "weapon": "SLR",
@@ -438,8 +438,8 @@
       "kills": 9,
       "headshot_kills": 2,
       "headshot_kill_pct": 0.222,
-      "hits": 138,
-      "total_damage": 3092.0,
+      "hits": 141,
+      "total_damage": 3163.0,
       "avg_damage_per_hit": 22.4
     },
     {
