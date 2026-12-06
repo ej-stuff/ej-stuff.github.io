@@ -316,6 +316,33 @@
   #siteNavMenu a:hover { background: rgba(244,163,0,.12); color: var(--accent); }
   #siteNavMenu a.nav-cur { color: var(--accent); pointer-events: none; }
   #siteNavMenu .nav-sep { height: 1px; background: var(--line); margin: 5px 8px; }
+  /* ----- v2 additions: storage mode, trunk table, notes ----- */
+  .mode-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+  .veh-row { display:flex; gap:6px; flex-wrap:wrap; }
+  .veh-row .btn { padding:7px 11px; font-size:13px; }
+  .veh-row .btn .vc { opacity:.7; margin-left:5px; font-size:12px; }
+  .veh-row .btn.est-v .vc::before { content:"~"; }
+  .veh-note { color:var(--muted); font-size:12px; margin-top:8px; min-height:18px; }
+  .both { color:var(--muted); font-size:12px; margin-top:4px; }
+  .both b { color:var(--text); font-weight:600; }
+  .item .name small { display:block; color:var(--muted); font-size:11px; line-height:1.3; margin-top:1px; }
+  .item .name .tag { display:inline-block; font-size:10px; border:1px solid var(--line); border-radius:4px; padding:0 4px; margin-left:6px; color:var(--accent); vertical-align:1px; }
+  table.tt { width:100%; border-collapse:collapse; font-size:13px; }
+  table.tt th { text-align:left; color:var(--muted); font-weight:500; font-size:11px; text-transform:uppercase; letter-spacing:.5px; padding:6px 6px; border-bottom:1px solid var(--line); }
+  table.tt td { padding:7px 6px; border-bottom:1px solid #2a2720; vertical-align:top; }
+  table.tt td.n { font-family:Oswald,system-ui,sans-serif; font-size:16px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  table.tt td.src { color:var(--muted); font-size:12px; }
+  table.tt tr.no td { color:var(--muted); }
+  .conf { font-size:10px; border-radius:4px; padding:1px 5px; white-space:nowrap; }
+  .conf.hi { background:rgba(143,174,93,.18); color:var(--ok); }
+  .conf.mid { background:rgba(244,163,0,.15); color:var(--accent); }
+  .conf.lo { background:rgba(215,68,62,.15); color:#e8857f; }
+  .tt-wrap { overflow-x:auto; }
+  .changes { font-size:13px; color:var(--text); margin:0; padding-left:18px; }
+  .changes li { margin:3px 0; }
+  .changes .muted { color:var(--muted); }
+  details.panel summary { cursor:pointer; font-family:Oswald,system-ui,sans-serif; text-transform:uppercase; letter-spacing:1px; font-size:15px; color:var(--muted); }
+  details.panel[open] summary { margin-bottom:12px; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 </head>
@@ -344,23 +371,32 @@
 <div class="wrap">
 
   <h1>PUBG Loadout Planner</h1>
-  <p class="subtitle">Pick your gear, add items, and watch your capacity. PC values.</p>
+  <p class="subtitle">Plan what you carry and what goes in the car's trunk. PC values, checked against patch notes up to Update 44.2 (2 Dec 2026).</p>
 
-  <!-- GEAR PANEL -->
+  <!-- STORAGE / GEAR PANEL -->
   <div class="panel">
-    <h2>Gear</h2>
-    <div style="margin-bottom:10px;">
-      <div style="color:var(--muted);font-size:13px;margin-bottom:6px;">Backpack</div>
-      <div class="row" id="backpackRow"></div>
+    <h2>Where are you packing?</h2>
+    <div class="mode-row" id="modeRow">
+      <button class="btn" data-mode="you" onclick="setMode('you')">&#127890; On you</button>
+      <button class="btn" data-mode="trunk" onclick="setMode('trunk')">&#128663; Vehicle trunk</button>
     </div>
-    <div class="row" id="vestRow"></div>
+    <div id="youGear">
+      <div style="color:var(--muted);font-size:13px;margin-bottom:6px;">Backpack <span style="font-size:12px">(Jammer Pack Lv1–3 has the same room)</span></div>
+      <div class="row" id="backpackRow" style="margin-bottom:10px"></div>
+      <div class="row" id="vestRow"></div>
+    </div>
+    <div id="trunkGear" style="display:none">
+      <div style="color:var(--muted);font-size:13px;margin-bottom:6px;">Vehicle</div>
+      <div class="veh-row" id="vehRow"></div>
+      <div class="veh-note" id="vehNote"></div>
+    </div>
   </div>
 
   <!-- PRESETS -->
   <div class="panel" id="presetsPanel">
     <h2>Presets</h2>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-      <select id="presetSelect" style="background:#2a2720;color:var(--text);border:1px solid var(--line);padding:7px 30px 7px 11px;border-radius:6px;font-size:13px;font-family:inherit;appearance:none;-webkit-appearance:none;background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M.5.5 5 5.5 9.5.5' stroke='%239a9385' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\");background-repeat:no-repeat;background-position:right 9px center;min-width:160px"><option value="">— Select preset —</option></select>
+      <select id="presetSelect" style="background:#2a2720;color:var(--text);border:1px solid var(--line);padding:7px 30px 7px 11px;border-radius:6px;font-size:13px;font-family:inherit;appearance:none;-webkit-appearance:none;background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M.5.5 5 5.5 9.5.5' stroke='%239a9385' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E&quot;);background-repeat:no-repeat;background-position:right 9px center;min-width:160px"><option value="">— Select preset —</option></select>
       <button class="clear" onclick="loadPreset()">Load</button>
       <button class="clear" onclick="savePreset()">Save</button>
       <button class="clear" onclick="deletePreset()">Delete</button>
@@ -369,7 +405,7 @@
 
   <!-- CAPACITY GAUGE -->
   <div class="panel">
-    <h2>Capacity</h2>
+    <h2 id="capTitle">Capacity</h2>
     <div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap">
       <div style="flex:1;min-width:180px">
         <div class="readout">
@@ -378,6 +414,7 @@
         </div>
         <div class="gauge-track"><div class="gauge-fill" id="gaugeFill"></div></div>
         <div class="breakdown" id="breakdown"></div>
+        <div class="both" id="bothLine"></div>
         <div class="warning" id="warning"></div>
         <div style="margin-top:10px">
           <button class="clear" id="copyLinkBtn" onclick="copyLink(this)">Copy Link</button>
@@ -392,7 +429,7 @@
 
   <!-- YOUR BAG -->
   <div class="panel">
-    <h2>Your Bag</h2>
+    <h2 id="bagTitle">Your Bag</h2>
     <div id="bagArea"></div>
     <p class="hint">
       Click a count number (or <kbd>Ctrl</kbd>+click <kbd>+</kbd>/<kbd>&minus;</kbd>)
@@ -409,21 +446,43 @@
     <div class="cat-note" id="catNote"></div>
     <div id="itemList"></div>
     <div style="margin-top:16px;">
-      <button class="clear" onclick="clearAll()">Clear loadout</button>
+      <button class="clear" onclick="clearAll()" id="clearBtn">Clear loadout</button>
     </div>
     <p class="legend">
-      <span class="est">~</span> = estimated, verify in-game &nbsp;&bull;&nbsp;
-      green number = how many more fit in your remaining space
+      <span class="est">~</span> = not confirmed by a patch note or our own data; treat as a best guess &nbsp;&bull;&nbsp;
+      green number = how many more fit in the space left
     </p>
   </div>
+
+  <!-- TRUNK TABLE -->
+  <div class="panel" id="trunks">
+    <h2>Trunk room by vehicle</h2>
+    <p class="cat-note" style="font-style:normal">Trunk room is counted in the same units as your backpack. Anyone can open a trunk, and everything in it is lost if the car blows up.
+      The <b>Seen in our games</b> column is the heaviest load we, or anyone in our 441 recorded matches (Jun – Dec 2026), had in that car at one time. That load is counted in items whose weight we know, so it's a lower bound.</p>
+    <div class="tt-wrap"><table class="tt" id="trunkTable"></table></div>
+  </div>
+
+  <!-- CHANGES -->
+  <details class="panel" id="changes">
+    <summary>What changed in this update (6 Dec 2026)</summary>
+    <ul class="changes">
+      <li><b>Crossbow bolts</b> added: 1 each, down from 2 in Update 44.2. Ten come per pickup now.</li>
+      <li><b>Emergency Cover Flare</b>: 27 &rarr; <b>15</b>. The planner had it wrong; 15 is the official figure from when it was added (Update 27.2).</li>
+      <li><b>New items:</b> 3x and 6x scope, Hybrid Scope (1x/4x), Tilted Grip, Muzzle Brake, Heavy Stock, Laser Sight, Duckbill, 12 Gauge Slug, 5.7mm, 40mm, Emergency Support Flare, Blue Chip, Battle Ready Kit, Gold Bar, Pickaxe, Self-AED and Critical Response Kit.</li>
+      <li><b>Removed (no longer in the game):</b> Decoy Grenade (Update 42.3), Angled Foregrip (Update 41.1, folded into the Half Grip), Drone and Spotter Scope, and the four pistol-only attachments. Pistols now take the SMG muzzles and mags. None of these have shown up in any of our 441 matches.</li>
+      <li><b>Trunk mode</b>: plan a car's trunk separately from your own bag, including weapons, armour and backpacks, which take room only in a trunk.</li>
+      <li>Heal changes from June (Med Kit and Adrenaline 15, Painkiller 6) and the older ammo cuts (9mm 0.3, 7.62mm 0.6) were already in and are confirmed by the patch notes.</li>
+      <li class="muted">Patch notes 42.1 – 44.2 were checked line by line. Apart from the items above, none of them change any item's weight or your bag, vest or backpack room.</li>
+    </ul>
+  </details>
 
 </div>
 
 <script>
 /* =========================================================================
-   1) DATA — edit anything here. Nothing else needs changing.
-   To use your own item pictures: make a folder named "icons" next to this
-   file and drop images in it named like the "img" value below.
+   1) DATA
+   cap  = room per unit.  est:true = best guess (no patch note / data found).
+   k    = stable short key used in share links.  src = where the number comes from.
    ========================================================================= */
 
 const GEAR = {
@@ -432,174 +491,245 @@ const GEAR = {
   backpacks: { 0: 0, 1: 150, 2: 200, 3: 250 }
 };
 
-// Each item has a direct URL (img) to its picture, or null for emoji fallback.
-// Paths verified by reading the actual file tree of pubg/api-assets:
-const BASE = "https://raw.githubusercontent.com/pubg/api-assets/master/Assets/Item";
+const BASE  = "https://raw.githubusercontent.com/pubg/api-assets/master/Assets/Item";
 const HEAL  = BASE + "/Use/Heal/";
 const BOOST = BASE + "/Use/Boost/";
 const FUEL  = BASE + "/Use/Fuel/";
+const GADG  = BASE + "/Use/Gadget/";
 const THROW = BASE + "/Equipment/Throwable/";
 const AMMO  = BASE + "/Ammunition/None/";
 const ATT   = BASE + "/Attachment/";
+const EQ    = BASE + "/Equipment/";
 const W     = BASE + "/Weapon/Main/";
 const HG    = BASE + "/Weapon/Handgun/";
 
 const ITEMS = [
   // Healing
-  { img: HEAL  + "Item_Heal_Bandage_C.png",         icon: "🩹", name: "Bandage",            cap: 2,  cat: "Healing", step: 1 },
-  { img: HEAL  + "Item_Heal_FirstAid_C.png",        icon: "⛑️", name: "First Aid Kit",      cap: 10, cat: "Healing", step: 1 },
-  { img: HEAL  + "Item_Heal_MedKit_C.png",          icon: "🧰", name: "Med Kit",            cap: 15, cat: "Healing", step: 1 },
-  { img: BOOST + "Item_Boost_EnergyDrink_C.png",    icon: "🥤", name: "Energy Drink",       cap: 4,  cat: "Healing", step: 1 },
-  { img: BOOST + "Item_Boost_PainKiller_C.png",     icon: "💊", name: "Painkiller",         cap: 6,  cat: "Healing", step: 1 },
-  { img: BOOST + "Item_Boost_AdrenalineSyringe_C.png", icon: "💉", name: "Adrenaline Syringe", cap: 15, cat: "Healing", step: 1 },
+  { k:"band", img: HEAL  + "Item_Heal_Bandage_C.png",            icon: "🩹", name: "Bandage",            cap: 2,  cat: "Healing", step: 1 },
+  { k:"fak",  img: HEAL  + "Item_Heal_FirstAid_C.png",           icon: "⛑️", name: "First Aid Kit",      cap: 10, cat: "Healing", step: 1 },
+  { k:"med",  img: HEAL  + "Item_Heal_MedKit_C.png",             icon: "🧰", name: "Med Kit",            cap: 15, cat: "Healing", step: 1, src: "20 → 15 in Update 42.1" },
+  { k:"ed",   img: BOOST + "Item_Boost_EnergyDrink_C.png",       icon: "🥤", name: "Energy Drink",       cap: 4,  cat: "Healing", step: 1 },
+  { k:"pk",   img: BOOST + "Item_Boost_PainKiller_C.png",        icon: "💊", name: "Painkiller",         cap: 6,  cat: "Healing", step: 1, src: "10 → 6 in Update 42.1" },
+  { k:"adr",  img: BOOST + "Item_Boost_AdrenalineSyringe_C.png", icon: "💉", name: "Adrenaline Syringe", cap: 15, cat: "Healing", step: 1, src: "20 → 15 in Update 42.1" },
+  { k:"aed",  img: null, icon: "❤️‍🩹", name: "Self-AED",             cap: 20, cat: "Healing", step: 1, est: true, src: "Taego only. Weight not published" },
+  { k:"crk",  img: null, icon: "🚑", name: "Critical Response Kit", cap: 20, cat: "Healing", step: 1, est: true, src: "Lab Camps. Weight not published" },
 
   // Throwables
-  { img: THROW + "Item_Weapon_Grenade_C.png",         icon: "💣", name: "Frag Grenade",          cap: 27, cat: "Throwables", step: 1 },
-  { img: THROW + "Item_Weapon_SmokeBomb_C.png",       icon: "💨", name: "Smoke Grenade",         cap: 14, cat: "Throwables", step: 1 },
-  { img: THROW + "Item_Weapon_FlashBang_C.png",       icon: "⚡", name: "Stun Grenade",          cap: 12, cat: "Throwables", step: 1 },
-  { img: THROW + "Item_Weapon_Molotov_C.png",         icon: "🍾", name: "Molotov Cocktail",      cap: 16, cat: "Throwables", step: 1 },
-  { img: THROW + "Item_Weapon_BluezoneGrenade_C.png", icon: "🔵", name: "Blue Zone Grenade",     cap: 23, cat: "Throwables", step: 1 },
-  { img: THROW + "Item_Weapon_StickyGrenade_C.png",   icon: "🧲", name: "Sticky Bomb",           cap: 20, cat: "Throwables", step: 1 },
-  { img: THROW + "Item_Weapon_C4_C.png",              icon: "📦", name: "C4",                    cap: 35, cat: "Throwables", step: 1 },
-  { img: AMMO  + "Item_Ammo_Flare_C.png",             icon: "🎆", name: "Emergency Cover Flare", cap: 27, cat: "Throwables", step: 1 },
-  { img: THROW + "Item_Weapon_DecoyGrenade_C.png",    icon: "📢", name: "Decoy Grenade",         cap: 12, cat: "Throwables", step: 1, est: true },
+  { k:"frag", img: THROW + "Item_Weapon_Grenade_C.png",         icon: "💣", name: "Frag Grenade",           cap: 27, cat: "Throwables", step: 1, src: "18 → 27 in Update 6.2" },
+  { k:"smk",  img: THROW + "Item_Weapon_SmokeBomb_C.png",       icon: "💨", name: "Smoke Grenade",          cap: 14, cat: "Throwables", step: 1 },
+  { k:"stun", img: THROW + "Item_Weapon_FlashBang_C.png",       icon: "⚡", name: "Stun Grenade",           cap: 12, cat: "Throwables", step: 1 },
+  { k:"molo", img: THROW + "Item_Weapon_Molotov_C.png",         icon: "🍾", name: "Molotov Cocktail",       cap: 16, cat: "Throwables", step: 1 },
+  { k:"bzg",  img: THROW + "Item_Weapon_BluezoneGrenade_C.png", icon: "🔵", name: "Blue Zone Grenade",      cap: 23, cat: "Throwables", step: 1 },
+  { k:"stky", img: THROW + "Item_Weapon_StickyGrenade_C.png",   icon: "🧲", name: "Sticky Bomb",            cap: 20, cat: "Throwables", step: 1 },
+  { k:"c4",   img: THROW + "Item_Weapon_C4_C.png",              icon: "📦", name: "C4",                     cap: 35, cat: "Throwables", step: 1 },
+  { k:"cfl",  img: null, icon: "🎆", name: "Emergency Cover Flare",   cap: 15, cat: "Throwables", step: 1, src: "Official: 15 (Update 27.2). Was 27 here" },
+  { k:"sfl",  img: null, icon: "🟡", name: "Emergency Support Flare", cap: 15, cat: "Throwables", step: 1, est: true, src: "Added in Update 41.1. Weight not published" },
 
   // Ammo
-  { img: AMMO + "Item_Ammo_9mm_C.png",      icon: "🟡", name: "9mm",         cap: 0.3,  cat: "Ammo", step: 30 },
-  { img: AMMO + "Item_Ammo_45ACP_C.png",    icon: "🟠", name: ".45 ACP",     cap: 0.4,  cat: "Ammo", step: 30, est: true },
-  { img: AMMO + "Item_Ammo_556mm_C.png",    icon: "🟢", name: "5.56mm",      cap: 0.5,  cat: "Ammo", step: 30 },
-  { img: AMMO + "Item_Ammo_762mm_C.png",    icon: "🔴", name: "7.62mm",      cap: 0.6,  cat: "Ammo", step: 30 },
-  { img: AMMO + "Item_Ammo_300Magnum_C.png", icon: "🟣", name: ".300 Magnum", cap: 1,    cat: "Ammo", step: 10, est: true },
-  { img: AMMO + "Item_Ammo_12Guage_C.png",  icon: "🔶", name: "12 Gauge",    cap: 1.25, cat: "Ammo", step: 10 },
+  { k:"9mm",  img: AMMO + "Item_Ammo_9mm_C.png",       icon: "🟡", name: "9mm",            cap: 0.3,  cat: "Ammo", step: 30, src: "Cut ~20% in Update 33.1" },
+  { k:"45",   img: AMMO + "Item_Ammo_45ACP_C.png",     icon: "🟠", name: ".45 ACP",        cap: 0.4,  cat: "Ammo", step: 30 },
+  { k:"556",  img: AMMO + "Item_Ammo_556mm_C.png",     icon: "🟢", name: "5.56mm",         cap: 0.5,  cat: "Ammo", step: 30 },
+  { k:"762",  img: AMMO + "Item_Ammo_762mm_C.png",     icon: "🔴", name: "7.62mm",         cap: 0.6,  cat: "Ammo", step: 30, src: "0.7 → 0.6 in Update 34.1" },
+  { k:"300",  img: AMMO + "Item_Ammo_300Magnum_C.png", icon: "🟣", name: ".300 Magnum",    cap: 1,    cat: "Ammo", step: 10 },
+  { k:"12g",  img: AMMO + "Item_Ammo_12Guage_C.png",   icon: "🔶", name: "12 Gauge",       cap: 1.25, cat: "Ammo", step: 10 },
+  { k:"slug", img: null, icon: "🔸", name: "12 Gauge Slug",  cap: 1.25, cat: "Ammo", step: 10, est: true, src: "Assumed same as 12 Gauge" },
+  { k:"bolt", img: AMMO + "Item_Ammo_Bolt_C.png",      icon: "🏹", name: "Crossbow Bolt",  cap: 1,    cat: "Ammo", step: 10, src: "2 → 1 in Update 44.2" },
+  { k:"57",   img: AMMO + "item_Ammo_57mm_c.png",      icon: "🟤", name: "5.7mm (P90)",    cap: 0.5,  cat: "Ammo", step: 50, est: true, src: "Care package P90 only. Weight not published" },
+  { k:"40mm", img: AMMO + "item_Ammo_40mm_C.png",      icon: "🧯", name: "40mm (M79)",     cap: 4,    cat: "Ammo", step: 1,  est: true, src: "Weight not published" },
+  { k:"mshl", img: null,                               icon: "⚫", name: "Mortar Shell",   cap: 10,   cat: "Ammo", step: 1,  est: true, src: "Weight not published" },
+  { k:"flr",  img: AMMO + "Item_Ammo_Flare_C.png",     icon: "🎇", name: "Flare (Flare Gun)", cap: 0.5, cat: "Ammo", step: 1, est: true, src: "Old wiki value" },
 
-  // Attachments
-  { img: ATT + "Item_Attach_Weapon_Upper_DotSight_01_C.png",            icon: "🎯", name: "Red Dot Sight",     cap: 10, cat: "Attachments", step: 1 },
-  { img: ATT + "Item_Attach_Weapon_Upper_Holosight_C.png",              icon: "🎯", name: "Holographic Sight", cap: 10, cat: "Attachments", step: 1 },
-  { img: ATT + "Item_Attach_Weapon_Upper_Aimpoint_C.png",               icon: "🔭", name: "2x Aimpoint Scope", cap: 15, cat: "Attachments", step: 1 },
-  { img: ATT + "Item_Attach_Weapon_Upper_ACOG_01_C.png",                icon: "🔭", name: "4x ACOG Scope",     cap: 15, cat: "Attachments", step: 1 },
-  { img: ATT + "Item_Attach_Weapon_Upper_CQBSS_C.png",                  icon: "🔭", name: "8x CQBSS Scope",    cap: 20, cat: "Attachments", step: 1 },
-  { img: ATT + "Item_Attach_Weapon_Upper_PM2_01_C.png",                 icon: "🔭", name: "15x PM II Scope",   cap: 20, cat: "Attachments", step: 1 },
-  { img: ATT + "Item_Attach_Weapon_Muzzle_Choke_C.png",                 icon: "⭕", name: "Choke",                 cap: 5,  cat: "Attachments", step: 1 },
-  { img: ATT + "Item_Attach_Weapon_Muzzle_Compensator_Large_C.png",     icon: "🔩", name: "Compensator (AR/S12K)", cap: 10, cat: "Attachments", step: 1 },
-  { img: ATT + "Item_Attach_Weapon_Muzzle_Compensator_Medium_C.png",    icon: "🔩", name: "Compensator (SMG)",     cap: 8,  cat: "Attachments", step: 1 },
-  { img: ATT + "Item_Attach_Weapon_Muzzle_Compensator_SniperRifle_C.png", icon: "🔩", name: "Compensator (Sniper)",  cap: 12, cat: "Attachments", step: 1 },
-  { img: ATT + "Item_Attach_Weapon_Muzzle_FlashHider_Large_C.png",      icon: "🔥", name: "Flash Hider (AR/S12K)", cap: 10, cat: "Attachments", step: 1 },
-  { img: ATT + "Item_Attach_Weapon_Muzzle_FlashHider_Medium_C.png",     icon: "🔥", name: "Flash Hider (SMG)",     cap: 8,  cat: "Attachments", step: 1 },
-  { img: ATT + "Item_Attach_Weapon_Muzzle_FlashHider_SniperRifle_C.png", icon: "🔥", name: "Flash Hider (Sniper)",  cap: 12, cat: "Attachments", step: 1 },
-  { img: ATT + "Item_Attach_Weapon_Muzzle_Suppressor_Large_C.png",      icon: "🔇", name: "Suppressor (AR/S12K)",  cap: 20, cat: "Attachments", step: 1 },
-  { img: ATT + "Item_Attach_Weapon_Muzzle_Suppressor_Small_C.png",      icon: "🔇", name: "Suppressor (Pistol)",   cap: 10, cat: "Attachments", step: 1 },
-  { img: ATT + "Item_Attach_Weapon_Muzzle_Suppressor_Medium_C.png",     icon: "🔇", name: "Suppressor (SMG)",      cap: 15, cat: "Attachments", step: 1 },
-  { img: ATT + "Item_Attach_Weapon_Muzzle_Suppressor_SniperRifle_C.png", icon: "🔇", name: "Suppressor (Sniper)",   cap: 23, cat: "Attachments", step: 1 },
-  { img: ATT + "Item_Attach_Weapon_Magazine_Extended_Large_C.png",          icon: "🗃️", name: "Extended Mag (AR/S12K)",      cap: 15, cat: "Attachments", step: 1 },
-  { img: ATT + "Item_Attach_Weapon_Magazine_Extended_Medium_C.png",         icon: "🗃️", name: "Extended Mag (SMG)",          cap: 13, cat: "Attachments", step: 1 },
-  { img: ATT + "Item_Attach_Weapon_Magazine_Extended_SniperRifle_C.png",    icon: "🗃️", name: "Extended Mag (Sniper/DMR)",   cap: 17, cat: "Attachments", step: 1 },
-  { img: ATT + "Item_Attach_Weapon_Magazine_Extended_Small_C.png",          icon: "🗃️", name: "Extended Mag (Pistol)",       cap: 10, cat: "Attachments", step: 1 },
-  { img: ATT + "Item_Attach_Weapon_Magazine_QuickDraw_Large_C.png",         icon: "🗃️", name: "Quickdraw Mag (AR/S12K)",     cap: 14, cat: "Attachments", step: 1 },
-  { img: ATT + "Item_Attach_Weapon_Magazine_QuickDraw_Medium_C.png",        icon: "🗃️", name: "Quickdraw Mag (SMG)",         cap: 12, cat: "Attachments", step: 1 },
-  { img: ATT + "Item_Attach_Weapon_Magazine_QuickDraw_SniperRifle_C.png",   icon: "🗃️", name: "Quickdraw Mag (Sniper/DMR)",  cap: 16, cat: "Attachments", step: 1 },
-  { img: ATT + "Item_Attach_Weapon_Magazine_QuickDraw_Small_C.png",         icon: "🗃️", name: "Quickdraw Mag (Pistol)",      cap: 9,  cat: "Attachments", step: 1 },
-  { img: ATT + "Item_Attach_Weapon_Magazine_ExtendedQuickDraw_Large_C.png", icon: "🗃️", name: "Ext. Quickdraw (AR/S12K)",    cap: 20, cat: "Attachments", step: 1 },
-  { img: ATT + "Item_Attach_Weapon_Magazine_ExtendedQuickDraw_Medium_C.png", icon: "🗃️", name: "Ext. Quickdraw (SMG)",        cap: 17, cat: "Attachments", step: 1 },
-  { img: ATT + "Item_Attach_Weapon_Magazine_ExtendedQuickDraw_SniperRifle_C.png", icon: "🗃️", name: "Ext. Quickdraw (Sniper/DMR)", cap: 23, cat: "Attachments", step: 1 },
-  { img: ATT + "Item_Attach_Weapon_Magazine_ExtendedQuickDraw_Small_C.png", icon: "🗃️", name: "Ext. Quickdraw (Pistol)",     cap: 13, cat: "Attachments", step: 1 },
-  { img: ATT + "Item_Attach_Weapon_Lower_Foregrip_C.png",            icon: "✊", name: "Vertical Foregrip",            cap: 10, cat: "Attachments", step: 1 },
-  { img: ATT + "Item_Attach_Weapon_Lower_AngledForeGrip_C.png",      icon: "✊", name: "Angled Foregrip",              cap: 10, cat: "Attachments", step: 1 },
-  { img: ATT + "Item_Attach_Weapon_Lower_HalfGrip_C.png",            icon: "✊", name: "Half Grip",                    cap: 10, cat: "Attachments", step: 1 },
-  { img: ATT + "Item_Attach_Weapon_Lower_LightweightForeGrip_C.png", icon: "✊", name: "Light Grip",                   cap: 10, cat: "Attachments", step: 1 },
-  { img: ATT + "Item_Attach_Weapon_Lower_ThumbGrip_C.png",           icon: "✊", name: "Thumb Grip",                   cap: 10, cat: "Attachments", step: 1 },
-  { img: ATT + "Item_Attach_Weapon_Stock_AR_Composite_C.png",        icon: "🪵", name: "Tactical Stock (M416/Vector)", cap: 12, cat: "Attachments", step: 1 },
-  { img: ATT + "Item_Attach_Weapon_Stock_UZI_C.png",                 icon: "🪵", name: "Stock (Micro UZI)",            cap: 10, cat: "Attachments", step: 1 },
-  { img: ATT + "Item_Attach_Weapon_Stock_SniperRifle_CheekPad_C.png", icon: "🪵", name: "Cheek Pad (Sniper)",          cap: 17, cat: "Attachments", step: 1 },
-  { img: ATT + "Item_Attach_Weapon_Stock_Shotgun_BulletLoops_C.png",  icon: "🔗", name: "Bullet Loops (Shotgun)",      cap: 15, cat: "Attachments", step: 1 },
-  { img: ATT + "Item_Attach_Weapon_Stock_SniperRifle_BulletLoops_C.png", icon: "🔗", name: "Bullet Loops (Sniper)",    cap: 15, cat: "Attachments", step: 1 },
+  // Attachments — sights
+  { k:"rd",   img: ATT + "Item_Attach_Weapon_Upper_DotSight_01_C.png", icon: "🎯", name: "Red Dot Sight",     cap: 10, cat: "Attachments", step: 1 },
+  { k:"holo", img: ATT + "Item_Attach_Weapon_Upper_Holosight_C.png",   icon: "🎯", name: "Holographic Sight", cap: 10, cat: "Attachments", step: 1 },
+  { k:"hyb",  img: null,                                               icon: "🔭", name: "Hybrid Scope (1x/4x)", cap: 15, cat: "Attachments", step: 1, est: true, src: "Added in Update 41.1. Weight not published" },
+  { k:"2x",   img: ATT + "Item_Attach_Weapon_Upper_Aimpoint_C.png",    icon: "🔭", name: "2x Aimpoint Scope", cap: 15, cat: "Attachments", step: 1 },
+  { k:"3x",   img: ATT + "Item_Attach_Weapon_Upper_Scope3x_C.png",     icon: "🔭", name: "3x Backlit Scope",  cap: 15, cat: "Attachments", step: 1 },
+  { k:"4x",   img: ATT + "Item_Attach_Weapon_Upper_ACOG_01_C.png",     icon: "🔭", name: "4x ACOG Scope",     cap: 15, cat: "Attachments", step: 1 },
+  { k:"6x",   img: ATT + "Item_Attach_Weapon_Upper_Scope6x_C.png",     icon: "🔭", name: "6x Scope",          cap: 15, cat: "Attachments", step: 1 },
+  { k:"8x",   img: ATT + "Item_Attach_Weapon_Upper_CQBSS_C.png",       icon: "🔭", name: "8x CQBSS Scope",    cap: 20, cat: "Attachments", step: 1 },
+  { k:"15x",  img: ATT + "Item_Attach_Weapon_Upper_PM2_01_C.png",      icon: "🔭", name: "15x PM II Scope",   cap: 20, cat: "Attachments", step: 1 },
+  // muzzles
+  { k:"chk",  img: ATT + "Item_Attach_Weapon_Muzzle_Choke_C.png",                  icon: "⭕", name: "Choke (Shotgun)",           cap: 5,  cat: "Attachments", step: 1 },
+  { k:"duck", img: ATT + "Item_Attach_Weapon_Muzzle_Duckbill_C.png",               icon: "🦆", name: "Duckbill (Shotgun)",        cap: 5,  cat: "Attachments", step: 1 },
+  { k:"mb",   img: null,                                                           icon: "🔩", name: "Muzzle Brake (AR/DMR)",     cap: 10, cat: "Attachments", step: 1, est: true, src: "Added in Update 31.1. Assumed same as the AR compensator" },
+  { k:"cpL",  img: ATT + "Item_Attach_Weapon_Muzzle_Compensator_Large_C.png",      icon: "🔩", name: "Compensator (AR/DMR/S12K)", cap: 10, cat: "Attachments", step: 1 },
+  { k:"cpM",  img: ATT + "Item_Attach_Weapon_Muzzle_Compensator_Medium_C.png",     icon: "🔩", name: "Compensator (SMG/Pistol)",  cap: 8,  cat: "Attachments", step: 1 },
+  { k:"cpS",  img: ATT + "Item_Attach_Weapon_Muzzle_Compensator_SniperRifle_C.png", icon: "🔩", name: "Compensator (Sniper)",     cap: 12, cat: "Attachments", step: 1 },
+  { k:"fhL",  img: ATT + "Item_Attach_Weapon_Muzzle_FlashHider_Large_C.png",       icon: "🔥", name: "Flash Hider (AR/DMR/S12K)", cap: 10, cat: "Attachments", step: 1 },
+  { k:"fhM",  img: ATT + "Item_Attach_Weapon_Muzzle_FlashHider_Medium_C.png",      icon: "🔥", name: "Flash Hider (SMG/Pistol)",  cap: 8,  cat: "Attachments", step: 1 },
+  { k:"fhS",  img: ATT + "Item_Attach_Weapon_Muzzle_FlashHider_SniperRifle_C.png", icon: "🔥", name: "Flash Hider (Sniper)",      cap: 12, cat: "Attachments", step: 1 },
+  { k:"spL",  img: ATT + "Item_Attach_Weapon_Muzzle_Suppressor_Large_C.png",       icon: "🔇", name: "Suppressor (AR/DMR/S12K)",  cap: 20, cat: "Attachments", step: 1 },
+  { k:"spM",  img: ATT + "Item_Attach_Weapon_Muzzle_Suppressor_Medium_C.png",      icon: "🔇", name: "Suppressor (SMG/Pistol)",   cap: 15, cat: "Attachments", step: 1 },
+  { k:"spS",  img: ATT + "Item_Attach_Weapon_Muzzle_Suppressor_SniperRifle_C.png", icon: "🔇", name: "Suppressor (Sniper)",       cap: 23, cat: "Attachments", step: 1 },
+  // mags
+  { k:"exL",  img: ATT + "Item_Attach_Weapon_Magazine_Extended_Large_C.png",              icon: "🗃️", name: "Extended Mag (AR/DMR/S12K)",  cap: 15, cat: "Attachments", step: 1 },
+  { k:"exM",  img: ATT + "Item_Attach_Weapon_Magazine_Extended_Medium_C.png",             icon: "🗃️", name: "Extended Mag (SMG/Pistol)",   cap: 13, cat: "Attachments", step: 1 },
+  { k:"exS",  img: ATT + "Item_Attach_Weapon_Magazine_Extended_SniperRifle_C.png",        icon: "🗃️", name: "Extended Mag (Sniper)",       cap: 17, cat: "Attachments", step: 1 },
+  { k:"qdL",  img: ATT + "Item_Attach_Weapon_Magazine_QuickDraw_Large_C.png",             icon: "🗃️", name: "Quickdraw Mag (AR/DMR/S12K)", cap: 14, cat: "Attachments", step: 1 },
+  { k:"qdM",  img: ATT + "Item_Attach_Weapon_Magazine_QuickDraw_Medium_C.png",            icon: "🗃️", name: "Quickdraw Mag (SMG/Pistol)",  cap: 12, cat: "Attachments", step: 1 },
+  { k:"qdS",  img: ATT + "Item_Attach_Weapon_Magazine_QuickDraw_SniperRifle_C.png",       icon: "🗃️", name: "Quickdraw Mag (Sniper)",      cap: 16, cat: "Attachments", step: 1 },
+  { k:"eqL",  img: ATT + "Item_Attach_Weapon_Magazine_ExtendedQuickDraw_Large_C.png",     icon: "🗃️", name: "Ext. Quickdraw (AR/DMR/S12K)", cap: 20, cat: "Attachments", step: 1 },
+  { k:"eqM",  img: ATT + "Item_Attach_Weapon_Magazine_ExtendedQuickDraw_Medium_C.png",    icon: "🗃️", name: "Ext. Quickdraw (SMG/Pistol)", cap: 17, cat: "Attachments", step: 1 },
+  { k:"eqS",  img: ATT + "Item_Attach_Weapon_Magazine_ExtendedQuickDraw_SniperRifle_C.png", icon: "🗃️", name: "Ext. Quickdraw (Sniper)",   cap: 23, cat: "Attachments", step: 1 },
+  // grips & lower rail
+  { k:"vg",   img: ATT + "Item_Attach_Weapon_Lower_Foregrip_C.png",            icon: "✊", name: "Vertical Foregrip", cap: 10, cat: "Attachments", step: 1 },
+  { k:"hg",   img: ATT + "Item_Attach_Weapon_Lower_HalfGrip_C.png",            icon: "✊", name: "Half Grip",         cap: 10, cat: "Attachments", step: 1 },
+  { k:"lg",   img: ATT + "Item_Attach_Weapon_Lower_LightweightForeGrip_C.png", icon: "✊", name: "Light Grip",        cap: 10, cat: "Attachments", step: 1 },
+  { k:"tg",   img: ATT + "Item_Attach_Weapon_Lower_ThumbGrip_C.png",           icon: "✊", name: "Thumb Grip",        cap: 10, cat: "Attachments", step: 1 },
+  { k:"tlt",  img: null,                                                       icon: "✊", name: "Tilted Grip",       cap: 10, cat: "Attachments", step: 1, est: true, src: "Added in Update 41.1. Assumed same as other grips" },
+  { k:"las",  img: ATT + "Item_Attach_Weapon_Lower_LaserPointer_C.png",        icon: "🔴", name: "Laser Sight",       cap: 10, cat: "Attachments", step: 1 },
+  // stocks
+  { k:"tst",  img: ATT + "Item_Attach_Weapon_Stock_AR_Composite_C.png",          icon: "🪵", name: "Tactical Stock",          cap: 12, cat: "Attachments", step: 1 },
+  { k:"hst",  img: null,                                                         icon: "🪵", name: "Heavy Stock",             cap: 12, cat: "Attachments", step: 1, est: true, src: "Added in Update 19.2. Assumed same as Tactical Stock" },
+  { k:"uzi",  img: ATT + "Item_Attach_Weapon_Stock_UZI_C.png",                   icon: "🪵", name: "Stock (Micro UZI)",       cap: 10, cat: "Attachments", step: 1 },
+  { k:"chp",  img: ATT + "Item_Attach_Weapon_Stock_SniperRifle_CheekPad_C.png",  icon: "🪵", name: "Cheek Pad (DMR/Sniper)",  cap: 17, cat: "Attachments", step: 1 },
+  { k:"blS",  img: ATT + "Item_Attach_Weapon_Stock_Shotgun_BulletLoops_C.png",   icon: "🔗", name: "Bullet Loops (Shotgun)",  cap: 15, cat: "Attachments", step: 1 },
+  { k:"blR",  img: ATT + "Item_Attach_Weapon_Stock_SniperRifle_BulletLoops_C.png", icon: "🔗", name: "Bullet Loops (Sniper)", cap: 15, cat: "Attachments", step: 1 },
 
-  // Tactical
-  { img: null,                            icon: "🎈", name: "Emergency Pickup",     cap: 70, cat: "Tactical", step: 1 },
-  { img: null,                            icon: "🛡️", name: "Folded Shield",        cap: 30, cat: "Tactical", step: 1 },
-  { img: W + "Item_Weapon_Mortar_C.png",  icon: "🧨", name: "Mortar (in backpack)", cap: 50, cat: "Tactical", step: 1 },
-  { img: null,                            icon: "⚫", name: "Mortar Shell",         cap: 10, cat: "Tactical", step: 1, est: true },
-  { img: FUEL + "Item_JerryCan_C.png",    icon: "⛽", name: "Gas Can",              cap: 20, cat: "Tactical", step: 1 },
-  { img: null,                            icon: "🛶", name: "Inflatable Boat",      cap: 30, cat: "Tactical", step: 1 },
+  // Tactical / utility (take backpack room)
+  { k:"epu",  img: null,                                 icon: "🎈", name: "Emergency Pickup",     cap: 70, cat: "Tactical", step: 1 },
+  { k:"shld", img: null,                                 icon: "🛡️", name: "Folded Shield",        cap: 30, cat: "Tactical", step: 1, src: "40 → 30 in Update 20.2" },
+  { k:"mort", img: W + "Item_Weapon_Mortar_C.png",       icon: "🧨", name: "Mortar (in backpack)", cap: 50, cat: "Tactical", step: 1, src: "Update 17.2" },
+  { k:"gas",  img: FUEL + "Item_JerryCan_C.png",         icon: "⛽", name: "Gas Can",              cap: 20, cat: "Tactical", step: 1 },
+  { k:"boat", img: null,                                 icon: "🛶", name: "Inflatable Boat",      cap: 30, cat: "Tactical", step: 1, src: "40 → 30 in Update 35.2" },
+  { k:"bike", img: GADG + "Item_MountainBike_C.png",     icon: "🚲", name: "Mountain Bike",        cap: 50, cat: "Tactical", step: 1, est: true, src: "Weight not published" },
+  { k:"net",  img: null,                                 icon: "🕸️", name: "Vehicle Camo Netting", cap: 30, cat: "Tactical", step: 1, est: true, src: "Weight not published" },
+  { k:"chip", img: null,                                 icon: "🔷", name: "Blue Chip",            cap: 5,  cat: "Tactical", step: 1, src: "5 each, per Blue Chip patch coverage" },
+  { k:"brk",  img: null,                                 icon: "🎒", name: "Battle Ready Kit",     cap: 20, cat: "Tactical", step: 1, src: "Rondo. Official: 20 (Update 27.2)" },
+  { k:"gold", img: null,                                 icon: "🥇", name: "Gold Bar",             cap: 15, cat: "Tactical", step: 1, src: "Rondo. Official: 15 (Update 27.2)" },
+  { k:"key",  img: null,                                 icon: "🗝️", name: "Secret Room Key",      cap: 0,  cat: "Tactical", step: 1, est: true, src: "Thought to weigh nothing. Not confirmed" },
 
-  // Slot-only
-  { img: W  + "Item_Weapon_Mortar_C.png",          icon: "🧨", name: "Mortar (in weapon slot)", cap: 0, cat: "Slot-only", step: 1, slot: true },
-  { img: W  + "Item_Weapon_PanzerFaust100M_C.png", icon: "🚀", name: "Panzerfaust",             cap: 0, cat: "Slot-only", step: 1, slot: true },
-  { img: HG + "Item_Weapon_FlareGun_C.png",        icon: "🔫", name: "Flare Gun",               cap: 0, cat: "Slot-only", step: 1, slot: true },
-  { img: null,                                     icon: "🚑", name: "EMT Gear",                cap: 0, cat: "Slot-only", step: 1, slot: true },
-  { img: null,                                     icon: "🎒", name: "Tactical Pack",           cap: 0, cat: "Slot-only", step: 1, slot: true },
-  { img: null,                                     icon: "🔧", name: "All-in-One Repair Kit",   cap: 0, cat: "Slot-only", step: 1, slot: true },
-  { img: null,                                     icon: "🛸", name: "Drone",                   cap: 0, cat: "Slot-only", step: 1, slot: true },
-  { img: null,                                     icon: "🔭", name: "Spotter Scope",           cap: 0, cat: "Slot-only", step: 1, slot: true },
-  { img: null,                                     icon: "📡", name: "Blue Chip Detector",      cap: 0, cat: "Slot-only", step: 1, slot: true }
+  // Gear & weapons — only take room in a TRUNK (worn/held gear is free on you)
+  { k:"gW",   img: W + "Item_Weapon_HK416_C.png",             icon: "🔫", name: "Main weapon (bare)",  cap: 100,  cat: "Gear & Weapons", step: 1, trunkOnly: true, src: "Add its attachments separately. Official 2021 table" },
+  { k:"gH",   img: HG + "Item_Weapon_DesertEagle_C.png",      icon: "🔫", name: "Handgun",             cap: 18,   cat: "Gear & Weapons", step: 1, trunkOnly: true, est: true, src: "Official range 16–20 (2021)" },
+  { k:"gF",   img: HG + "Item_Weapon_FlareGun_C.png",         icon: "🔫", name: "Flare Gun (in trunk)", cap: 100,  cat: "Gear & Weapons", step: 1, trunkOnly: true, src: "Official 2021 table" },
+  { k:"gV1",  img: EQ + "Vest/Item_Armor_E_01_Lv1_C.png",     icon: "🦺", name: "Vest Lv1",            cap: 60,   cat: "Gear & Weapons", step: 1, trunkOnly: true },
+  { k:"gV2",  img: EQ + "Vest/Item_Armor_D_01_Lv2_C.png",     icon: "🦺", name: "Vest Lv2",            cap: 75,   cat: "Gear & Weapons", step: 1, trunkOnly: true },
+  { k:"gV3",  img: EQ + "Vest/Item_Armor_C_01_Lv3_C.png",     icon: "🦺", name: "Vest Lv3",            cap: 90,   cat: "Gear & Weapons", step: 1, trunkOnly: true },
+  { k:"gK1",  img: EQ + "Headgear/Item_Head_E_01_Lv1_C.png",  icon: "⛑️", name: "Helmet Lv1",          cap: 40,   cat: "Gear & Weapons", step: 1, trunkOnly: true },
+  { k:"gK2",  img: EQ + "Headgear/Item_Head_F_01_Lv2_C.png",  icon: "⛑️", name: "Helmet Lv2",          cap: 50,   cat: "Gear & Weapons", step: 1, trunkOnly: true },
+  { k:"gK3",  img: EQ + "Headgear/Item_Head_G_01_Lv3_C.png",  icon: "⛑️", name: "Helmet Lv3",          cap: 60,   cat: "Gear & Weapons", step: 1, trunkOnly: true },
+  { k:"gB1",  img: EQ + "Backpack/Item_Back_E_01_Lv1_C.png",  icon: "🎒", name: "Backpack Lv1 (empty)", cap: 25,  cat: "Gear & Weapons", step: 1, trunkOnly: true },
+  { k:"gB2",  img: EQ + "Backpack/Item_Back_F_01_Lv2_C.png",  icon: "🎒", name: "Backpack Lv2 (empty)", cap: 50,  cat: "Gear & Weapons", step: 1, trunkOnly: true },
+  { k:"gB3",  img: EQ + "Backpack/Item_Back_C_01_Lv3_C.png",  icon: "🎒", name: "Backpack Lv3 (empty)", cap: 62.5, cat: "Gear & Weapons", step: 1, trunkOnly: true },
+  { k:"gJ",   img: EQ + "Backpack/Item_Back_BlueBlocker.png", icon: "🎒", name: "Jammer Pack",          cap: 100, cat: "Gear & Weapons", step: 1, trunkOnly: true, est: true, src: "100 in 2021, before Lv1–3 existed" },
+
+  // Slot-only (never cost backpack room)
+  { k:"sMort", img: W  + "Item_Weapon_Mortar_C.png",          icon: "🧨", name: "Mortar (in weapon slot)", cap: 0, cat: "Slot-only", step: 1, slot: true },
+  { k:"sPz",   img: W  + "Item_Weapon_PanzerFaust100M_C.png", icon: "🚀", name: "Panzerfaust",             cap: 0, cat: "Slot-only", step: 1, slot: true },
+  { k:"sFG",   img: HG + "Item_Weapon_FlareGun_C.png",        icon: "🔫", name: "Flare Gun",               cap: 0, cat: "Slot-only", step: 1, slot: true },
+  { k:"sM79",  img: HG + "Item_Weapon_M79_C.png",             icon: "🔫", name: "M79 (sidearm slot)",      cap: 0, cat: "Slot-only", step: 1, slot: true },
+  { k:"sStun", img: null,                                     icon: "⚡", name: "Stun Gun (sidearm slot)", cap: 0, cat: "Slot-only", step: 1, slot: true },
+  { k:"sZip",  img: null,                                     icon: "🪝", name: "Zipline Gun",             cap: 0, cat: "Slot-only", step: 1, slot: true },
+  { k:"sPick", img: null,                                     icon: "⛏️", name: "Pickaxe (melee slot)",    cap: 0, cat: "Slot-only", step: 1, slot: true, src: "Weighs 40 in a trunk (Update 29.1)" },
+  { k:"sEMT",  img: null,                                     icon: "🚑", name: "EMT Gear",                cap: 0, cat: "Slot-only", step: 1, slot: true },
+  { k:"sTac",  img: null,                                     icon: "🎒", name: "Tactical Pack",           cap: 0, cat: "Slot-only", step: 1, slot: true },
+  { k:"sRep",  img: null,                                     icon: "🔧", name: "All-in-One Repair Kit",   cap: 0, cat: "Slot-only", step: 1, slot: true },
+  { k:"sBCD",  img: null,                                     icon: "📡", name: "Blue Chip Detector",      cap: 0, cat: "Slot-only", step: 1, slot: true },
+  { k:"sAsc",  img: null,                                     icon: "🧗", name: "Ascender",                cap: 0, cat: "Slot-only", step: 1, slot: true }
 ];
 
+// Old names -> new names, so saved presets and old links keep working.
+const ALIASES = {
+  "Compensator (AR/S12K)": "Compensator (AR/DMR/S12K)", "Compensator (SMG)": "Compensator (SMG/Pistol)",
+  "Flash Hider (AR/S12K)": "Flash Hider (AR/DMR/S12K)", "Flash Hider (SMG)": "Flash Hider (SMG/Pistol)",
+  "Suppressor (AR/S12K)": "Suppressor (AR/DMR/S12K)", "Suppressor (SMG)": "Suppressor (SMG/Pistol)", "Suppressor (Pistol)": "Suppressor (SMG/Pistol)",
+  "Extended Mag (AR/S12K)": "Extended Mag (AR/DMR/S12K)", "Extended Mag (SMG)": "Extended Mag (SMG/Pistol)", "Extended Mag (Pistol)": "Extended Mag (SMG/Pistol)",
+  "Extended Mag (Sniper/DMR)": "Extended Mag (Sniper)",
+  "Quickdraw Mag (AR/S12K)": "Quickdraw Mag (AR/DMR/S12K)", "Quickdraw Mag (SMG)": "Quickdraw Mag (SMG/Pistol)", "Quickdraw Mag (Pistol)": "Quickdraw Mag (SMG/Pistol)",
+  "Quickdraw Mag (Sniper/DMR)": "Quickdraw Mag (Sniper)",
+  "Ext. Quickdraw (AR/S12K)": "Ext. Quickdraw (AR/DMR/S12K)", "Ext. Quickdraw (SMG)": "Ext. Quickdraw (SMG/Pistol)", "Ext. Quickdraw (Pistol)": "Ext. Quickdraw (SMG/Pistol)",
+  "Ext. Quickdraw (Sniper/DMR)": "Ext. Quickdraw (Sniper)",
+  "Tactical Stock (M416/Vector)": "Tactical Stock", "Cheek Pad (Sniper)": "Cheek Pad (DMR/Sniper)", "Choke": "Choke (Shotgun)",
+  "Mortar Shell": "Mortar Shell"
+};
+
+/* Trunks. conf: hi = official patch note, mid = community wiki or our own data, lo = guess.
+   seen = heaviest known-weight load in one car in our 441 recorded matches (lower bound). */
+const VEHICLES = [
+  { id:"uaz",    name:"UAZ",                 cap:250, conf:"hi",  src:"Update 22.1 (Feb 2023)", seen:"≈250" },
+  { id:"pickup", name:"Pickup",              cap:250, conf:"hi",  src:"Update 22.1", seen:"≈250" },
+  { id:"zima",   name:"Zima",                cap:250, conf:"hi",  src:"Update 21.1", seen:"195" },
+  { id:"van",    name:"Van",                 cap:300, conf:"hi",  src:"Update 44.1 (Nov 2026), new", seen:"–" },
+  { id:"pico",   name:"Pico Bus",            cap:300, conf:"hi",  src:"Update 44.1, new", seen:"134" },
+  { id:"food",   name:"Food Truck",          cap:300, conf:"hi",  src:"Update 44.1, new", seen:"143" },
+  { id:"porter", name:"Porter",              cap:400, conf:"hi",  src:"Update 13.2 (Taego)", seen:"92" },
+  { id:"pillar", name:"Pillar Security Car", cap:150, conf:"hi",  src:"400 → 150 in Update 34.1", seen:"114" },
+  { id:"dacia",  name:"Dacia",               cap:150, conf:"mid", src:"Trunk added in Update 34.1, size not stated. 150 per NamuWiki; our data fits", seen:"146" },
+  { id:"mirado", name:"Mirado",              cap:150, conf:"mid", src:"Trunk added in Update 34.1. 150 per NamuWiki; our data fits", seen:"128" },
+  { id:"couperb",name:"Coupe RB",            cap:120, conf:"hi",  src:"100 → 120 in Update 44.1. Before the patch, our trunks hit exactly 100 again and again", seen:"100" },
+  { id:"pony",   name:"Pony Coupe",          cap:150, conf:"lo",  src:"NamuWiki says 100, but our games show 147 of heals and ammo in one. Real size is 150 or more", seen:"147" },
+  { id:"blanc",  name:"Blanc",               cap:216, conf:"lo",  src:"Has a trunk (seen in our games), size not published. Set to the most we've seen", seen:"216" },
+  { id:"mclaren",name:"McLaren (collab)",    cap:100, conf:"lo",  src:"Not published. Seen full at exactly 100", seen:"100" },
+];
+const NO_TRUNK = "Rony, BRDM-2, Buggy, Quad, Tukshai, motorbikes, scooters, Dirt Bike, Snowmobile, Motor Glider, boats, Aquarail, Mountain Bike. Our matches show no trunk use in any of these. "
+  + "Other licensed collab cars (Porsche, Aston Martin, Bentley, Lamborghini) do have trunks. Their sizes aren't published; we've seen up to 240 in a Porsche Cayenne.";
+
 const CATEGORY_NOTES = {
-  Tactical: "These can be stored in your backpack and cost capacity. The Mortar is special: it fits in the backpack OR a weapon slot (see Slot-only).",
-  "Slot-only": "These cannot be stored in the backpack — they occupy a weapon or dedicated slot and never cost backpack capacity."
+  Tactical: "These go in your backpack and take room. The Mortar is special: it fits in the backpack OR a weapon slot (see Slot-only).",
+  "Gear & Weapons": "Only counted in a trunk. Worn armour and held weapons take no room on you. Values are from the official 2021 trunk table (Update 13.2). Attachments left on a weapon add their own weight, so add them from the Attachments tab.",
+  "Slot-only": "These can't go in the backpack. They sit in a weapon or special slot and never take backpack room."
 };
 
 /* =========================================================================
    2) STATE
    ========================================================================= */
 const state = {
+  mode: "you",        // "you" | "trunk"
   backpack: 3,
   vest: true,
+  vehicle: "uaz",
   activeCat: "Healing",
-  counts: {},
+  counts: {},         // on you
+  trunk: {},          // in the trunk
   brokenImgs: {},
   searchQuery: '',
 };
+const cur = () => state.mode === "trunk" ? state.trunk : state.counts;
+const vehicle = () => VEHICLES.find(v => v.id === state.vehicle) || VEHICLES[0];
+const visibleItem = i => state.mode === "trunk" ? !i.slot : !i.trunkOnly;
 
 /* =========================================================================
    3) LOGIC
    ========================================================================= */
-function totalCapacity() {
-  return GEAR.base
-       + (state.vest ? GEAR.vest : 0)
-       + GEAR.backpacks[state.backpack];
-}
-
-function usedCapacity() {
+function youCapacity() { return GEAR.base + (state.vest ? GEAR.vest : 0) + GEAR.backpacks[state.backpack]; }
+function totalCapacity() { return state.mode === "trunk" ? vehicle().cap : youCapacity(); }
+function usedOf(counts, trunk) {
   let used = 0;
   for (const item of ITEMS) {
-    used += (state.counts[item.name] || 0) * item.cap;
+    if (item.slot) continue;
+    if (!trunk && item.trunkOnly) continue;
+    used += (counts[item.name] || 0) * item.cap;
   }
   return used;
 }
+function usedCapacity() { return usedOf(cur(), state.mode === "trunk"); }
 
 function change(name, amount, event) {
-  if (event && event.ctrlKey) {
-    // Ctrl+click: switch the nearest count display into an input box
-    beginEditByName(name);
-    return;
-  }
-  const current = state.counts[name] || 0;
-  state.counts[name] = Math.max(0, current + amount);
+  if (event && event.ctrlKey) { beginEditByName(name); return; }
+  const c = cur();
+  c[name] = Math.max(0, (c[name] || 0) + amount);
   render();
 }
-
 function setCount(name, value) {
   const n = parseInt(value, 10);
-  if (!isNaN(n) && n >= 0) state.counts[name] = n;
+  if (!isNaN(n) && n >= 0) cur()[name] = n;
   render();
 }
-
-function removeAllOf(name) {
-  state.counts[name] = 0;
+function removeAllOf(name) { cur()[name] = 0; render(); }
+function clearAll() { if (state.mode === "trunk") state.trunk = {}; else state.counts = {}; render(); }
+function setMode(m) {
+  state.mode = m;
+  const cats = [...new Set(ITEMS.filter(visibleItem).map(i => i.cat))];
+  if (!cats.includes(state.activeCat)) state.activeCat = cats[0];
   render();
 }
-
-function clearAll() {
-  state.counts = {};
-  render();
-}
+function fmt(n) { return (Math.round(n * 100) / 100).toString(); }
 
 /* =========================================================================
    4) DISPLAY
    ========================================================================= */
-
-// Build an icon element: tries the official PUBG image, falls back to emoji.
-// Build an icon element: tries the official PUBG image, falls back to emoji.
 function makeIcon(item, className) {
   const box = document.createElement("div");
   box.className = className;
@@ -607,10 +737,7 @@ function makeIcon(item, className) {
     const pic = document.createElement("img");
     pic.src = item.img;
     pic.alt = item.name;
-    pic.onerror = () => {
-      state.brokenImgs[item.img] = true;
-      box.textContent = item.icon;
-    };
+    pic.onerror = () => { state.brokenImgs[item.img] = true; box.textContent = item.icon; };
     box.appendChild(pic);
   } else {
     box.textContent = item.icon;
@@ -618,30 +745,20 @@ function makeIcon(item, className) {
   return box;
 }
 
-// Swap a count display for a small input box, commit on Enter or click-away.
 function beginEdit(span, name) {
   const input = document.createElement("input");
-  input.type = "number";
-  input.min = "0";
-  input.className = "count-input";
-  input.value = state.counts[name] || 0;
+  input.type = "number"; input.min = "0"; input.className = "count-input";
+  input.value = cur()[name] || 0;
   span.replaceWith(input);
-  input.focus();
-  input.select();
+  input.focus(); input.select();
   let done = false;
-  const commit = () => {
-    if (done) return;
-    done = true;
-    setCount(name, input.value);
-  };
+  const commit = () => { if (done) return; done = true; setCount(name, input.value); };
   input.addEventListener("keydown", e => {
     if (e.key === "Enter") commit();
     if (e.key === "Escape") { done = true; render(); }
   });
   input.addEventListener("blur", commit);
 }
-
-// Used by Ctrl+click: find this item's count element on screen and edit it.
 function beginEditByName(name) {
   const el = document.querySelector('[data-count="' + CSS.escape(name) + '"]');
   if (el) beginEdit(el, name);
@@ -652,129 +769,139 @@ function buildGearButtons() {
   [0,1,2,3].forEach(level => {
     const b = document.createElement("button");
     b.className = "btn";
-    b.textContent = level === 0 ? "None" : "Level " + level;
+    b.textContent = level === 0 ? "None" : "Level " + level + " (+" + GEAR.backpacks[level] + ")";
     b.onclick = () => { state.backpack = level; render(); };
     b.dataset.level = level;
     packRow.appendChild(b);
   });
-
   const vestRow = document.getElementById("vestRow");
   const v = document.createElement("button");
-  v.className = "btn";
-  v.id = "vestBtn";
+  v.className = "btn"; v.id = "vestBtn";
   v.onclick = () => { state.vest = !state.vest; render(); };
   vestRow.appendChild(v);
+
+  const vr = document.getElementById("vehRow");
+  VEHICLES.forEach(veh => {
+    const b = document.createElement("button");
+    b.className = "btn" + (veh.conf === "hi" ? "" : " est-v");
+    b.dataset.veh = veh.id;
+    b.innerHTML = veh.name + '<span class="vc">' + veh.cap + '</span>';
+    b.onclick = () => { state.vehicle = veh.id; render(); };
+    vr.appendChild(b);
+  });
 }
 
 function buildTabs() {
-  const cats = [...new Set(ITEMS.map(i => i.cat))];
   const tabRow = document.getElementById("tabRow");
+  tabRow.innerHTML = "";
+  const cats = [...new Set(ITEMS.filter(visibleItem).map(i => i.cat))];
   cats.forEach(cat => {
     const b = document.createElement("button");
-    b.className = "btn";
-    b.textContent = cat;
+    b.className = "btn"; b.textContent = cat;
     b.onclick = () => { state.activeCat = cat; render(); };
     b.dataset.cat = cat;
     tabRow.appendChild(b);
   });
 }
 
-// The bag: chosen items, grouped by category, compact cards.
+const CONF_LABEL = { hi: "official", mid: "likely", lo: "uncertain" };
+function buildTrunkTable() {
+  const t = document.getElementById("trunkTable");
+  let h = '<tr><th>Vehicle</th><th>Trunk</th><th>Confidence</th><th>Seen in our games</th><th>Source</th></tr>';
+  [...VEHICLES].sort((a, b) => b.cap - a.cap).forEach(v => {
+    h += `<tr><td>${v.name}</td><td class="n">${v.conf === "hi" ? "" : "~"}${v.cap}</td><td><span class="conf ${v.conf}">${CONF_LABEL[v.conf]}</span></td><td class="n" style="font-size:14px;color:var(--muted)">${v.seen}</td><td class="src">${v.src}</td></tr>`;
+  });
+  h += `<tr class="no"><td>No trunk</td><td class="n">0</td><td></td><td></td><td class="src">${NO_TRUNK}</td></tr>`;
+  t.innerHTML = h;
+}
+
 function renderBag() {
   const area = document.getElementById("bagArea");
   area.innerHTML = "";
-
-  const chosen = ITEMS.filter(i => (state.counts[i.name] || 0) > 0);
+  const c = cur();
+  const chosen = ITEMS.filter(i => visibleItem(i) && (c[i.name] || 0) > 0);
   if (chosen.length === 0) {
-    area.innerHTML = '<div class="bag-empty">Your bag is empty — add items below.</div>';
+    area.innerHTML = '<div class="bag-empty">' + (state.mode === "trunk" ? "The trunk is empty. Add items below." : "Your bag is empty. Add items below.") + '</div>';
     return;
   }
-
-  // group while keeping category order from ITEMS
   const cats = [...new Set(chosen.map(i => i.cat))];
   cats.forEach(cat => {
     const title = document.createElement("div");
-    title.className = "bag-group-title";
-    title.textContent = cat;
+    title.className = "bag-group-title"; title.textContent = cat;
     area.appendChild(title);
-
     const grid = document.createElement("div");
     grid.className = "bag";
-
     chosen.filter(i => i.cat === cat).forEach(item => {
-      const qty = state.counts[item.name];
-
+      const qty = c[item.name];
       const card = document.createElement("div");
       card.className = "bag-card";
-      card.title = item.name + " — " +
-        (item.slot ? "slot item" : (qty * item.cap).toFixed(1) + " capacity");
-
+      card.title = item.name + " — " + (item.slot ? "slot item" : fmt(qty * item.cap) + " capacity");
       const removeBtn = document.createElement("button");
-      removeBtn.className = "bag-remove";
-      removeBtn.title = "Remove all";
-      removeBtn.textContent = "\u2715";
+      removeBtn.className = "bag-remove"; removeBtn.title = "Remove all"; removeBtn.textContent = "✕";
       removeBtn.onclick = () => removeAllOf(item.name);
-
       const iconBox = makeIcon(item, "bag-icon");
       const badge = document.createElement("div");
-      badge.className = "bag-qty";
-      badge.textContent = qty;
+      badge.className = "bag-qty"; badge.textContent = qty;
       iconBox.appendChild(badge);
-
       const name = document.createElement("div");
-      name.className = "bag-name";
-      name.textContent = item.name;
-
+      name.className = "bag-name"; name.textContent = item.name;
       const controls = document.createElement("div");
       controls.className = "bag-controls";
       const minus = document.createElement("button");
-      minus.textContent = "\u2212";
-      minus.onclick = (e) => change(item.name, -item.step, e);
+      minus.textContent = "−"; minus.onclick = (e) => change(item.name, -item.step, e);
       const plus = document.createElement("button");
-      plus.textContent = "+";
-      plus.onclick = (e) => change(item.name, item.step, e);
+      plus.textContent = "+"; plus.onclick = (e) => change(item.name, item.step, e);
       controls.append(minus, plus);
-
       card.append(removeBtn, iconBox, name, controls);
       grid.appendChild(card);
     });
-
     area.appendChild(grid);
   });
 }
 
+let lastMode = null;
 function render() {
-  document.querySelectorAll("#backpackRow .btn").forEach(b => {
-    b.classList.toggle("active", Number(b.dataset.level) === state.backpack);
-  });
+  const trunk = state.mode === "trunk";
+  if (lastMode !== state.mode) { buildTabs(); lastMode = state.mode; }
+  document.querySelectorAll("#modeRow .btn").forEach(b => b.classList.toggle("active", b.dataset.mode === state.mode));
+  document.getElementById("youGear").style.display = trunk ? "none" : "";
+  document.getElementById("trunkGear").style.display = trunk ? "" : "none";
+  document.querySelectorAll("#backpackRow .btn").forEach(b => b.classList.toggle("active", Number(b.dataset.level) === state.backpack));
+  document.querySelectorAll("#vehRow .btn").forEach(b => b.classList.toggle("active", b.dataset.veh === state.vehicle));
   const vestBtn = document.getElementById("vestBtn");
   vestBtn.textContent = state.vest ? "Vest equipped (+" + GEAR.vest + ")" : "No vest";
   vestBtn.classList.toggle("active", state.vest);
+  const v = vehicle();
+  document.getElementById("vehNote").innerHTML = `<b>${v.name}: ${v.conf === "hi" ? "" : "~"}${v.cap}</b> &middot; <span class="conf ${v.conf}">${CONF_LABEL[v.conf]}</span> &middot; ${v.src}`;
+  document.getElementById("capTitle").textContent = trunk ? "Trunk capacity" : "Capacity";
+  document.getElementById("bagTitle").textContent = trunk ? "In the trunk" : "Your Bag";
+  document.getElementById("clearBtn").textContent = trunk ? "Empty trunk" : "Clear loadout";
 
-  document.querySelectorAll("#tabRow .btn").forEach(b => {
-    b.classList.toggle("active", b.dataset.cat === state.activeCat);
-  });
+  document.querySelectorAll("#tabRow .btn").forEach(b => b.classList.toggle("active", b.dataset.cat === state.activeCat));
 
   const total = totalCapacity();
   const used = usedCapacity();
   const remaining = total - used;
-  const over = used > total;
+  const over = used > total + 1e-9;
 
   document.getElementById("usedReadout").textContent = used.toFixed(1);
   document.getElementById("usedReadout").classList.toggle("over", over);
   document.getElementById("totalReadout").textContent = "/ " + total;
-
   const fill = document.getElementById("gaugeFill");
   fill.style.width = Math.min(100, (used / total) * 100) + "%";
   fill.classList.toggle("over", over);
 
-  document.getElementById("breakdown").textContent =
-    "Base " + GEAR.base +
-    (state.vest ? "  +  Vest " + GEAR.vest : "") +
-    (state.backpack > 0 ? "  +  L" + state.backpack + " pack " + GEAR.backpacks[state.backpack] : "");
+  document.getElementById("breakdown").textContent = trunk
+    ? v.name + " trunk " + (v.conf === "hi" ? "" : "~") + v.cap
+    : "Base " + GEAR.base + (state.vest ? "  +  Vest " + GEAR.vest : "") +
+      (state.backpack > 0 ? "  +  L" + state.backpack + " pack " + GEAR.backpacks[state.backpack] : "");
+
+  const youUsed = usedOf(state.counts, false), trUsed = usedOf(state.trunk, true);
+  document.getElementById("bothLine").innerHTML =
+    `On you <b>${youUsed.toFixed(1)} / ${youCapacity()}</b> &nbsp;&middot;&nbsp; ${v.name} trunk <b>${trUsed.toFixed(1)} / ${v.cap}</b>`;
 
   document.getElementById("warning").textContent =
-    over ? "Over capacity by " + (used - total).toFixed(1) + " - drop some gear." : "";
+    over ? "Over capacity by " + (used - total).toFixed(1) + ". Drop some gear." : "";
 
   renderBag();
 
@@ -788,75 +915,63 @@ function render() {
 
   const list = document.getElementById("itemList");
   list.innerHTML = "";
-  const itemsToShow = state.searchQuery
-    ? ITEMS.filter(i => i.name.toLowerCase().includes(state.searchQuery.toLowerCase()))
-    : ITEMS.filter(i => i.cat === state.activeCat);
+  const c = cur();
+  const itemsToShow = ITEMS.filter(visibleItem).filter(i => state.searchQuery
+    ? i.name.toLowerCase().includes(state.searchQuery.toLowerCase())
+    : i.cat === state.activeCat);
   itemsToShow.forEach(item => {
-    const qty = state.counts[item.name] || 0;
+    const qty = c[item.name] || 0;
     const row = document.createElement("div");
     row.className = "item";
-
     row.appendChild(makeIcon(item, "item-icon"));
 
     const name = document.createElement("span");
     name.className = "name";
     name.textContent = item.name;
+    if (item.src) { const s = document.createElement("small"); s.textContent = item.src; name.appendChild(s); }
     row.appendChild(name);
 
     const cap = document.createElement("span");
     cap.className = "cap";
-    if (item.slot) {
-      cap.innerHTML = '<span class="slot">slot item</span>';
-    } else if (item.est) {
-      cap.innerHTML = '<span class="est">~' + item.cap + ' each (est.)</span>';
-    } else {
-      cap.textContent = item.cap + " each";
-    }
+    if (item.slot) cap.innerHTML = '<span class="slot">slot item</span>';
+    else if (item.est) cap.innerHTML = '<span class="est">~' + item.cap + ' each</span>';
+    else cap.textContent = item.cap + " each";
     row.appendChild(cap);
 
-    // "how many more fit" indicator
     const fits = document.createElement("span");
     fits.className = "fits";
-    if (item.slot) {
-      fits.textContent = "\u2014";
-      fits.classList.add("na");
-    } else {
+    if (item.slot) { fits.textContent = "—"; fits.classList.add("na"); }
+    else if (item.cap === 0) { fits.textContent = "free"; fits.classList.add("na"); }
+    else {
       const n = Math.max(0, remaining) / item.cap;
-      const shown = Math.floor(n * 10) / 10;   // round DOWN to 1 decimal
-      fits.textContent = "fits " + shown.toFixed(1);
-      if (shown <= 0) fits.classList.add("none");
+      const whole = Math.floor(n + 1e-9);
+      fits.textContent = "fits " + whole;
+      if (whole <= 0) fits.classList.add("none");
     }
     row.appendChild(fits);
 
     const stepper = document.createElement("div");
     stepper.className = "stepper";
     const minus = document.createElement("button");
-    minus.textContent = "\u2212";
-    minus.title = "Remove " + item.step + " (Ctrl+click: type exact)";
+    minus.textContent = "−"; minus.title = "Remove " + item.step + " (Ctrl+click: type exact)";
     minus.onclick = (e) => change(item.name, -item.step, e);
     const count = document.createElement("span");
-    count.className = "count";
-    count.textContent = qty;
-    count.dataset.count = item.name;
+    count.className = "count"; count.textContent = qty; count.dataset.count = item.name;
     count.title = "Click to type an exact amount";
     count.onclick = () => beginEdit(count, item.name);
     const plus = document.createElement("button");
-    plus.textContent = "+";
-    plus.title = "Add " + item.step + " (Ctrl+click: type exact)";
+    plus.textContent = "+"; plus.title = "Add " + item.step + " (Ctrl+click: type exact)";
     plus.onclick = (e) => change(item.name, item.step, e);
     stepper.append(minus, count, plus);
-
     row.appendChild(stepper);
     list.appendChild(row);
 
-    if (item.cat === 'Ammo' && AMMO_SUGGEST[item.name] != null) {
-      const cur = state.counts[item.name] || 0;
-      if (cur < AMMO_SUGGEST[item.name]) {
-        const hint = document.createElement('div');
-        hint.className = 'ammo-hint';
-        hint.innerHTML = `Suggest: ${AMMO_SUGGEST[item.name]} — <span onclick="setCount('${item.name}', ${AMMO_SUGGEST[item.name]})">fill</span>`;
-        list.appendChild(hint);
-      }
+    if (!trunk && item.cat === 'Ammo' && AMMO_SUGGEST[item.name] != null && qty < AMMO_SUGGEST[item.name]) {
+      const hint = document.createElement('div');
+      hint.className = 'ammo-hint';
+      hint.innerHTML = `Suggest: ${AMMO_SUGGEST[item.name]} — <span>fill</span>`;
+      hint.querySelector('span').onclick = () => setCount(item.name, AMMO_SUGGEST[item.name]);
+      list.appendChild(hint);
     }
   });
 
@@ -868,68 +983,81 @@ function render() {
    ========================================================================= */
 const AMMO_SUGGEST = {
   '9mm': 90, '.45 ACP': 90, '5.56mm': 150, '7.62mm': 120,
-  '.300 Magnum': 50, '12 Gauge': 40,
+  '.300 Magnum': 50, '12 Gauge': 40, 'Crossbow Bolt': 20,
 };
 
 /* =========================================================================
    PRESETS
    ========================================================================= */
+function fixNames(obj) {
+  const out = {};
+  for (const [k, v] of Object.entries(obj || {})) {
+    const n = ALIASES[k] || k;
+    if (ITEMS.some(i => i.name === n)) out[n] = (out[n] || 0) + v;
+  }
+  return out;
+}
 function savePreset() {
   const name = prompt('Preset name:');
   if (!name?.trim()) return;
-  localStorage.setItem('pubg_preset_' + name.trim(),
-    JSON.stringify({ backpack: state.backpack, vest: state.vest, counts: state.counts }));
+  localStorage.setItem('pubg_preset_' + name.trim(), JSON.stringify({
+    backpack: state.backpack, vest: state.vest, counts: state.counts, trunk: state.trunk, vehicle: state.vehicle }));
   renderPresets();
 }
-
 function loadPreset() {
-  const sel = document.getElementById('presetSelect');
-  const key = sel.value; if (!key) return;
-  const saved = localStorage.getItem(key);
-  if (!saved) return;
+  const key = document.getElementById('presetSelect').value; if (!key) return;
+  const saved = localStorage.getItem(key); if (!saved) return;
   const data = JSON.parse(saved);
   state.backpack = data.backpack ?? 3;
-  state.vest     = data.vest    ?? true;
-  state.counts   = data.counts  || {};
+  state.vest     = data.vest ?? true;
+  state.counts   = fixNames(data.counts);
+  state.trunk    = fixNames(data.trunk);
+  if (data.vehicle && VEHICLES.some(v => v.id === data.vehicle)) state.vehicle = data.vehicle;
   render();
 }
-
 function deletePreset() {
-  const sel = document.getElementById('presetSelect');
-  const key = sel.value; if (!key) return;
+  const key = document.getElementById('presetSelect').value; if (!key) return;
   localStorage.removeItem(key);
   renderPresets();
 }
-
 function renderPresets() {
   const sel = document.getElementById('presetSelect');
   const keys = Object.keys(localStorage).filter(k => k.startsWith('pubg_preset_')).sort();
-  sel.innerHTML = '<option value="">— Select preset —</option>' +
-    keys.map(k => `<option value="${k}">${k.replace('pubg_preset_', '')}</option>`).join('');
+  sel.innerHTML = '<option value="">— Select preset —</option>';
+  keys.forEach(k => { const o = document.createElement('option'); o.value = k; o.textContent = k.replace('pubg_preset_', ''); sel.appendChild(o); });
 }
 
 /* =========================================================================
-   SHAREABLE URL
+   SHAREABLE URL  (v2: stable item keys; t.<key> = trunk)
    ========================================================================= */
 function encodeLoadout() {
-  const parts = [`bp=${state.backpack}`, `vest=${state.vest ? 1 : 0}`];
-  for (let i = 0; i < ITEMS.length; i++) {
-    const n = state.counts[ITEMS[i].name] || 0;
-    if (n) parts.push(`i${i}=${n}`);
+  const parts = ['v=2', `bp=${state.backpack}`, `vest=${state.vest ? 1 : 0}`, `veh=${state.vehicle}`, `mode=${state.mode}`];
+  for (const it of ITEMS) {
+    const a = state.counts[it.name] || 0, b = state.trunk[it.name] || 0;
+    if (a) parts.push(`${it.k}=${a}`);
+    if (b) parts.push(`t.${it.k}=${b}`);
   }
   return parts.join('&');
 }
-
 function decodeLoadout(search) {
   const p = new URLSearchParams(search);
   state.backpack = +(p.get('bp') ?? 3);
   state.vest     = p.get('vest') !== '0';
-  for (let i = 0; i < ITEMS.length; i++) {
-    const n = p.get(`i${i}`);
-    if (n != null) state.counts[ITEMS[i].name] = +n;
+  if (p.get('veh') && VEHICLES.some(v => v.id === p.get('veh'))) state.vehicle = p.get('veh');
+  if (p.get('mode') === 'trunk') state.mode = 'trunk';
+  if (p.get('v') === '2') {
+    for (const it of ITEMS) {
+      if (p.get(it.k) != null) state.counts[it.name] = +p.get(it.k);
+      if (p.get('t.' + it.k) != null) state.trunk[it.name] = +p.get('t.' + it.k);
+    }
+  } else {
+    // v1 links used positions in the old item list
+    const OLD = ["Bandage","First Aid Kit","Med Kit","Energy Drink","Painkiller","Adrenaline Syringe","Frag Grenade","Smoke Grenade","Stun Grenade","Molotov Cocktail","Blue Zone Grenade","Sticky Bomb","C4","Emergency Cover Flare","Decoy Grenade","9mm",".45 ACP","5.56mm","7.62mm",".300 Magnum","12 Gauge","Red Dot Sight","Holographic Sight","2x Aimpoint Scope","4x ACOG Scope","8x CQBSS Scope","15x PM II Scope","Choke","Compensator (AR/S12K)","Compensator (SMG)","Compensator (Sniper)","Flash Hider (AR/S12K)","Flash Hider (SMG)","Flash Hider (Sniper)","Suppressor (AR/S12K)","Suppressor (Pistol)","Suppressor (SMG)","Suppressor (Sniper)","Extended Mag (AR/S12K)","Extended Mag (SMG)","Extended Mag (Sniper/DMR)","Extended Mag (Pistol)","Quickdraw Mag (AR/S12K)","Quickdraw Mag (SMG)","Quickdraw Mag (Sniper/DMR)","Quickdraw Mag (Pistol)","Ext. Quickdraw (AR/S12K)","Ext. Quickdraw (SMG)","Ext. Quickdraw (Sniper/DMR)","Ext. Quickdraw (Pistol)","Vertical Foregrip","Angled Foregrip","Half Grip","Light Grip","Thumb Grip","Tactical Stock (M416/Vector)","Stock (Micro UZI)","Cheek Pad (Sniper)","Bullet Loops (Shotgun)","Bullet Loops (Sniper)","Emergency Pickup","Folded Shield","Mortar (in backpack)","Mortar Shell","Gas Can","Inflatable Boat","Mortar (in weapon slot)","Panzerfaust","Flare Gun","EMT Gear","Tactical Pack","All-in-One Repair Kit","Drone","Spotter Scope","Blue Chip Detector"];
+    const raw = {};
+    OLD.forEach((n, i) => { const v = p.get(`i${i}`); if (v != null) raw[n] = +v; });
+    state.counts = fixNames(raw);
   }
 }
-
 function copyLink(btn) {
   history.replaceState(null, '', '?' + encodeLoadout());
   navigator.clipboard.writeText(location.href).then(() => {
@@ -942,65 +1070,43 @@ function copyLink(btn) {
    DONUT CHART
    ========================================================================= */
 let capacityDonutInst = null;
-
 const DONUT_CATS = [
-  { cat: 'Healing',     color: '#8fae5d' },
-  { cat: 'Throwables',  color: '#d7443e' },
-  { cat: 'Ammo',        color: '#f4a300' },
-  { cat: 'Attachments', color: '#4a9edd' },
-  { cat: 'Tactical',    color: '#9975cc' },
+  { cat: 'Healing',        color: '#8fae5d' },
+  { cat: 'Throwables',     color: '#d7443e' },
+  { cat: 'Ammo',           color: '#f4a300' },
+  { cat: 'Attachments',    color: '#4a9edd' },
+  { cat: 'Tactical',       color: '#9975cc' },
+  { cat: 'Gear & Weapons', color: '#c9b79c' },
 ];
-
 function renderDonutChart() {
-  const catUsed = DONUT_CATS.map(dc => {
-    const used = ITEMS.filter(i => i.cat === dc.cat)
-      .reduce((s, i) => s + (state.counts[i.name] || 0) * i.cap, 0);
+  const c = cur(), trunk = state.mode === "trunk";
+  const catUsed = DONUT_CATS.filter(dc => trunk || dc.cat !== 'Gear & Weapons').map(dc => {
+    const used = ITEMS.filter(i => i.cat === dc.cat && !i.slot).reduce((s, i) => s + (c[i.name] || 0) * i.cap, 0);
     return { ...dc, used };
   });
-  const total = totalCapacity();
-  const used  = usedCapacity();
-  const data  = catUsed.map(c => c.used);
-  const colors = catUsed.map(c => c.color);
-
+  const total = totalCapacity(), used = usedCapacity();
+  if (typeof Chart === 'undefined') return;
   if (capacityDonutInst) { capacityDonutInst.destroy(); capacityDonutInst = null; }
-  capacityDonutInst = new Chart(
-    document.getElementById('capacityDonut').getContext('2d'),
-    {
-      type: 'doughnut',
-      data: {
-        labels: catUsed.map(c => c.cat),
-        datasets: [{ data, backgroundColor: colors, borderColor: '#1e1c17', borderWidth: 2 }],
-      },
-      options: {
-        cutout: '65%',
-        plugins: {
-          legend: { display: false },
-          tooltip: { backgroundColor: '#1e1c17', borderColor: '#38342c', borderWidth: 1, titleColor: '#e8e3d8', bodyColor: '#9a9385' },
-        },
-      },
-      plugins: [{
-        id: 'centerText',
-        afterDraw(chart) {
-          const { ctx, chartArea: { left, top, right, bottom } } = chart;
-          const cx = (left + right) / 2, cy = (top + bottom) / 2;
-          ctx.save();
-          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillStyle = '#f4a300';
-          ctx.font = 'bold 18px Oswald,system-ui,sans-serif';
-          ctx.fillText(used.toFixed(1), cx, cy - 8);
-          ctx.fillStyle = '#9a9385';
-          ctx.font = '12px system-ui,sans-serif';
-          ctx.fillText('/ ' + total, cx, cy + 10);
-          ctx.restore();
-        },
-      }],
-    }
-  );
-
-  document.getElementById('donutLegend').innerHTML = catUsed
-    .filter(c => c.used > 0)
-    .map(c => `<span style="display:flex;align-items:center;gap:3px"><span style="width:8px;height:8px;border-radius:50%;background:${c.color};flex-shrink:0"></span>${c.cat} ${c.used.toFixed(1)}</span>`)
-    .join('');
+  capacityDonutInst = new Chart(document.getElementById('capacityDonut').getContext('2d'), {
+    type: 'doughnut',
+    data: { labels: catUsed.map(c => c.cat),
+      datasets: [{ data: catUsed.map(c => c.used), backgroundColor: catUsed.map(c => c.color), borderColor: '#1e1c17', borderWidth: 2 }] },
+    options: { cutout: '65%', animation: false,
+      plugins: { legend: { display: false },
+        tooltip: { backgroundColor: '#1e1c17', borderColor: '#38342c', borderWidth: 1, titleColor: '#e8e3d8', bodyColor: '#9a9385' } } },
+    plugins: [{ id: 'centerText', afterDraw(chart) {
+      const { ctx, chartArea: { left, top, right, bottom } } = chart;
+      const cx = (left + right) / 2, cy = (top + bottom) / 2;
+      ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#f4a300'; ctx.font = 'bold 18px Oswald,system-ui,sans-serif';
+      ctx.fillText(used.toFixed(1), cx, cy - 8);
+      ctx.fillStyle = '#9a9385'; ctx.font = '12px system-ui,sans-serif';
+      ctx.fillText('/ ' + total, cx, cy + 10);
+      ctx.restore();
+    } }],
+  });
+  document.getElementById('donutLegend').innerHTML = catUsed.filter(c => c.used > 0)
+    .map(c => `<span style="display:flex;align-items:center;gap:3px"><span style="width:8px;height:8px;border-radius:50%;background:${c.color};flex-shrink:0"></span>${c.cat} ${c.used.toFixed(1)}</span>`).join('');
 }
 
 /* =========================================================================
@@ -1008,31 +1114,23 @@ function renderDonutChart() {
    ========================================================================= */
 function onItemSearch(q) {
   state.searchQuery = q;
-  if (q) {
-    document.getElementById('searchClear').style.display = '';
-  } else {
-    document.getElementById('searchClear').style.display = 'none';
-  }
+  document.getElementById('searchClear').style.display = q ? '' : 'none';
   render();
 }
-
 function clearSearch() {
   document.getElementById('itemSearch').value = '';
   state.searchQuery = '';
   document.getElementById('searchClear').style.display = 'none';
-  document.getElementById('tabRow').style.display = '';
   render();
 }
 
 buildGearButtons();
-buildTabs();
+buildTrunkTable();
 renderPresets();
 if (location.search) { decodeLoadout(location.search); }
 render();
 
-function toggleSiteNav() {
-  document.getElementById('siteNavMenu').classList.toggle('open');
-}
+function toggleSiteNav() { document.getElementById('siteNavMenu').classList.toggle('open'); }
 document.addEventListener('click', function(e) {
   if (!document.getElementById('siteNav').contains(e.target))
     document.getElementById('siteNavMenu').classList.remove('open');
