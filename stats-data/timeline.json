@@ -7478,5 +7478,39 @@
       "damage": 166.2,
       "placement": 31
     }
+  },
+  {
+    "match_id": "243de22c-e6d1-4f85-b520-e2afde8eb85b",
+    "created_at": "2026-12-04T20:49:56Z",
+    "date": "2026-12-04",
+    "map": "Miramar",
+    "game_mode": "duo-fpp",
+    "D282": {
+      "kills": 0,
+      "damage": 76.4,
+      "placement": 22
+    },
+    "S821": {
+      "kills": 0,
+      "damage": 94.9,
+      "placement": 22
+    }
+  },
+  {
+    "match_id": "f8ed2bae-df6c-4132-862b-8d0c9ab5cd48",
+    "created_at": "2026-12-04T21:06:12Z",
+    "date": "2026-12-04",
+    "map": "Erangel",
+    "game_mode": "duo-fpp",
+    "D282": {
+      "kills": 0,
+      "damage": 26.4,
+      "placement": 41
+    },
+    "S821": {
+      "kills": 0,
+      "damage": 46.8,
+      "placement": 41
+    }
   }
 ]

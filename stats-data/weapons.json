@@ -16,9 +16,9 @@
       "kills": 35,
       "headshot_kills": 3,
       "headshot_kill_pct": 0.086,
-      "hits": 350,
-      "total_damage": 6368.6,
-      "avg_damage_per_hit": 18.2
+      "hits": 353,
+      "total_damage": 6445.0,
+      "avg_damage_per_hit": 18.3
     },
     {
       "weapon": "AK-M",
@@ -36,8 +36,8 @@
       "kills": 22,
       "headshot_kills": 3,
       "headshot_kill_pct": 0.136,
-      "hits": 260,
-      "total_damage": 4885.6,
+      "hits": 261,
+      "total_damage": 4912.0,
       "avg_damage_per_hit": 18.8
     },
     {
@@ -358,8 +358,8 @@
       "kills": 46,
       "headshot_kills": 6,
       "headshot_kill_pct": 0.13,
-      "hits": 424,
-      "total_damage": 6770.6,
+      "hits": 426,
+      "total_damage": 6817.4,
       "avg_damage_per_hit": 16.0
     },
     {
@@ -378,8 +378,8 @@
       "kills": 23,
       "headshot_kills": 8,
       "headshot_kill_pct": 0.348,
-      "hits": 386,
-      "total_damage": 7915.0,
+      "hits": 387,
+      "total_damage": 7941.5,
       "avg_damage_per_hit": 20.5
     },
     {
@@ -478,9 +478,9 @@
       "kills": 5,
       "headshot_kills": 0,
       "headshot_kill_pct": 0.0,
-      "hits": 51,
-      "total_damage": 1003.0,
-      "avg_damage_per_hit": 19.7
+      "hits": 54,
+      "total_damage": 1071.4,
+      "avg_damage_per_hit": 19.8
     },
     {
       "weapon": "SKS",
