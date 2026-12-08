@@ -5,12 +5,12 @@
         "item": "Painkiller",
         "category": "Boost",
         "total": 290,
-        "per_match": 0.66
+        "per_match": 0.65
       },
       {
         "item": "Energy Drink",
         "category": "Boost",
-        "total": 146,
+        "total": 147,
         "per_match": 0.33
       },
       {
@@ -28,7 +28,7 @@
       {
         "item": "First Aid Kit",
         "category": "Heal",
-        "total": 237,
+        "total": 238,
         "per_match": 0.54
       },
       {
@@ -47,7 +47,7 @@
       {
         "item": "Smoke Grenade",
         "total": 157,
-        "per_match": 0.36
+        "per_match": 0.35
       },
       {
         "item": "Rock",
@@ -76,7 +76,7 @@
       {
         "item": "Painkiller",
         "category": "Boost",
-        "total": 343,
+        "total": 345,
         "per_match": 0.83
       },
       {
@@ -101,7 +101,7 @@
         "item": "Bandage",
         "category": "Heal",
         "total": 230,
-        "per_match": 0.56
+        "per_match": 0.55
       },
       {
         "item": "Med Kit",

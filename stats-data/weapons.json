@@ -23,12 +23,12 @@
     {
       "weapon": "HK416",
       "category": "AR",
-      "kills": 23,
+      "kills": 25,
       "headshot_kills": 3,
-      "headshot_kill_pct": 0.13,
-      "hits": 265,
-      "total_damage": 4996.6,
-      "avg_damage_per_hit": 18.9
+      "headshot_kill_pct": 0.12,
+      "hits": 281,
+      "total_damage": 5184.9,
+      "avg_damage_per_hit": 18.5
     },
     {
       "weapon": "AK-M",
