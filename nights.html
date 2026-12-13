@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night by Night — D282 &amp; S821</title>
+<meta name="description" content="Every gaming night of D282 and S821, one at a time: was it a good night, how it compares with every night before it, the best plays replayed on the map, who did what, and the homework for next time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#0e0d0a; --bg2:#14130f; --panel:#1b1a15; --panel2:#221f19; --line:#36322a;
+    --text:#ece7dc; --muted:#9a9385; --accent:#f4a300; --s821:#4a9edd;
+    --win:#a3c76a; --danger:#e5484d; --cyan:#38c6d9; --third:#b38cff;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; line-height:1.6; overflow-x:hidden; }
+  h1,h2,h3,h4 { font-family:Oswald,system-ui,sans-serif; font-weight:600; letter-spacing:.5px; margin:0; }
+  a { color:var(--accent); }
+  .muted { color:var(--muted); }
+  b.good { color:var(--win); } b.bad { color:var(--danger); } b.d { color:var(--accent); } b.s { color:var(--s821); } b.e { color:var(--danger); }
+  .osw { font-family:Oswald,system-ui,sans-serif; text-transform:uppercase; letter-spacing:1.5px; }
+
+  #siteNav { position:fixed; top:10px; left:10px; z-index:9000; }
+  #siteNavBtn { width:34px; height:34px; background:rgba(27,26,21,.9); border:1px solid var(--line); border-radius:8px; color:var(--accent);
+    font-size:17px; cursor:pointer; display:flex; align-items:center; justify-content:center; backdrop-filter:blur(6px); }
+  #siteNavBtn:hover { border-color:var(--accent); }
+  #siteNavMenu { display:none; position:absolute; top:40px; left:0; background:var(--panel); border:1px solid var(--line); border-radius:10px;
+    padding:6px; min-width:210px; box-shadow:0 8px 24px rgba(0,0,0,.6); }
+  #siteNavMenu.open { display:block; }
+  #siteNavMenu a { display:block; padding:9px 14px; color:var(--text); text-decoration:none; border-radius:7px; font-size:13px;
+    font-family:Oswald,system-ui,sans-serif; text-transform:uppercase; letter-spacing:.5px; }
+  #siteNavMenu a:hover { background:rgba(244,163,0,.12); color:var(--accent); }
+  #siteNavMenu a.nav-cur { color:var(--accent); pointer-events:none; }
+  #siteNavMenu .nav-sep { height:1px; background:var(--line); margin:5px 8px; }
+
+  /* night switcher */
+  #switcher { position:sticky; top:0; z-index:8000; background:rgba(14,13,10,.86); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  #switcher .in { max-width:1180px; margin:0 auto; padding:8px 16px 8px 56px; display:flex; align-items:center; gap:8px; }
+  #switcher .lbl { font-family:Oswald,sans-serif; letter-spacing:3px; font-size:11px; color:var(--muted); text-transform:uppercase; margin-right:4px; white-space:nowrap; }
+  #chips { display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; flex:1; }
+  #chips::-webkit-scrollbar { display:none; }
+  .chip { flex:none; display:flex; align-items:center; gap:9px; padding:5px 12px 5px 6px; border-radius:999px; border:1px solid var(--line); background:var(--panel);
+    color:var(--text); text-decoration:none; font-family:Oswald,sans-serif; letter-spacing:.8px; font-size:13.5px; text-transform:uppercase; cursor:pointer; transition:border-color .2s, background .2s; }
+  .chip:hover { border-color:var(--accent); }
+  .chip.cur { background:rgba(244,163,0,.14); border-color:var(--accent); }
+  .chip .g { width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12.5px; font-weight:700; color:#0e0d0a; }
+  .chip .new { font-size:10px; letter-spacing:1.5px; color:var(--win); border:1px solid rgba(163,199,106,.5); border-radius:4px; padding:0 5px; }
+  .arrow { flex:none; width:34px; height:34px; border-radius:50%; border:1px solid var(--line); background:var(--panel); color:var(--text); cursor:pointer; font-size:16px; }
+  .arrow:hover:not(:disabled) { border-color:var(--accent); color:var(--accent); }
+  .arrow:disabled { opacity:.3; cursor:default; }
+
+  /* hero */
+  .hero { position:relative; min-height:88vh; display:flex; align-items:center; justify-content:center; text-align:center; overflow:hidden; }
+  #heroCanvas { position:absolute; inset:0; width:100%; height:100%; }
+  .hero::after { content:""; position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(ellipse 70% 60% at 50% 50%, rgba(14,13,10,.3), rgba(14,13,10,.9) 75%), linear-gradient(180deg, rgba(14,13,10,0) 60%, var(--bg)); }
+  .hero-inner { position:relative; z-index:2; padding:40px 20px; max-width:920px; }
+  .kicker { font-family:Oswald,sans-serif; text-transform:uppercase; letter-spacing:5px; font-size:12px; color:var(--muted); }
+  .hero h1 { font-size:clamp(44px,9vw,104px); line-height:.95; text-transform:uppercase; letter-spacing:3px; margin:12px 0 6px; }
+  .hero .date { font-family:Oswald,sans-serif; font-size:clamp(18px,2.6vw,26px); letter-spacing:4px; text-transform:uppercase; color:var(--accent); }
+  .hero-sub { font-size:clamp(16px,2.1vw,19px); color:#d8d2c5; max-width:700px; margin:16px auto 0; text-shadow:0 2px 12px rgba(0,0,0,.8); }
+  .grade-row { display:flex; align-items:center; justify-content:center; gap:22px; margin-top:26px; flex-wrap:wrap; }
+  .grade { width:118px; height:118px; position:relative; }
+  .grade svg { position:absolute; inset:0; }
+  .grade .gl { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .grade .gl b { font-family:Oswald,sans-serif; font-size:42px; line-height:1; }
+  .grade .gl span { font-size:10.5px; letter-spacing:2px; color:var(--muted); font-family:Oswald,sans-serif; text-transform:uppercase; margin-top:3px; }
+  .medals { display:flex; gap:6px; flex-wrap:wrap; justify-content:center; max-width:420px; }
+  .medal { width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:Oswald,sans-serif; font-weight:600; font-size:15px;
+    border:2px solid var(--line); background:rgba(27,26,21,.8); color:var(--muted); text-decoration:none; transition:transform .2s; }
+  .medal:hover { transform:translateY(-3px); }
+  .medal.t10 { border-color:rgba(244,163,0,.6); color:var(--text); }
+  .medal.t3 { border-color:var(--accent); background:rgba(244,163,0,.18); color:var(--accent); }
+  .medal.w1 { border-color:#ffd25a; background:radial-gradient(circle,#ffd25a,#d08a00); color:#1b1a15; box-shadow:0 0 18px rgba(255,210,90,.55); }
+  .verdict-line { font-family:Oswald,sans-serif; letter-spacing:2px; text-transform:uppercase; font-size:13px; color:var(--muted); margin-top:8px; }
+
+  .wrap { max-width:1180px; margin:0 auto; padding:0 24px; }
+  section.blk { padding:74px 0 0; }
+  .sec-num { font-family:Oswald,sans-serif; font-size:13px; letter-spacing:6px; color:var(--accent); }
+  .sec-h { font-size:clamp(28px,4.6vw,46px); text-transform:uppercase; letter-spacing:2px; line-height:1.05; margin:6px 0 10px; }
+  .sec-lede { color:#d6d0c3; max-width:760px; font-size:16.5px; margin:0 0 22px; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:18px 20px; }
+
+  /* verdict text */
+  .verdict-box { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:18px; }
+  .verdict-box p { margin:0 0 12px; font-size:16.5px; }
+  .form-card h4 { font-size:14px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+  .form-dots { display:flex; gap:6px; align-items:flex-end; height:70px; margin:6px 0 10px; }
+  .form-dots div { flex:1; border-radius:4px 4px 0 0; min-height:4px; position:relative; }
+  .form-dots div span { position:absolute; bottom:-18px; left:50%; transform:translateX(-50%); font-size:10px; color:var(--muted); font-family:Oswald,sans-serif; white-space:nowrap; }
+
+  /* history strips */
+  .strips { display:grid; gap:12px; }
+  .strip { display:grid; grid-template-columns:170px minmax(0,1fr) 140px; align-items:center; gap:14px; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:10px 14px; }
+  .strip .name { font-family:Oswald,sans-serif; letter-spacing:1px; text-transform:uppercase; font-size:13.5px; }
+  .strip .name small { display:block; color:var(--muted); font-family:system-ui; text-transform:none; letter-spacing:0; font-size:12px; }
+  .strip svg { width:100%; height:44px; display:block; overflow:visible; }
+  .strip .val { text-align:right; }
+  .strip .val b { font-family:Oswald,sans-serif; font-size:24px; display:block; line-height:1.1; }
+  .strip .val span { font-size:12px; color:var(--muted); }
+  .rk-top { color:var(--win); } .rk-bot { color:var(--danger); }
+
+  /* trend */
+  .chart-box { position:relative; }
+  .chart-box svg { width:100%; display:block; overflow:visible; }
+  .tip { position:absolute; pointer-events:none; background:rgba(14,13,10,.95); border:1px solid var(--line); border-radius:8px; padding:7px 10px; font-size:12.5px;
+    white-space:nowrap; opacity:0; transition:opacity .12s; z-index:20; }
+  .tip b { font-family:Oswald,sans-serif; letter-spacing:.5px; }
+  .legend { display:flex; gap:18px; flex-wrap:wrap; font-size:13px; color:var(--muted); margin-top:10px; }
+  .legend i { display:inline-block; width:18px; height:3px; border-radius:2px; vertical-align:middle; margin-right:6px; }
+
+  /* games */
+  .games { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:12px; }
+  .game { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 16px; position:relative; text-decoration:none; color:var(--text); display:block;
+    transition:transform .2s, border-color .2s; }
+  .game:hover { transform:translateY(-2px); border-color:var(--accent); }
+  .game .top { display:flex; justify-content:space-between; align-items:baseline; }
+  .game .pl { font-family:Oswald,sans-serif; font-size:38px; line-height:1; }
+  .game .pl small { font-size:15px; color:var(--muted); margin-left:2px; }
+  .game .mp { font-family:Oswald,sans-serif; letter-spacing:1.5px; text-transform:uppercase; font-size:12.5px; color:var(--muted); text-align:right; }
+  .game .ln { display:flex; gap:12px; font-size:12.5px; color:var(--muted); margin:6px 0 8px; flex-wrap:wrap; }
+  .game .ln b { color:var(--text); font-weight:600; }
+  .game p { font-size:13.5px; margin:0; color:#d6d0c3; }
+  .game .fts { display:flex; gap:4px; margin-top:8px; }
+  .game .fts i { width:12px; height:12px; border-radius:3px; display:block; }
+  .game.w1 { border-color:#ffd25a; box-shadow:0 0 0 1px rgba(255,210,90,.35), 0 10px 30px rgba(255,210,90,.08); }
+  .game .bar { position:absolute; left:0; top:14px; bottom:14px; width:3px; border-radius:0 3px 3px 0; }
+  .fkey { display:flex; gap:14px; font-size:12.5px; color:var(--muted); margin-top:10px; flex-wrap:wrap; }
+  .fkey i { width:11px; height:11px; border-radius:3px; display:inline-block; vertical-align:-1px; margin-right:5px; }
+
+  /* roles */
+  .roles { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .role { border-radius:16px; padding:20px 22px; border:1px solid var(--line); position:relative; overflow:hidden; }
+  .role.d { background:linear-gradient(160deg,rgba(244,163,0,.13),var(--panel) 55%); border-color:rgba(244,163,0,.4); }
+  .role.s { background:linear-gradient(160deg,rgba(74,158,221,.15),var(--panel) 55%); border-color:rgba(74,158,221,.45); }
+  .role .who { font-family:Oswald,sans-serif; letter-spacing:3px; font-size:13px; }
+  .role.d .who { color:var(--accent); } .role.s .who { color:var(--s821); }
+  .role h3 { font-size:30px; text-transform:uppercase; letter-spacing:1.5px; margin:2px 0 8px; }
+  .role p { margin:0; font-size:15px; color:#d6d0c3; }
+  .role .icon { position:absolute; right:16px; top:12px; font-size:42px; opacity:.85; }
+  .duel { margin-top:16px; display:grid; gap:7px; }
+  .duel .row { display:grid; grid-template-columns:62px minmax(0,1fr) 150px minmax(0,1fr) 62px; align-items:center; gap:8px; font-size:13px; }
+  .duel .row .v { font-family:Oswald,sans-serif; font-size:15px; }
+  .duel .row .v.l { text-align:right; }
+  .duel .row .k { text-align:center; color:var(--muted); font-size:12.5px; }
+  .duel .bl, .duel .br { height:10px; background:var(--bg2); border-radius:4px; position:relative; overflow:hidden; }
+  .duel .bl i { position:absolute; right:0; top:0; bottom:0; background:var(--accent); border-radius:4px 0 0 4px; transform-origin:right; animation:growL .9s ease both; }
+  .duel .br i { position:absolute; left:0; top:0; bottom:0; background:var(--s821); border-radius:0 4px 4px 0; transform-origin:left; animation:growL .9s ease both; }
+  @keyframes growL { from { transform:scaleX(0); } to { transform:none; } }
+  .duel .head { font-family:Oswald,sans-serif; letter-spacing:2px; font-size:12px; text-transform:uppercase; }
+
+  /* plays */
+  .plays { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; }
+  .play { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:18px 20px; display:flex; flex-direction:column; }
+  .play .rank { font-family:Oswald,sans-serif; font-size:44px; line-height:1; color:var(--accent); opacity:.9; }
+  .play h4 { font-size:20px; text-transform:uppercase; margin:4px 0 6px; }
+  .play .meta { font-family:Oswald,sans-serif; letter-spacing:1.5px; text-transform:uppercase; font-size:12px; color:var(--muted); }
+  .play p { font-size:14.5px; color:#d6d0c3; margin:8px 0 12px; flex:1; }
+  .play .acts { display:flex; gap:8px; flex-wrap:wrap; }
+  .btn { font-family:Oswald,sans-serif; text-transform:uppercase; letter-spacing:1px; font-size:12.5px; background:var(--panel2); color:var(--text);
+    border:1px solid var(--line); border-radius:999px; padding:6px 14px; cursor:pointer; text-decoration:none; display:inline-block; }
+  .btn:hover { border-color:var(--accent); color:var(--accent); }
+  .btn.pri { background:rgba(244,163,0,.15); border-color:rgba(244,163,0,.55); color:var(--accent); }
+
+  /* film session */
+  .film { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:20px; align-items:start; }
+  .gfx-box { background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:12px; box-shadow:0 20px 60px rgba(0,0,0,.45); position:sticky; top:66px; }
+  .gfx-top { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 4px 8px; min-height:26px; }
+  .gfx-title { font-family:Oswald,sans-serif; text-transform:uppercase; letter-spacing:1px; font-size:13px; color:var(--muted); }
+  .gfx-body { position:relative; aspect-ratio:1/1; max-height:70vh; margin:0 auto; }
+  .gfx-body canvas { position:absolute; inset:0; width:100%; height:100%; }
+  .scrub { position:relative; height:34px; margin:8px 4px 0; cursor:pointer; touch-action:none; }
+  .scrub .rail { position:absolute; left:0; right:0; top:15px; height:4px; background:var(--line); border-radius:2px; }
+  .scrub .win { position:absolute; top:12px; height:10px; background:rgba(244,163,0,.22); border:1px solid rgba(244,163,0,.5); border-radius:4px; }
+  .scrub .head { position:absolute; top:6px; width:2px; height:22px; background:var(--text); border-radius:1px; }
+  .scrub .tk { position:absolute; top:11px; width:2px; height:12px; border-radius:1px; }
+  .scrub .tk.k { top:7px; height:20px; width:3px; }
+  .scrub .lbl { position:absolute; top:24px; font-size:10px; color:var(--muted); transform:translateX(-50%); font-family:Oswald,sans-serif; }
+  .case-tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+  .case-tab { font-family:Oswald,sans-serif; letter-spacing:1px; text-transform:uppercase; font-size:13px; padding:7px 14px; border-radius:10px; border:1px solid var(--line);
+    background:var(--panel); color:var(--text); cursor:pointer; }
+  .case-tab.cur { border-color:var(--accent); background:rgba(244,163,0,.12); color:var(--accent); }
+  .case-tab .t { font-size:10.5px; letter-spacing:1.5px; margin-left:6px; padding:1px 6px; border-radius:4px; }
+  .t.good { color:var(--win); border:1px solid rgba(163,199,106,.5); } .t.bad { color:var(--danger); border:1px solid rgba(229,72,77,.5); } .t.mixed { color:var(--accent); border:1px solid rgba(244,163,0,.5); }
+  .story h3 { font-size:24px; text-transform:uppercase; letter-spacing:1px; }
+  .story .sub { color:var(--muted); font-size:14.5px; margin:4px 0 14px; }
+  .stepcard { background:rgba(27,26,21,.9); border:1px solid rgba(244,163,0,.4); border-radius:14px; padding:16px 18px; font-size:16px; min-height:150px; }
+  .stepcard .clock { font-family:Oswald,sans-serif; font-size:12px; letter-spacing:2px; color:var(--muted); text-transform:uppercase; display:block; margin-bottom:6px; }
+  .stepcard p { margin:0; }
+  .stepcard.fix { border-color:rgba(163,199,106,.6); border-left:4px solid var(--win); }
+  .stepcard.fix h4 { font-size:14px; letter-spacing:2px; text-transform:uppercase; color:var(--win); margin-bottom:6px; }
+  .stepcard.fix ul { margin:0 0 8px; padding-left:20px; } .stepcard.fix li { margin-bottom:5px; font-size:15px; }
+  .stepcard .rule { font-family:Oswald,sans-serif; font-size:19px; line-height:1.3; border-top:1px solid var(--line); padding-top:10px; margin-top:8px; }
+  .stepnav { display:flex; align-items:center; gap:10px; margin-top:12px; }
+  .dots { display:flex; gap:6px; flex:1; flex-wrap:wrap; }
+  .dots button { width:26px; height:26px; border-radius:50%; border:1px solid var(--line); background:var(--panel); color:var(--muted); font-size:11px; cursor:pointer; font-family:Oswald,sans-serif; padding:0; }
+  .dots button.cur { border-color:var(--accent); color:var(--accent); background:rgba(244,163,0,.14); }
+  .dots button.q { border-style:dashed; border-color:var(--cyan); color:var(--cyan); }
+  .dots button.done { color:var(--text); }
+  .quiz { border:1px dashed var(--cyan); background:rgba(56,198,217,.07); border-radius:14px; padding:16px 18px; }
+  .quiz .qh { font-family:Oswald,sans-serif; letter-spacing:3px; text-transform:uppercase; font-size:13px; color:var(--cyan); margin-bottom:6px; }
+  .quiz p { margin:0 0 12px; font-size:16px; }
+  .opt { display:block; width:100%; text-align:left; background:var(--panel); border:1px solid var(--line); color:var(--text); border-radius:10px; padding:10px 14px;
+    margin-bottom:8px; font-size:15px; cursor:pointer; font-family:inherit; transition:border-color .2s, background .2s; }
+  .opt:hover:not(:disabled) { border-color:var(--cyan); }
+  .opt:disabled { cursor:default; }
+  .opt.right { border-color:var(--win); background:rgba(163,199,106,.12); }
+  .opt.wrong { border-color:var(--danger); background:rgba(229,72,77,.1); }
+  .opt.meh { border-color:var(--accent); background:rgba(244,163,0,.1); }
+  .opt .why { display:none; font-size:14px; color:#d6d0c3; margin-top:6px; }
+  .opt.shown .why { display:block; }
+  .opt .tag { font-family:Oswald,sans-serif; letter-spacing:1.5px; font-size:11px; text-transform:uppercase; margin-right:6px; }
+
+  /* awards */
+  .awards { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:12px; }
+  .award { background:linear-gradient(170deg,var(--panel2),var(--panel)); border:1px solid var(--line); border-radius:14px; padding:16px; text-align:center; }
+  .award .ic { font-size:30px; }
+  .award .an { font-family:Oswald,sans-serif; letter-spacing:2px; text-transform:uppercase; font-size:12px; color:var(--muted); margin-top:4px; }
+  .award .av { font-family:Oswald,sans-serif; font-size:28px; line-height:1.15; margin-top:4px; }
+  .award .aw { font-size:13px; color:#d6d0c3; margin-top:4px; }
+
+  /* lessons */
+  .lessons { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .lesson h3 { font-size:17px; letter-spacing:2px; text-transform:uppercase; margin-bottom:10px; }
+  .lesson ul { margin:0; padding:0; list-style:none; }
+  .lesson li { padding:10px 0 10px 30px; border-top:1px solid var(--line); position:relative; font-size:15px; }
+  .lesson li:first-child { border-top:0; }
+  .lesson li::before { position:absolute; left:2px; top:9px; font-weight:700; }
+  .lesson.good h3 { color:var(--win); } .lesson.good li::before { content:"+"; color:var(--win); font-size:20px; top:5px; }
+  .lesson.bad h3 { color:var(--danger); } .lesson.bad li::before { content:"!"; color:var(--danger); font-family:Oswald,sans-serif; font-size:17px; }
+  .homework { margin-top:16px; display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .hw h3 { font-size:15px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:10px; }
+  .hw .item { display:flex; gap:12px; align-items:flex-start; padding:8px 0; border-top:1px solid var(--line); font-size:15px; }
+  .hw .item:first-of-type { border-top:0; }
+  .hw .mk { flex:none; width:26px; height:26px; border-radius:7px; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; }
+  .mk.y { background:rgba(163,199,106,.18); color:var(--win); } .mk.n { background:rgba(229,72,77,.16); color:var(--danger); } .mk.h { background:rgba(244,163,0,.16); color:var(--accent); }
+  .next { background:linear-gradient(160deg,rgba(163,199,106,.12),var(--panel) 60%); border:1px solid rgba(163,199,106,.45); }
+  .next .item b { font-family:Oswald,sans-serif; font-weight:500; letter-spacing:.5px; font-size:17px; }
+  .mk.num { background:rgba(163,199,106,.2); color:var(--win); font-family:Oswald,sans-serif; }
+
+  #content { transition:opacity .25s ease; }
+  #content.fade { opacity:0; }
+  .reveal { opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity:1; transform:none; }
+
+  footer { text-align:center; padding:70px 24px 40px; color:var(--muted); font-size:13px; border-top:1px solid var(--line); margin-top:90px; }
+  footer .sign { font-family:Oswald,sans-serif; color:var(--accent); font-size:15px; letter-spacing:.5px; margin-bottom:8px; }
+  .method { text-align:left; max-width:780px; margin:20px auto 0; font-size:13px; }
+  .method li { margin-bottom:6px; }
+
+  @media (max-width:860px) {
+    .verdict-box, .roles, .lessons, .homework, .film { grid-template-columns:minmax(0,1fr); }
+    .strip { grid-template-columns:minmax(0,1fr) 110px; }
+    .strip svg { grid-column:1 / -1; grid-row:2; }
+    .gfx-box { position:relative; top:0; }
+    .duel .row { grid-template-columns:40px minmax(0,1fr) 92px minmax(0,1fr) 40px; gap:6px; }
+    .wrap { padding:0 16px; }
+    #switcher .lbl { display:none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity:1; transform:none; transition:none; }
+    .duel i { animation:none !important; }
+    #content { transition:none; }
+  }
+</style>
+</head>
+<body>
+
+<div id="siteNav">
+  <button id="siteNavBtn" onclick="toggleSiteNav()" title="Navigate">&#9776;</button>
+  <div id="siteNavMenu">
+    <a href="index.html">Home</a>
+    <div class="nav-sep"></div>
+    <a href="stats.html">PUBG Stats</a>
+    <a href="mapanalysis.html">Map Analysis</a>
+    <a href="match.html">Match Analysis</a>
+    <a href="match.html?solo=1">Solo Analysis</a>
+    <a href="weapons.html">Weapon Stats</a>
+    <a href="records.html">Personal Records</a>
+    <a href="nights.html" class="nav-cur">Night by Night</a>
+    <a href="filmroom.html">The Film Room</a>
+    <a href="evolution.html">The Evolution</a>
+    <a href="debrief.html">The Debrief</a>
+    <a href="engagements.html">Engagement Report</a>
+    <a href="engagement-stats.html">Engagement Stats</a>
+    <a href="pubg.html">Loadout Planner</a>
+    <a href="armory.html">The Armory</a>
+  </div>
+</div>
+
+<nav id="switcher" aria-label="Choose a night">
+  <div class="in">
+    <span class="lbl">Night by Night</span>
+    <button class="arrow" id="prevN" title="Older night (←)" aria-label="Older night">&#8592;</button>
+    <div id="chips"></div>
+    <button class="arrow" id="nextN" title="Newer night (→)" aria-label="Newer night">&#8594;</button>
+  </div>
+</nav>
+
+<div id="content">
+  <header class="hero">
+    <canvas id="heroCanvas"></canvas>
+    <div class="hero-inner">
+      <div class="kicker" id="hKicker"></div>
+      <div class="date" id="hDate"></div>
+      <h1 id="hTitle"></h1>
+      <p class="hero-sub" id="hSub"></p>
+      <div class="grade-row">
+        <div class="grade" id="hGrade"></div>
+        <div>
+          <div class="medals" id="hMedals"></div>
+          <div class="verdict-line" id="hLine"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <section class="blk reveal" id="s-verdict">
+      <div class="sec-num">01 · THE VERDICT</div>
+      <h2 class="sec-h">Was it a good night?</h2>
+      <div class="verdict-box">
+        <div class="panel" id="vText"></div>
+        <div class="panel form-card" id="vForm"></div>
+      </div>
+    </section>
+
+    <section class="blk reveal">
+      <div class="sec-num">02 · AGAINST HISTORY</div>
+      <h2 class="sec-h">Every night, side by side</h2>
+      <p class="sec-lede" id="histLede"></p>
+      <div class="strips" id="strips"></div>
+    </section>
+
+    <section class="blk reveal">
+      <div class="sec-num">03 · THE TREND</div>
+      <h2 class="sec-h">Where the form is going</h2>
+      <p class="sec-lede" id="trendLede"></p>
+      <div class="panel chart-box" id="trend"></div>
+    </section>
+
+    <section class="blk reveal">
+      <div class="sec-num">04 · GAME BY GAME</div>
+      <h2 class="sec-h">How the night went</h2>
+      <p class="sec-lede">Click a game to open it in Match Analysis. The small squares are the fights in that game, in order.</p>
+      <div class="games" id="games"></div>
+      <div class="fkey"><span><i style="background:var(--win)"></i>Won</span><span><i style="background:var(--accent)"></i>Traded</span><span><i style="background:var(--danger)"></i>Lost</span></div>
+    </section>
+
+    <section class="blk reveal">
+      <div class="sec-num">05 · ROLES</div>
+      <h2 class="sec-h">Who did what</h2>
+      <p class="sec-lede">The role each of you played, from the numbers of the night. The bars compare the two of you only.</p>
+      <div class="roles" id="roles"></div>
+      <div class="panel duel" id="duel" style="margin-top:16px"></div>
+    </section>
+
+    <section class="blk reveal">
+      <div class="sec-num">06 · HIGHLIGHT REEL</div>
+      <h2 class="sec-h">The best plays</h2>
+      <div class="plays" id="plays"></div>
+    </section>
+
+    <section class="blk reveal" id="s-film">
+      <div class="sec-num">07 · FILM SESSION</div>
+      <h2 class="sec-h">Walk through it</h2>
+      <p class="sec-lede">Step through the fight on the map. On a dashed step it's your call: pick what you'd do before you see what happened.</p>
+      <div class="case-tabs" id="caseTabs"></div>
+      <div class="film">
+        <div class="gfx-box">
+          <div class="gfx-top"><div class="gfx-title" id="hud"></div><button class="btn" id="replayBtn">&#8635; Replay step</button></div>
+          <div class="gfx-body"><canvas id="filmCanvas"></canvas></div>
+          <div class="scrub" id="scrub"></div>
+        </div>
+        <div class="story">
+          <h3 id="caseTitle"></h3>
+          <div class="sub" id="caseSub"></div>
+          <div id="stepCard"></div>
+          <div class="stepnav">
+            <button class="arrow" id="stepPrev" aria-label="Previous step">&#8592;</button>
+            <div class="dots" id="dots"></div>
+            <button class="arrow" id="stepNext" aria-label="Next step">&#8594;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="blk reveal">
+      <div class="sec-num">08 · AWARDS</div>
+      <h2 class="sec-h">The night's trophies</h2>
+      <div class="awards" id="awards"></div>
+    </section>
+
+    <section class="blk reveal">
+      <div class="sec-num">09 · LESSONS</div>
+      <h2 class="sec-h">What worked, what to fix</h2>
+      <div class="lessons">
+        <div class="panel lesson good"><h3>Keep doing</h3><ul id="good"></ul></div>
+        <div class="panel lesson bad"><h3>Fix next time</h3><ul id="bad"></ul></div>
+      </div>
+      <div class="homework">
+        <div class="panel hw" id="hwCheck"></div>
+        <div class="panel hw next" id="hwNext"></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<footer>
+  <div class="sign">Night by Night</div>
+  <div>Use ← and → (or the bar at the top) to move between nights. The latest night always opens first.</div>
+  <ul class="method">
+    <li><b>A night</b> is one evening session, Norwegian time; a game after midnight counts for the evening before. Only games where both of you played (no solo games).</li>
+    <li><b>Night score</b> = points per game: 10 for a win, 6 for 2nd, 5 for 3rd, 4 for 4th, 3 for 5th, 2 for 6th, 1 for 7th–8th, plus 1 per kill. The grade is the night's rank among all nights.</li>
+    <li><b>Fights</b> are the engagements from the Engagement Report, early game included; a trade means both sides lost a player. Kills never include bots.</li>
+    <li>The numbers update with every refresh. The verdicts, best plays and walkthroughs are written by hand from the fights read one by one.</li>
+  </ul>
+</footer>
+
+<script>
+function toggleSiteNav(){document.getElementById('siteNavMenu').classList.toggle('open');}
+document.addEventListener('click',e=>{if(!document.getElementById('siteNav').contains(e.target))document.getElementById('siteNavMenu').classList.remove('open');});
+
+const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COL = {D282:'#f4a300', S821:'#4a9edd', enemy:'#e5484d', third:'#b38cff', good:'#a3c76a', ink:'#ece7dc'};
+const $ = id => document.getElementById(id);
+const alpha = (hex, a) => { const n=parseInt(hex.slice(1),16); return `rgba(${n>>16},${(n>>8)&255},${n&255},${a})`; };
+const mmss = s => { s = Math.max(0, Math.round(s)); return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`; };
+const OUT = {win:'var(--win)', trade:'var(--accent)', loss:'var(--danger)'};
+const ord = n => n + (n%100>=11&&n%100<=13 ? 'th' : ({1:'st',2:'nd',3:'rd'}[n%10] || 'th'));
+const fmtDate = (iso, opt) => new Date(iso+'T12:00:00').toLocaleDateString('en-GB', opt);
+const short = iso => fmtDate(iso, {day:'numeric', month:'short'});
+
+/* ======================================================================
+   Hand-written content per night. Numbers in the text come from the
+   fights read one by one (Engagement Report) and the Film Room dossiers.
+   ====================================================================== */
+const NIGHTS = {
+  '2026-12-07': {
+    title: 'Three On The Podium',
+    sub: '1st, 2nd and 3rd in six games, and chicken dinner number five on Paramo. The best night you have played.',
+    hero: 'paramo',
+    verdict: [
+      `<b class="good">Yes, the best one yet.</b> By the night score, 7 December is the best of all your nights: the best average place ever (9.3), three games in the top 3, and 12 kills.`,
+      `The endgame fights went your way whenever you held the high ground: the Paramo win was fought from 11–14 m above the last two teams. And both of you won a fight alone: S821 killed both after D282 went down, and D282 won a 1v2 on 17 HP.`,
+      `The three games that didn't end on the podium (15th, 20th, 15th) went wrong in or next to a vehicle. That, and one frag in the final two, is all that stood between this night and a perfect one.`,
+    ],
+    games: {
+      1: `D282's Mk12 killed a player another team was fighting; in the final two, a crossbow bolt and then one frag killed you both, 1 m apart.`,
+      2: `S821 killed 79 m from D282. D282 won the 1v2 alone with the Mk12 and SCAR-L. Later: a motorbike at 31 m/s straight into an ACE32.`,
+      3: `Drove a pickup to 45 m of a team: two AUG headshots on D282 in his seat. S821 drove back and was killed at 20 m.`,
+      4: `Chicken dinner. From 11–14 m above the last teams: Mini 14 knocks, then RPD, M249 and M16A4, and two frags to finish.`,
+      5: `S821 killed both after D282 was knocked healing in an M24's sight. Later the UAZ stopped 200 m from a team; D282 alone to the final three.`,
+      6: `A team arriving by Emergency Pickup: P90 knock on S821 at 15 m. D282 killed two before the P90 got him at 5 m.`,
+    },
+    roles: {
+      D282: {icon:'🛡️', name:'The Closer', text:`8 kills and 57% of the damage. Last one standing in 3 of the 6 games, and the man who won the 1v2 on 17 HP.`},
+      S821: {icon:'🎯', name:'The Opener', text:`The Mini 14 did 583 of his 792 damage, with hits at a median 64 m and knocks out to 130 m. 3 of the 4 fights he opened were won.`},
+    },
+    plays: [
+      {title:'Dinner On Paramo', meta:'Game 4 · Paramo · 1st', text:`Four teams left, and you above all of them. S821's Mini 14 knocks from 131 m, the other teams wipe each other below, and two frags finish it.`, film:'paramo'},
+      {title:'One Against Two', meta:'Game 2 · Erangel · 15th', text:`S821 is down 79 m away. D282 knocks one with the Mk12, finishes him so nobody can be revived, and wins the last duel with the SCAR-L.`, film:'onevtwo'},
+      {title:'S821 Cleans Up', meta:'Game 5 · Erangel · 3rd', text:`D282 knocked at 79 m. S821's Mini 14 does the rest: both players dead, and D282 revived. The 59-damage headshot at 100 m is the night's biggest hit.`, game:5, fight:1},
+    ],
+    films: ['onefrag', 'paramo', 'onevtwo'],
+    good: [
+      `<b>High ground in the final circles.</b> 11–14 m above every fight on Paramo, and every hit you took came from below.`,
+      `<b>Let the others fight first.</b> On Paramo two of the other three teams died to each other. In the 2nd place, D282's Mk12 killed a player another team was busy with.`,
+      `<b>Clutches.</b> S821 killed both after D282 went down (3rd); D282 won a 1v2 against a Thompson on 17 HP.`,
+    ],
+    bad: [
+      `<b>Vehicles.</b> A pickup to 45 m of a team (20th), a motorbike at 31 m/s into an ACE32 (15th), a UAZ stopped in the open 200 m from a team (3rd). Three of four fights you drove into were lost.`,
+      `<b>One frag, both dead.</b> In the final two you healed 1 m apart for 25 seconds while the last player walked in from 42 m.`,
+      `<b>Healing in sight.</b> D282 started a first aid with an M24 76 m away and was knocked by its next shot.`,
+    ],
+    check: {from:'1 December', items:[
+      ['y', `<b>Rotate along an edge or a ridge.</b> On foot, yes: the dinner was won from the high ground. The rotations that went wrong were in vehicles.`],
+      ['n', `<b>Heal where they can't see you.</b> Not yet: the first aid in the M24's sight cost D282 a knock.`],
+    ]},
+    next: [
+      `<b>Stop the car 150 m short</b>, behind cover, and never drive at a team you can see.`,
+      `<b>Keep 5–40 m apart in a fight.</b> Close enough to trade, far enough that one frag can't take both.`,
+    ],
+  },
+
+  '2026-12-04': {
+    title: 'Too Close For Comfort',
+    sub: 'Five games, one kill, and nearly every fight lost at 7–33 m. The one bright spot: a 5th place on Miramar.',
+    hero: 'revive11',
+    verdict: [
+      `<b class="bad">No, a rough one.</b> One kill in five games and an average place of 26.2 put 4 December near the bottom of all your nights.`,
+      `Almost every fight was at short range, inside or next to buildings, and almost every one was lost: six of the losses were at 7–33 m. One MP5K player beat both of you twice in four minutes.`,
+      `Short nights like this happen. The pattern is the useful part: you were caught close, often 45 m+ apart, and twice a single grenade hit you both.`,
+    ],
+    games: {
+      1: `S821's Mini 14 knocked a player in a UAZ from our moving car. You pushed: one frag knocked D282 and hit S821, and an MP5K finished S821 at 10 m.`,
+      2: `An L6 knocked S821 at 136 m; D282 revived him behind three smokes. In the final five an M24 headshot knocked S821, and the revive with an RPD walking in cost you both.`,
+      3: `S821's MP5K won the landing fight at 18 m. His teammate, also on an MP5K, knocked S821 at 8 m and later killed you both at 13–16 m.`,
+      4: `D282 on a dirt bike, S821 on foot, 78 m apart. A Beryl knocked S821 at 23 m; D282's M249 lost the duel at 22 m.`,
+      5: `A UMP hit D282 for 51; three bandages 32 m from the shooter. M16A4 headshots from 52–63 m, with you 45–58 m apart. Over at 4:58.`,
+    },
+    roles: {
+      D282: {icon:'🩹', name:'The Medic', text:`Three revives, including the one behind three smokes on Miramar. But no kills: 7 hits from 200 shots, and on wheels 42% of the time.`},
+      S821: {icon:'🔥', name:'The Carry', text:`75% of the night's damage, the only kill, and the night's longest knock with the Mini 14. He was also knocked five times.`},
+    },
+    plays: [
+      {title:'Three Smokes', meta:'Game 2 · Miramar · 5th', text:`An L6 knocks S821 at 136 m after you leave the car. D282 throws three smokes and gets the revive done. That's how you got to the final five.`, game:2, fight:2},
+      {title:'From A Moving Car', meta:'Game 1 · Erangel · 32nd', text:`S821's Mini 14 knocks a player in a UAZ from our car, at 150 m+. The knock was perfect; the push that followed wasn't.`, game:1, fight:0},
+      {title:'Landing Fight', meta:'Game 3 · Erangel · 31st', text:`S821 wins the first fight off the drop with the MP5K, a headshot at 18 m.`, game:3, fight:0},
+    ],
+    films: ['revive11'],
+    good: [
+      `<b>The smoked revive.</b> After the L6 knock on Miramar, three smokes and a revive that worked.`,
+      `<b>Focus fire.</b> In the final five you both hit the same player at 70 m in the same second (27 and 26).`,
+      `<b>Long knocks still work.</b> S821's Mini 14 knocked a player in a car from your own moving car.`,
+    ],
+    bad: [
+      `<b>Close-range fights.</b> Six of the lost fights were at 7–33 m. If the fight is going to be in a compound, be in the compound first, together.`,
+      `<b>One frag on both.</b> D282 knocked and S821 down to 68 by the same grenade, 10 m apart (game 1).`,
+      `<b>Revive under fire.</b> The revive in the final five started with an RPD player 42 m away and coming. Deal with him first.`,
+      `<b>Healing in sight.</b> Three bandages 32 m from the UMP that had just hit D282; game over at 4:58.`,
+    ],
+    check: {from:'1 December', items:[
+      ['h', `<b>Rotate along an edge or a ridge.</b> Hard to say: most fights started before you had to rotate.`],
+      ['n', `<b>Heal where they can't see you.</b> No: three bandages 32 m from the shooter.`],
+    ]},
+    next: [
+      `<b>Heal behind something.</b> If you can see him, he can see you.`,
+      `<b>Revive only when the pusher is dealt with.</b> Shoot the one walking in, then revive.`,
+    ],
+  },
+
+  '2026-12-01': {
+    title: 'The Long Game',
+    sub: 'Eleven games, five in the top 6 and a 3rd on Taego. The long shots won almost every time; the hot drops on Karakin didn\'t.',
+    hero: 'thompson',
+    verdict: [
+      `<b class="good">Yes, a good one.</b> Five of eleven games ended in the top 6, and the average place (14.5) is in your top ten nights. 19 kills, 14 of them S821's.`,
+      `The long range won: fights you opened from 80 m or more went 7 won, 1 traded, none lost. And three times whoever was left alone won the fight anyway.`,
+      `What cost games was the first two minutes on Karakin (three games over by 3:24) and walking across open ground late, with a team above or ahead.`,
+    ],
+    games: {
+      1: `S821 knocked at 88 m with D282 still 60–140 m back. The revive worked, then the second player pushed to 3 m.`,
+      2: `Landed 13 m from a team with an Mk12 and no gun. A UMP through a wall.`,
+      3: `D282 traded at 12 m; S821 finished both with the K2 on 3 HP. Later: out of the car in the open, 180 m from two teams.`,
+      4: `S821's game: a Saiga kill at 9 m, a 100-damage FAL kill at 104 m, then two kills after D282 went down in the final five.`,
+      5: `Two clean wins with the M16A4 at 166 and 218 m, then the walk down the slope into a Win94.`,
+      6: `D282 hit himself with the mortar for 46; an MP5K and a sticky bomb on S821 at 13 m.`,
+      7: `S821 chipped a player at 213 m until he died. Then, side by side in the open with the blue 35 m behind, an Mk12 killed both in 3 seconds.`,
+      8: `Four bandages while a team walked from 76 m to 30 m; S821's Panzerfaust at close range killed himself.`,
+      9: `SKS knock, Thompson push, two kills; an M24 double kill from 177 m; S821's M24 headshot in the final four.`,
+      10: `S821's AK knock off the drop, and D282's clutch: a knock, two kills and the revive on 33 HP.`,
+      11: `A Dragunov from 46 m above, three bandages, then into the compound: UMP knocks on both at 7–27 m.`,
+    },
+    roles: {
+      D282: {icon:'🧊', name:'The Long Shot', text:`The night's longest knock (218 m, M16A4) and the coolest head: on 33 HP and alone he knocked one, killed two and revived S821.`},
+      S821: {icon:'⚔️', name:'The Spearhead', text:`Hit first in 16 of the night's fights, 14 kills and two-thirds of the damage. The M24 double kill from 177 m was his.`},
+    },
+    plays: [
+      {title:'The Thompson Push', meta:'Game 9 · Taego · 3rd', text:`Hit from a passing car, out together, an SKS knock from 110 m, then the push with a Thompson. Both of them dead.`, film:'thompson'},
+      {title:'Last One Standing', meta:'Game 10 · Karakin · 5th', text:`D282 on 33 HP and alone: the M249 knock at 70 m, then he lets B1 come to him. Two kills and the revive.`, film:'clutch'},
+      {title:'Double From 177 m', meta:'Game 9 · Taego · 3rd', text:`S821's M24 takes two kills on a team a third party had already hurt, with no damage taken.`, game:9, fight:5},
+    ],
+    films: ['downhill', 'thompson', 'clutch'],
+    good: [
+      `<b>Long-range openers.</b> First hit from 80 m or more: 7 won, 1 traded, 0 lost. Both on the same player with the M16A4 at 218 m: knocked in 2 seconds.`,
+      `<b>Clutches.</b> Three times whoever was left alone won: S821 in the final five, D282 with the M249, S821 with the K2 on 3 HP.`,
+      `<b>Together.</b> D282 wasn't caught alone 40 m+ from S821 once.`,
+    ],
+    bad: [
+      `<b>Karakin hot drops.</b> Landing with an Mk12 and no gun, 46 damage from your own mortar, a Panzerfaust at your own feet.`,
+      `<b>Moving across open ground late.</b> 4 of the 7 losses: down a slope into a Win94, side by side in the open, out of the car 180 m from two teams.`,
+      `<b>Healing in sight.</b> A first aid 14 m from an AUG, four bandages while a team walked in from 76 m.`,
+    ],
+    check: {from:'23 November', items:[
+      ['y', `<b>Loot within 30 m for the first five minutes.</b> Yes: only 3 of 9 early fights started 50 m+ apart, and all three were won.`],
+      ['h', `<b>Heal behind cover, never where you were hit.</b> Half: it worked twice in won fights, and cost two games where you healed in sight.`],
+    ]},
+    next: [
+      `<b>Rotate before the blue makes you</b>, along an edge or a ridge, one watching while the other moves.`,
+      `<b>Heal where they can't see you.</b>`,
+    ],
+  },
+};
+
+/* Walkthroughs: steps reuse the Film Room's coach notes. A step with quiz pauses for your call. */
+const CASES = {
+  paramo: {title:'Dinner On Paramo', tone:'good', tag:'Done right', sub:'Paramo · 7 Dec · 1st. Final four teams, and you above all of them.', steps:[
+    {a:0,b:26, ann:[{ring:['A1',21],r:12,text:'B hits A1',tone:'bad'}], text:`Four teams left. You're 17–23 m apart on the slope, 8–25 m above everyone. Below you, team B takes A1 down to 6 HP.`},
+    {a:26,b:36, ann:[{pin:['D282',27],text:'31 from C2, 176 m',tone:'bad'}], text:`A Dragunov from team C, 24 m below you: 31 into D282. He bandages and takes a painkiller.`},
+    {a:36,b:46, ann:[{pin:['S821',39],text:'A2 knocked, 128 m',tone:'good'},{ring:['A1',43],r:10,text:'85 into A1',tone:'good'}], text:`S821's Mini 14 from 12 m above: <b class="good">A2 knocked at 128 m</b>, then 85 into A1 at 150 m.`},
+    {a:46,b:102, ann:[{ring:['C2',51],r:10,text:'B knocks C2',tone:'bad'},{pin:['S821',93],text:'73 into A2',tone:'good'}], text:`You hold the high ground while the others fight below. The smokes go up; S821 adds 73 into A2 at 109 m.`},
+    {a:102,b:124, ann:[{pin:['B1',121],text:'team C gone',tone:'bad'}], quiz:{
+      q:`Three teams left. Team B just wiped team C below you. You're both hurt, 6–13 m apart, still 14 m higher than everyone. What now?`,
+      opts:[
+        {t:`Push team B now, while they're looting team C.`, k:'meh', why:`Tempting, but you'd give up the height and walk into a full team. Team A is still alive on the side, too.`},
+        {t:`Heal up where you are, keep the height, and let A and B fight.`, k:'right', why:`What you did. Healing behind the crest costs nothing: the blue is slow and both other teams are below you. A and B fought next, and A2 killed B1.`},
+        {t:`Drop down towards the centre of the next circle.`, k:'wrong', why:`That trades the best spot on the map for a flat field between two teams.`},
+      ]}, text:`A1 hits D282 from 103 m. The blue moves again. B1 finishes team C. Three teams left, and you heal up 6–13 m apart.`},
+    {a:124,b:140, ann:[{pin:['S821',126],text:'RPD on A2',tone:'good'},{ring:['B1',138],r:10,text:'A2 kills B1',tone:'good'}], text:`Everyone 40–55 m apart now, you 14–15 m higher. RPD and M16A4 on A2 and B1. <b class="good">A2 kills B1</b> with an ACE32 headshot.`},
+    {a:140,b:162, ann:[{pin:['S821',153],text:'A1 finished',tone:'good'},{pin:['D282',159],text:'frag: A2 dead',tone:'good'}], text:`Last two teams. S821's RPD and frags finish A1; D282's M249, then a frag at 32 m: <b class="good">chicken dinner number five.</b>`},
+    {a:0,b:162, fix:true, ann:[], list:[`Height: 11–15 m above every fight; every hit you took came from below.`, `Patience: two of the other three teams died to each other.`, `Together: 5–27 m apart the whole time.`], rule:`Final circles: get above the last teams early, and let them fight each other first.`},
+  ]},
+  onevtwo: {title:'One Against Two', tone:'mixed', tag:'Mixed', sub:'Erangel · 7 Dec · 15th. S821 drifts 80 m away; D282 wins the 1v2.', steps:[
+    {a:0,b:16, ann:[{pin:['D282',11],text:'60 headshot, 90 m',tone:'bad'}], text:`Seven minutes in, 55 m apart. A2's M16A4 from 90 m: 23 into D282, then a 60 headshot. <b class="bad">Down to 16.</b>`},
+    {a:16,b:58, ann:[{arrow:[['S821',16],['S821',55]],text:'gap 55 → 88 m',tone:'bad'}], text:`D282 heals where he was hit. S821 walks east, closer to team A. The gap grows from 55 to 88 m.`},
+    {a:58,b:62, ann:[{pin:['D282',61],text:'A2 knocked, 68 m',tone:'good'}], text:`D282's Mk12 at 68 m: <b class="good">three hits, A2 knocked.</b>`},
+    {a:62,b:72, ann:[{pin:['S821',65],text:'S821 knocked, 79 m away',tone:'bad'}], text:`A1's Mk47 from 73 m: <b class="bad">S821 knocked, then killed</b>, 79 m from D282. Nobody could trade for him.`},
+    {a:72,b:100, ann:[{pin:['D282',86],text:'97 into A1',tone:'good'}], text:`D282 against A1, with A2 still on the ground. Four Mk12 hits for 97; the Thompson puts 49 back. A1 on 2 HP. Both heal.`},
+    {a:100,b:116, ann:[{ring:['A2',113],r:8,text:'A2 finished',tone:'good'}], quiz:{
+      q:`D282 alone. A1 is healing somewhere close; A2 is knocked on the ground 40 m away. What first?`,
+      opts:[
+        {t:`Hunt A1 while he's healing.`, k:'meh', why:`Fair idea, but if you lose sight of A2, A1 can revive him and it's 1v2 again.`},
+        {t:`Finish the knocked A2.`, k:'right', why:`What D282 did. Once A2 is dead, A1 has nobody to save, and it's a clean 1v1 that he has to come to.`},
+        {t:`Run to S821's crate and loot.`, k:'wrong', why:`Two enemies alive and one of them can be revived: the fight isn't over.`},
+      ]}, text:`SCAR-L at 42 m: 48 into A1. Then D282 <b class="good">finishes the knocked A2</b>. Now there is nobody left for A1 to revive.`},
+    {a:116,b:180, ann:[{ring:['A1',141],r:8,text:'A1, 5 m higher',tone:'bad'},{pin:['D282',172],text:'A1 dead',tone:'good'}], text:`A1 sits 5 m higher, 14–22 m away. A Thompson headshot puts D282 on 16 HP, then <b class="good">SCAR-L, A1 dead.</b>`},
+    {a:0,b:180, fix:true, ann:[], list:[`S821 was 79 m away when knocked: too far for a trade or a revive.`, `D282 finished the knocked one first, then won the duel at his range.`], rule:`Stay within 40 m. Alone, finish the knocked one before the last duel.`},
+  ]},
+  onefrag: {title:'One Frag, Both Of Us', tone:'mixed', tag:'Mixed', sub:'Erangel · 7 Dec · 2nd. Three teams finished, then the final two.', steps:[
+    {a:0,b:16, ann:[{pin:['S821',11],text:'C1 knocked, 64 m',tone:'good'}], text:`Seven teams left, you 1–4 m apart. S821's Mini 14: <b class="good">headshot at 64 m, C1 knocked.</b>`},
+    {a:16,b:45, ann:[{pin:['D282',38],text:'frag: 54 on team C',tone:'good'}], text:`C2 revives C1. Smokes, then frags: D282's lands on both of team C.`},
+    {a:45,b:100, ann:[{ring:['C1',80],r:10,text:'E knocks C1',tone:'bad'}], text:`The circle shifts and you're 20 m outside it, but the blue stands still. Team E's M24 from 131 m knocks C1.`},
+    {a:100,b:112, ann:[{pin:['D282',109],text:'C2 dead',tone:'good'}], text:`D282's HK416 at 50 m: <b class="good">three hits in a second, C2 dead.</b> Team C is gone.`},
+    {a:112,b:190, ann:[{pin:['S821',153],text:'64 from A2',tone:'bad'},{pin:['S821',188],text:'A2 dead',tone:'good'}], text:`Into the new circle. Team E wipes two more teams. A2's M24 puts 64 into S821, then you both turn on him: <b class="good">A2 dead.</b>`},
+    {a:190,b:250, ann:[{pin:['S821',229],text:'58 from E2, 72 m',tone:'bad'}], text:`Final two. Team E 70–85 m away and higher. You heal and wait, 1–9 m apart. E2's M24: 58 into S821.`},
+    {a:250,b:280, ann:[{ring:['E1',270],r:10,text:'E1 at 17 m',tone:'bad'},{pin:['D282',276],text:'one frag, both dead',tone:'bad'}], quiz:{
+      q:`Final two. S821 has just been hit for 58 and is healing. E1 starts walking at you from 42 m. You're standing 1 m apart. What should happen?`,
+      opts:[
+        {t:`Both heal to full first, then fight.`, k:'wrong', why:`What happened. For 25 seconds nobody watched E1. A crossbow bolt hit D282 for 71 at 37 m, then one frag from 20 m killed you both.`},
+        {t:`Both rush E1 together.`, k:'meh', why:`Better than waiting, but S821 is half-dead and E2 is still on the M24 behind him.`},
+        {t:`S821 heals; D282 moves 10–20 m to the side and watches E1.`, k:'right', why:`One heals, one watches. Split 10–20 m and one frag can't hit both, and D282 gets the first shot at the player walking in.`},
+      ]}, text:`E1 walks in. A crossbow bolt, 71 into D282 at 37 m. Both heal, still 1 m apart, while E1 closes to 17 m. <b class="bad">One frag at 20 m. Both dead.</b>`},
+    {a:0,b:280, fix:true, ann:[], list:[`The third-party was done right: C1 knocked at 64 m, the frag on both of team C, C2 and A2 killed at 44–50 m.`, `The end: 25 seconds 1 m apart, healing, while the last player walked from 42 m to 17 m.`], rule:`Final two: never stand 1 m apart. One of you heals, the other watches.`},
+  ]},
+  revive11: {title:'The Revive', tone:'bad', tag:'Lesson', sub:'Miramar · 4 Dec · 5th. Final five, and a revive with the enemy walking in.', steps:[
+    {a:0,b:20, ann:[{ring:['C1',15],r:16,text:'team C, 15 m above',tone:'bad'}], text:`Eight teams left, then five. You're 4 m apart. Team C is 100–140 m away and 15–17 m above you; they kill A2 below.`},
+    {a:20,b:66, ann:[{pin:['D282',60],text:'2–4 m apart, not moving',tone:'bad'}], text:`For almost a minute nobody moves. The blue starts at 55 s, but it's 130 m away. You stay 2–4 m apart in the same spot.`},
+    {a:66,b:80, ann:[{pin:['S821',70],text:'both on C2, 70 m',tone:'good'}], text:`Both of you on C2 at 70 m, in the same second: <b class="good">27 and 26.</b> Good focus fire, but from 11 m below.`},
+    {a:80,b:90, ann:[{pin:['S821',82],text:'98 headshot, M24',tone:'bad'}], text:`C1's M24 from 81 m and 14 m above: <b class="bad">98 headshot, S821 knocked.</b> C2 starts walking towards you.`},
+    {a:90,b:98, ann:[{ring:['C2',92],r:10,text:'C2 coming, 80 HP',tone:'bad'}], quiz:{
+      q:`S821 is knocked next to you. C2 (80 HP, RPD) is walking at you from 42 m and throws a flash; C1 is still up on the M24. You're D282 on 100 HP. What do you do?`,
+      opts:[
+        {t:`Revive now. It's ten seconds and he's right here.`, k:'wrong', why:`What happened. Ten seconds is what C2 needed to cover 35 m. The revive finished with S821 on 10 HP, and C2 was 11 m away.`},
+        {t:`Smoke on S821, then revive.`, k:'meh', why:`Better: it blocks the M24. But C2 is walking into the smoke from the side, so you'd still be reviving blind with an RPD coming.`},
+        {t:`Turn on C2 first. Knock him, then revive.`, k:'right', why:`C2 has to cross open ground; you have 100 HP and cover. Knock him and C1 has to come down to revive him. Same rule as the 1 Dec clutch: make them come to you.`},
+      ]}, text:`C1 throws a frag (22 into D282), C2 a flash. D282 starts the revive.`},
+    {a:97,b:110, ann:[{ring:['C2',101],r:8,text:'C2 at 11 m',tone:'bad'}], text:`The revive is done; S821 is up on 10 HP. C2 is 11 m away. RPD at 7 m: <b class="bad">D282 knocked, S821 dead, both out in two seconds.</b>`},
+    {a:0,b:110, fix:true, ann:[], list:[`The focus fire on C2 was right: both hits in the same second.`, `But you opened from 11 m below a team with an M24, standing 2–4 m apart.`, `The revive started with C2 at 42 m and closing. Nobody shot at him.`], rule:`A revive under fire needs the pusher dealt with first. Shoot the one walking in, then revive.`},
+  ]},
+  thompson: {title:'The Thompson Push', tone:'good', tag:'Done right', sub:'Taego · 1 Dec · 3rd. Hit from a passing car, then the push.', steps:[
+    {a:0,b:22, ann:[{ring:['I2',20],r:12,text:'I in their car',tone:'bad'}], text:`Both in one UAZ at 25 m/s. Team I passes in their own car and hits you: 29 into D282, 46 into S821. You keep driving.`},
+    {a:20,b:50, ann:[{pin:['D282',46],text:'52 on I2',tone:'good'}], text:`You stop 80 m from where they parked and get out together. D282's HK416: two hits for 52 on I2 before they're out.`},
+    {a:50,b:90, ann:[{pin:['S821',75],text:'SKS headshot, 110 m',tone:'good'},{ring:['I2',85],r:10,text:'revived at 89 s',tone:'bad'}], text:`S821 bandages, then the SKS: <b class="good">66 headshot at 110 m, I2 knocked.</b> I1 revives him 15 s later, and you let it happen.`},
+    {a:88,b:126, ann:[{arrow:[['S821',90],['S821',125]],text:'S821 closes in',tone:'good'}], text:`S821 walks from 85 m to 23 m of team I. D282 stays 35–58 m behind.`},
+    {a:125,b:142, ann:[{pin:['S821',131],text:'I1 knocked at 23 m',tone:'good'}], text:`Thompson: four hits and a headshot, <b class="good">I1 knocked at 23 m.</b> I2 answers: S821 down to 20 HP.`},
+    {a:140,b:160, ann:[{pin:['D282',154],text:'I2 dead',tone:'good'}], text:`S821's first aid with I2 43 m away, then the push: three Thompson hits, and D282's HK416 finishes him. <b class="good">Both dead.</b>`},
+    {a:0,b:170, fix:true, ann:[], list:[`After the car ambush you got out together and hit first.`, `The long knock, then the push: the fight you almost never lose.`, `Change: push while they revive (at 89 s), not a minute later.`], rule:`After a long knock, push together while they revive, not a minute later.`},
+  ]},
+  downhill: {title:'Down The Slope', tone:'mixed', tag:'Forced · mixed', sub:'Karakin · 1 Dec · 5th. A perfect knock from a ridge, then a walk down into a Win94.', steps:[
+    {a:0,b:15, ann:[], text:`Six teams left. You're on a ridge 41–43 m up, 6–12 m apart. Below you team C fights team A.`},
+    {a:14,b:25, ann:[{pin:['D282',18],text:'C2 knocked at 218 m',tone:'good'}], text:`Both of you on C2 at 218–220 m: M16A4 and Mini 14, <b class="good">six hits in two seconds.</b> D282 knocks him.`},
+    {a:24,b:44, ann:[{ring:['B1',40],r:15,text:'B1, 17 m above you',tone:'bad'}], text:`C1 revives C2. At 220 m that's fine to let go. The one to watch is B1: 196 m away and 17 m above you.`},
+    {a:44,b:77, ann:[{arrow:[['D282',44],['D282',75]],text:'down the slope',tone:'bad'}], quiz:{
+      q:`The zone wants you about 20 m further in. B1 is 196 m away and 17 m above you. The blue is 250 m away. Where do you go?`,
+      opts:[
+        {t:`Down into the middle of the circle, away from the blue.`, k:'wrong', why:`What happened: 90 m south and 20 m down. You were inside the white after 20 m and kept going, and B1 got the high ground.`},
+        {t:`20 m into the white along the ridge, and stop. One watches B1 while the other moves.`, k:'right', why:`The zone asked for 20 m. Taking only that keeps the height, and the player above you stays at 196 m.`},
+        {t:`Stay where you are, outside the circle.`, k:'meh', why:`Fine for a minute (the blue is 250 m away), but it moves at 2.6 m/s from 55 s. You'd have to go later anyway.`},
+      ]}, text:`You leave the ridge: 90 m south, from 41 m down to 23 m, 50–60 m apart.`},
+    {a:76,b:92, ann:[{pin:['B1',78],text:'Win94',tone:'bad'},{pin:['D282',83],text:'D282 knocked',tone:'bad'}], text:`B1's Win94 from 22 m above you: 57, then a 44 headshot. <b class="bad">D282 knocked at 119 m.</b> S821 throws two smokes.`},
+    {a:90,b:128, ann:[{pin:['S821',127],text:'revive',tone:'good'}], text:`S821 revives at 127 s, after 44 s on the ground. D282 is up on 10 HP and doesn't heal.`},
+    {a:127,b:150, ann:[{ring:['C2',139],r:12,text:'VSS, 16 m above',tone:'bad'}], text:`You move again, west and down. A VSS and the Win94 hit S821 within half a second. D282 dies to a VSS headshot on 10 HP.`},
+    {a:0,b:150, fix:true, ann:[], list:[`The knock itself is the template: same target, both firing, knocked in 2 seconds from 218 m.`, `Going 90 m down handed the high ground to the one player already above you.`, `On 10 HP after a revive: heal before you move.`], rule:`Move only as far as the zone asks. Keep the ridge.`},
+  ]},
+  clutch: {title:'Last One Standing', tone:'mixed', tag:'Mixed', sub:'Karakin · 1 Dec · 5th. D282 on 33 HP and alone.', steps:[
+    {a:0,b:19, ann:[{ring:['B1',11],r:12,text:'15 m higher',tone:'bad'}], text:`Moving west along the blue, 18–28 m apart. Team B is 90–110 m ahead and 15 m higher.`},
+    {a:18,b:27, ann:[{pin:['D282',21],text:'9 HP',tone:'bad'}], text:`B1's SKS on D282: <b class="bad">66 headshot at 61 m, down to 9 HP.</b>`},
+    {a:26,b:46, ann:[], text:`Both heal where you stand. Team B doesn't push.`},
+    {a:46,b:63, ann:[{pin:['D282',51],text:'B2 knocked at 70 m',tone:'good'}], text:`S821's M16A4: 43 into B1. D282's M249: <b class="good">three hits on B2 at 70 m, knocked.</b>`},
+    {a:62,b:70, ann:[{pin:['S821',67],text:'S821 knocked',tone:'bad'}], text:`S821 goes up the slope after B1. B1's HK416 from 8 m above: <b class="bad">S821 knocked.</b>`},
+    {a:69,b:90, ann:[{pin:['D282',88],text:'B1 dead at 6 m',tone:'good'}], quiz:{
+      q:`D282 on 33 HP, alone. B2 is knocked; B1 (full HP) stands 15 m from the knocked S821, 8 m higher. What do you do?`,
+      opts:[
+        {t:`Run up the hill at B1.`, k:'wrong', why:`That's what knocked S821 a moment ago: uphill at a full-HP player who's 8 m higher.`},
+        {t:`Hold your angle. B1 has to come down to revive B2.`, k:'right', why:`What D282 did. B1 threw a molotov and came; the M249 killed him at 6 m, and B2 bled out.`},
+        {t:`Revive S821 right away.`, k:'meh', why:`B1 is 15 m from S821. A revive there is ten seconds in his sight.`},
+      ]}, text:`B1 throws a molotov and comes down. <b class="good">M249 at 6 m, B1 dead</b>, and B2 bleeds out.`},
+    {a:88,b:115, ann:[{pin:['D282',101],text:'revive',tone:'good'}], text:`Revive at 101 s, 13 seconds after the last kill. S821 heals to 70; D282 moves on with 33.`},
+    {a:0,b:115, fix:true, ann:[], list:[`The M249 knock while B1 was busy with S821.`, `Letting B1 come down instead of trading from below.`, `Heal after the revive: the Mk12 found D282 again 20 s later.`], rule:`One knocked, one left: make him come to you. He has to revive.`},
+  ]},
+};
+
+/* ======================================================================
+   data + routing
+   ====================================================================== */
+let DATA = null, FILM = {}, CUR = null, ORDER = [];
+const GRADES = [[.1,'A+','#ffd25a','Legendary'],[.25,'A','#a3c76a','Great'],[.4,'B+','#8cc27a','Good'],[.6,'B','#c6c84a','Solid'],[.75,'C','#f4a300','Average'],[.9,'D','#f27a3a','Rough'],[1.01,'E','#e5484d','Off night']];
+const gradeOf = h => { const f = h.rank.score / DATA.n_full; return GRADES.find(g => f <= g[0]); };
+
+function hist(n) { return DATA.history.find(h => h.night === n); }
+
+function buildChips() {
+  $('chips').innerHTML = ORDER.map((n, i) => { const g = gradeOf(hist(n));
+    return `<a class="chip" data-n="${n}" href="#${n}"><span class="g" style="background:${g[2]}">${g[1]}</span>${fmtDate(n,{weekday:'short', day:'numeric', month:'short'})}${i===0?' <span class="new">Latest</span>':''}</a>`; }).join('');
+}
+
+function route() {
+  const want = location.hash.slice(1);
+  const n = ORDER.includes(want) ? want : ORDER[0];
+  if (n === CUR) return;
+  const first = CUR === null;
+  CUR = n;
+  document.querySelectorAll('.chip').forEach(c => c.classList.toggle('cur', c.dataset.n === n));
+  const cur = document.querySelector('.chip.cur'); if (cur) cur.scrollIntoView({block:'nearest', inline:'center'});
+  $('prevN').disabled = ORDER.indexOf(n) === ORDER.length-1;
+  $('nextN').disabled = ORDER.indexOf(n) === 0;
+  if (first || REDUCED) { render(n); return; }
+  $('content').classList.add('fade');
+  setTimeout(() => { render(n); window.scrollTo({top:0, behavior:'instant'}); $('content').classList.remove('fade'); }, 230);
+}
+function step(dir) { const i = ORDER.indexOf(CUR) + dir; if (i >= 0 && i < ORDER.length) location.hash = ORDER[i]; }
+$('prevN').onclick = () => step(1); $('nextN').onclick = () => step(-1);
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  if (e.key === 'ArrowLeft') step(1); else if (e.key === 'ArrowRight') step(-1);
+});
+window.addEventListener('hashchange', route);
+
+/* ======================================================================
+   render one night
+   ====================================================================== */
+function render(n) {
+  const h = hist(n), D = DATA.detail[n], T = NIGHTS[n] || {}, g = gradeOf(h);
+  const idx = DATA.history.indexOf(h) + 1, N = DATA.n_full;
+  document.title = `${fmtDate(n,{day:'numeric', month:'long'})} — Night by Night`;
+
+  // hero
+  $('hKicker').textContent = `Night ${idx} of ${DATA.history.length} · ${h.games} games · ${Object.entries(h.maps).map(([m,c]) => c>1?`${m} ×${c}`:m).join(', ')}`;
+  $('hDate').textContent = fmtDate(n, {weekday:'long', day:'numeric', month:'long'});
+  $('hTitle').textContent = T.title || 'The Night';
+  $('hSub').textContent = T.sub || '';
+  const frac = 1 - (h.rank.score-1)/(N-1);
+  $('hGrade').innerHTML = `<svg viewBox="0 0 118 118"><circle cx="59" cy="59" r="52" fill="rgba(27,26,21,.85)" stroke="#36322a" stroke-width="7"/>
+    <circle id="gArc" cx="59" cy="59" r="52" fill="none" stroke="${g[2]}" stroke-width="7" stroke-linecap="round" transform="rotate(-90 59 59)"
+      stroke-dasharray="${2*Math.PI*52}" stroke-dashoffset="${2*Math.PI*52}" style="transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)"/></svg>
+    <div class="gl"><b style="color:${g[2]}">${g[1]}</b><span>${g[3]}</span></div>`;
+  requestAnimationFrame(() => requestAnimationFrame(() => { const a = $('gArc'); if (a) a.style.strokeDashoffset = 2*Math.PI*52*(1-Math.max(.03,frac)); }));
+  $('hMedals').innerHTML = D.games.map(x => `<a class="medal ${x.place===1?'w1':x.place<=3?'t3':x.place<=10?'t10':''}" title="Game ${x.n} · ${x.map} · ${ord(x.place)}" href="match.html?id=${x.id}">${x.place===1?'🏆':x.place}</a>`).join('');
+  $('hLine').textContent = `Night score ${h.score.toFixed(1)} · ${ord(h.rank.score)} of ${N} nights`;
+
+  // verdict + form
+  $('vText').innerHTML = (T.verdict||[]).map(p => `<p>${p}</p>`).join('');
+  const hi = DATA.history.indexOf(h), last = DATA.history.slice(Math.max(0, hi-5), hi+1);
+  const prev5 = DATA.history.slice(Math.max(0, hi-5), hi), season = DATA.history.slice(0, hi+1);
+  const avg = a => a.reduce((s,x) => s+x.score, 0)/a.length;
+  const mx = Math.max(...last.map(x => x.score), 1);
+  const delta = prev5.length ? h.score - avg(prev5) : 0;
+  $('vForm').innerHTML = `<h4>Form · the last ${last.length} nights</h4>
+    <div class="form-dots">${last.map(x => `<div title="${short(x.night)}: score ${x.score.toFixed(1)}" style="height:${Math.max(6, x.score/mx*100)}%;background:${x.night===n?gradeOf(x)[2]:'#4a463c'}"><span>${short(x.night)}</span></div>`).join('')}</div>
+    <p style="margin:26px 0 6px;font-size:15px">This night: <b>${h.score.toFixed(1)}</b> points a game. The ${prev5.length} nights before it: <b>${prev5.length?avg(prev5).toFixed(1):'–'}</b>. All nights up to here: <b>${avg(season).toFixed(1)}</b>.</p>
+    <p class="muted" style="margin:0;font-size:14px">${prev5.length ? (delta > .8 ? 'Clearly up on recent form.' : delta < -.8 ? 'Clearly down on recent form.' : 'In line with recent form.') : ''}</p>`;
+
+  renderStrips(h);
+  renderTrend(n);
+  renderGames(D, T);
+  renderRoles(D, T);
+  renderPlays(D, T);
+  renderAwards(D);
+  $('good').innerHTML = (T.good||[]).map(x => `<li>${x}</li>`).join('');
+  $('bad').innerHTML = (T.bad||[]).map(x => `<li>${x}</li>`).join('');
+  const ck = T.check || {items:[]};
+  $('hwCheck').innerHTML = `<h3>Homework from ${ck.from || 'last time'}: done?</h3>` + ck.items.map(([m, t]) =>
+    `<div class="item"><span class="mk ${m}">${m==='y'?'✓':m==='n'?'✗':'½'}</span><div>${t}</div></div>`).join('');
+  $('hwNext').innerHTML = `<h3 style="color:var(--win)">Homework for the next night</h3>` + (T.next||[]).map((t, i) =>
+    `<div class="item"><span class="mk num">${i+1}</span><div>${t}</div></div>`).join('');
+
+  setupFilm(T.films || []);
+  heroLoop(T.hero);
+  observeReveals();
+}
+
+/* ---------- history strips ---------- */
+function renderStrips(h) {
+  const H = DATA.history.filter(x => x.games >= 3), N = DATA.n_full;
+  const M = [
+    {k:'score', name:'Night score', sub:'points per game', get:x => x.score, fmt:v => v.toFixed(1), low:false},
+    {k:'avg_place', name:'Average place', sub:'lower is better', get:x => x.avg_place, fmt:v => v.toFixed(1), low:true},
+    {k:'kpg', name:'Kills per game', sub:'both of you', get:x => x.kpg, fmt:v => v.toFixed(1), low:false},
+    {k:'top10_rate', name:'Top-10 games', sub:'share of the night', get:x => x.top10/x.games, fmt:v => Math.round(v*100)+'%', low:false},
+    {k:'fight_win', name:'Fights won', sub:'share of all fights', get:x => x.fight_win ?? 0, fmt:v => Math.round(v*100)+'%', low:false},
+  ];
+  const rk = (m, x) => x.rank[m.k];
+  $('histLede').innerHTML = `Each dot is one night (${N} so far). The big one is ${fmtDate(h.night,{day:'numeric', month:'long'})}. Further right is better on every line.`;
+  $('strips').innerHTML = M.map(m => {
+    const vals = H.map(m.get), lo = Math.min(...vals), hi = Math.max(...vals);
+    const X = v => { const f = hi > lo ? (v-lo)/(hi-lo) : .5; return 8 + (m.low ? 1-f : f) * 984; };
+    // simple jitter: stack equal-ish x
+    const used = {};
+    const dots = H.map(x => { const px = X(m.get(x)), b = Math.round(px/14); used[b] = (used[b]||0)+1; const off = ((used[b]-1)%3 - 1) * 9;
+      const me = x.night === h.night;
+      return me ? '' : `<circle cx="${px}" cy="${22+off}" r="5" fill="#5a5547" stroke="#1b1a15" stroke-width="2" data-tip="${short(x.night)}: ${m.fmt(m.get(x))} · ${ord(rk(m,x))} of ${N}"/>`; }).join('');
+    const mine = X(m.get(h)), r = rk(m, h);
+    const cls = r <= Math.ceil(N*.2) ? 'rk-top' : r > N - Math.ceil(N*.2) ? 'rk-bot' : '';
+    return `<div class="strip"><div class="name">${m.name}<small>${m.sub}</small></div>
+      <svg viewBox="0 0 1000 44" preserveAspectRatio="none"><line x1="0" x2="1000" y1="22" y2="22" stroke="#36322a" stroke-width="2"/>${dots}
+        <circle cx="${mine}" cy="22" r="10" fill="${gradeOf(h)[2]}" stroke="#0e0d0a" stroke-width="3" data-tip="${short(h.night)}: ${m.fmt(m.get(h))} · ${ord(r)} of ${N}"/></svg>
+      <div class="val"><b class="${cls}">${m.fmt(m.get(h))}</b><span>${ord(r)} of ${N}</span></div></div>`;
+  }).join('');
+  // preserveAspectRatio none would squash circles: redraw circles as HTML-friendly by using vector-effect-free approach
+  document.querySelectorAll('.strip svg').forEach(svg => fixAspect(svg));
+  attachTips($('strips'));
+}
+// keep circles round in a stretched svg: convert to a viewBox matching its pixel width
+function fixAspect(svg) {
+  const w = svg.getBoundingClientRect().width || 1000, k = w/1000;
+  svg.setAttribute('viewBox', `0 0 ${w} 44`); svg.removeAttribute('preserveAspectRatio');
+  svg.querySelectorAll('circle').forEach(c => c.setAttribute('cx', +c.getAttribute('cx')*k));
+  svg.querySelectorAll('line').forEach(l => l.setAttribute('x2', w));
+}
+
+/* ---------- tooltip ---------- */
+let TIP = null;
+function attachTips(root) {
+  if (!TIP) { TIP = document.createElement('div'); TIP.className = 'tip'; document.body.appendChild(TIP); TIP.style.position = 'fixed'; }
+  root.querySelectorAll('[data-tip]').forEach(el => {
+    el.style.cursor = 'default';
+    el.addEventListener('mouseenter', () => { TIP.innerHTML = el.dataset.tip; TIP.style.opacity = 1; });
+    el.addEventListener('mousemove', e => { TIP.style.left = (e.clientX+14)+'px'; TIP.style.top = (e.clientY-34)+'px'; });
+    el.addEventListener('mouseleave', () => { TIP.style.opacity = 0; });
+  });
+}
+
+/* ---------- trend chart ---------- */
+function renderTrend(n) {
+  const H = DATA.history, box = $('trend');
+  const W = Math.max(320, box.clientWidth - 40), Hh = 260, P = {l:34, r:14, t:16, b:30};
+  const xs = i => P.l + i/(H.length-1)*(W-P.l-P.r);
+  const ymax = Math.ceil(Math.max(...H.map(h => h.score)));
+  const ys = v => P.t + (1 - v/ymax)*(Hh-P.t-P.b);
+  const roll = H.map((h, i) => { const a = H.slice(Math.max(0, i-4), i+1); return a.reduce((s,x) => s+x.score, 0)/a.length; });
+  const sel = H.findIndex(h => h.night === n);
+  let s = `<svg viewBox="0 0 ${W} ${Hh}" width="100%">`;
+  for (let v = 0; v <= ymax; v += 1) s += `<line x1="${P.l}" x2="${W-P.r}" y1="${ys(v)}" y2="${ys(v)}" stroke="#2a2720" stroke-width="1"/><text x="${P.l-8}" y="${ys(v)+4}" fill="#9a9385" font-size="11" text-anchor="end">${v}</text>`;
+  let lastM = '';
+  let lastX = -99;
+  H.forEach((h, i) => { const m = fmtDate(h.night, {month:'short'}); if (m !== lastM && xs(i) - lastX > 34) { lastM = m; lastX = xs(i); s += `<text x="${xs(i)}" y="${Hh-8}" fill="#9a9385" font-size="11" font-family="Oswald">${m.toUpperCase()}</text>`; } });
+  // bars per night
+  const bw = Math.max(3, (W-P.l-P.r)/H.length - 3);
+  H.forEach((h, i) => { const me = i === sel, recent = ORDER.includes(h.night);
+    s += `<rect x="${xs(i)-bw/2}" y="${ys(h.score)}" width="${bw}" height="${Math.max(1, ys(0)-ys(h.score))}" rx="2" fill="${me ? gradeOf(h)[2] : recent ? '#6b6556' : '#3d3a31'}"/>`; });
+  // rolling line
+  s += `<path d="${roll.map((v, i) => (i?'L':'M')+xs(i).toFixed(1)+' '+ys(v).toFixed(1)).join(' ')}" fill="none" stroke="#38c6d9" stroke-width="2"/>`;
+  s += `<line id="tx" x1="0" x2="0" y1="${P.t}" y2="${ys(0)}" stroke="#ece7dc" stroke-opacity=".35" stroke-dasharray="3 3" style="display:none"/>`;
+  s += `<text x="${xs(sel)}" y="${ys(H[sel].score)-8}" fill="#ece7dc" font-size="12" text-anchor="middle" font-family="Oswald">${short(n).toUpperCase()}</text>`;
+  s += `<rect id="hit" x="${P.l}" y="0" width="${W-P.l-P.r}" height="${Hh}" fill="transparent"/></svg>`;
+  s += `<div class="legend"><span><i style="background:#6b6556;height:10px"></i>Night score (the three nights on this page are lighter)</span><span><i style="background:#38c6d9"></i>Average of the last 5 nights</span></div>`;
+  box.innerHTML = s + '<div class="tip" id="ttip"></div>';
+  const svg = box.querySelector('svg'), tip = $('ttip'), tx = $('tx');
+  svg.addEventListener('mousemove', e => {
+    const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(H.length-1, Math.round((x-P.l)/(W-P.l-P.r)*(H.length-1)))), h = H[i];
+    tx.setAttribute('x1', xs(i)); tx.setAttribute('x2', xs(i)); tx.style.display = '';
+    tip.innerHTML = `<b>${fmtDate(h.night,{weekday:'short', day:'numeric', month:'short'})}</b> · ${h.games} games<br>Score ${h.score.toFixed(1)} · avg place ${h.avg_place} · ${h.wins?'🏆 ':''}${h.top10} top-10<br>5-night average ${roll[i].toFixed(1)}`;
+    tip.style.opacity = 1; tip.style.left = Math.min(r.width-200, xs(i)*r.width/W + 12) + 'px'; tip.style.top = '10px';
+  });
+  svg.addEventListener('mouseleave', () => { tip.style.opacity = 0; tx.style.display = 'none'; });
+  svg.addEventListener('click', e => { const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) * W / r.width;
+    const i = Math.round((x-P.l)/(W-P.l-P.r)*(H.length-1)); const h = H[i]; if (h && ORDER.includes(h.night)) location.hash = h.night; });
+  const r5 = roll[sel], rPrev = roll[Math.max(0, sel-5)];
+  $('trendLede').innerHTML = `Bars are the night score of every night since June; the line is the average of the last five nights. Up to this night the five-night average is <b>${r5.toFixed(1)}</b>, ${r5 > rPrev + .3 ? 'up' : r5 < rPrev - .3 ? 'down' : 'about level'} from <b>${rPrev.toFixed(1)}</b> five nights earlier. Click a lighter bar to open that night.`;
+}
+
+/* ---------- games ---------- */
+function renderGames(D, T) {
+  $('games').innerHTML = D.games.map(g => {
+    const k = g.kills.D282 + g.kills.S821, col = g.place===1 ? '#ffd25a' : g.place<=3 ? 'var(--accent)' : g.place<=10 ? '#8a7a55' : 'var(--line)';
+    return `<a class="game ${g.place===1?'w1':''}" href="match.html?id=${g.id}"><span class="bar" style="background:${col}"></span>
+      <div class="top"><div class="pl">${g.place===1?'🏆 ':''}${g.place}<small>${ord(g.place).slice(-2)}</small></div><div class="mp">Game ${g.n} · ${g.time}<br>${g.map}</div></div>
+      <div class="ln"><span><b>${k}</b> kills</span><span><b style="color:var(--accent)">${g.dmg.D282}</b> / <b style="color:var(--s821)">${g.dmg.S821}</b> dmg</span><span>over at <b>${mmss(g.over)}</b></span></div>
+      <p>${(T.games||{})[g.n] || ''}</p>
+      <div class="fts">${g.fights.map(f => `<i style="background:${OUT[f.o]||'#555'}" title="${mmss(f.t)} · ${f.o} · ${f.arch}"></i>`).join('')}</div></a>`;
+  }).join('');
+}
+
+/* ---------- roles ---------- */
+function renderRoles(D, T) {
+  const R = T.roles || {};
+  $('roles').innerHTML = ['D282','S821'].map(p => { const r = R[p] || {};
+    return `<div class="role ${p==='D282'?'d':'s'}"><div class="icon">${r.icon||''}</div><div class="who">${p}</div><h3>${r.name||''}</h3><p>${r.text||''}</p></div>`; }).join('');
+  const A = D.players.D282, B = D.players.S821;
+  const rows = [
+    ['Damage', A.dmg, B.dmg], ['Kills', A.kills, B.kills], ['Knocks', A.knocks, B.knocks],
+    ['Fights opened (first hit)', A.lead, B.lead], ['Median hit distance (m)', A.hit_range_med||0, B.hit_range_med||0],
+    ['Hits from 100 m+', A.long_hits, B.long_hits], ['Headshot hits', A.hs_hits, B.hs_hits],
+    ['Revives given', A.revives, B.revives], ['Times knocked', A.knocked, B.knocked],
+    ['Heals + boosts', A.heals+A.boosts, B.heals+B.boosts], ['Grenades & smokes', A.throwables, B.throwables],
+  ];
+  $('duel').innerHTML = `<div class="row head"><span class="v l" style="color:var(--accent)">D282</span><span></span><span></span><span></span><span class="v" style="color:var(--s821)">S821</span></div>` +
+    rows.map(([k, a, b]) => { const m = Math.max(a, b, 1);
+      return `<div class="row"><span class="v l">${Math.round(a)}</span><div class="bl"><i style="width:${a/m*100}%"></i></div><span class="k">${k}</span><div class="br"><i style="width:${b/m*100}%"></i></div><span class="v">${Math.round(b)}</span></div>`; }).join('');
+}
+
+/* ---------- plays ---------- */
+function renderPlays(D, T) {
+  $('plays').innerHTML = (T.plays||[]).map((p, i) => {
+    const g = p.game ? D.games.find(x => x.n === p.game) : null;
+    const acts = (p.film ? `<button class="btn pri" data-film="${p.film}">▶ Walk through it</button><a class="btn" href="filmroom.html#case-${p.film}">Film Room</a>` : '')
+      + (g ? `<a class="btn pri" href="match.html?id=${g.id}&fight=${p.fight}">▶ Replay the fight</a>` : '');
+    return `<div class="play"><div class="rank">#${i+1}</div><div class="meta">${p.meta}</div><h4>${p.title}</h4><p>${p.text}</p><div class="acts">${acts}</div></div>`;
+  }).join('');
+  document.querySelectorAll('[data-film]').forEach(b => b.onclick = () => { loadCase(b.dataset.film); $('s-film').scrollIntoView({behavior: REDUCED?'auto':'smooth'}); });
+}
+
+/* ---------- awards ---------- */
+function renderAwards(D) {
+  const a = D.awards, G = n => D.games.find(g => g.n === n), P = D.players;
+  const mvp = ['D282','S821'].map(p => [p, P[p].dmg + 100*P[p].kills + 50*P[p].knocks + 40*P[p].revives]).sort((x,y) => y[1]-x[1])[0][0];
+  const pc = p => `<b class="${p==='D282'?'d':'s'}">${p}</b>`;
+  const list = [
+    ['⭐', 'MVP of the night', pc(mvp), `${P[mvp].dmg} damage · ${P[mvp].kills} kills · ${P[mvp].knocks} knocks`],
+    a.biggest_hit && ['💥', 'Biggest single hit', `${a.biggest_hit[0]}${a.biggest_hit[5]?' HS':''}`, `${pc(a.biggest_hit[1])} · ${a.biggest_hit[2]}${a.biggest_hit[3]?' at '+a.biggest_hit[3]+' m':''} · game ${a.biggest_hit[4]}`],
+    a.longest_knock && ['🔭', 'Longest knock', `${a.longest_knock[0]} m`, `${pc(a.longest_knock[1])} · ${a.longest_knock[2]} · game ${a.longest_knock[3]}`],
+    ['🤝', 'Distance between you', D.spacing_med ? `${Math.round(D.spacing_med)} m` : '–', `median after landing · ${Math.round(D.within40*100)}% of the time within 40 m, ${Math.round(D.over100*100)}% over 100 m`],
+    a.ouch && ['🤕', 'Ouch of the night', `${a.ouch[0]}${a.ouch[5]?' HS':''}`, `into ${pc(a.ouch[1])} · ${a.ouch[2]}${a.ouch[3]?' from '+a.ouch[3]+' m':''} · game ${a.ouch[4]}`],
+    ['⏱️', 'Quickest exit', mmss(G(a.quickest_exit).over), `game ${a.quickest_exit} · ${G(a.quickest_exit).map} · ${ord(G(a.quickest_exit).place)}`],
+  ].filter(Boolean);
+  $('awards').innerHTML = list.map(([ic, n, v, w]) => `<div class="award"><div class="ic">${ic}</div><div class="an">${n}</div><div class="av">${v}</div><div class="aw">${w}</div></div>`).join('');
+}
+
+/* ======================================================================
+   film session: the Film Room replay engine, stepped by buttons
+   ====================================================================== */
+function fitCanvas(cv) {
+  const r = cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio||1, 2);
+  const W = Math.max(1, Math.round(r.width*dpr)), H = Math.max(1, Math.round(r.height*dpr));
+  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  const ctx = cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0); return {ctx, w:r.width, h:r.height};
+}
+function prepCase(c) {
+  const byLabel = {};
+  c.tracks.forEach(tr => { tr.col = tr.us ? COL[tr.label] : (tr.fought ? COL.enemy : COL.third); tr.death = null; byLabel[tr.label] = tr; });
+  c.events.forEach(e => { if (e.k==='kill' && byLabel[e.v] && byLabel[e.v].death==null) byLabel[e.v].death = e.t; });
+  c.byLabel = byLabel; return c;
+}
+function stateAt(tr, t) {
+  const p = tr.pts; if (!p.length) return null;
+  if (t <= p[0][0]) return {x:p[0][1], y:p[0][2], hp:p[0][3], veh:p[0][4], dbno:p[0][5], age:p[0][0]-t};
+  let lo = 0, hi = p.length-1;
+  if (t >= p[hi][0]) return {x:p[hi][1], y:p[hi][2], hp:p[hi][3], veh:p[hi][4], dbno:p[hi][5], age:t-p[hi][0]};
+  while (hi-lo > 1) { const m = (lo+hi)>>1; if (p[m][0] <= t) lo = m; else hi = m; }
+  const A = p[lo], B = p[hi], f = (t-A[0])/((B[0]-A[0])||1);
+  return {x:A[1]+(B[1]-A[1])*f, y:A[2]+(B[2]-A[2])*f, hp:A[3], veh:A[4], dbno:A[5], age:Math.min(t-A[0], B[0]-t)};
+}
+function zoneAt(c, t) {
+  const Z = c.zone; if (!Z || !Z.length) return null;
+  const i = Z.findIndex(z => z[0] > t);
+  const A = i < 0 ? Z[Z.length-1] : Z[Math.max(0, i-1)], B = i < 0 ? A : Z[i];
+  const f = B[0] > A[0] ? Math.max(0, Math.min(1, (t-A[0])/(B[0]-A[0]))) : 0, L = (u, v) => u + (v-u)*f;
+  return {bx:L(A[1],B[1]), by:L(A[2],B[2]), br:L(A[3],B[3]), wx:A[4], wy:A[5], wr:A[6], teams:A[7], moving:B[3] < A[3] - 1};
+}
+
+const FR = {c:null, steps:null, i:0, t:0, view:null, raf:null, img:null, answered:{}};
+
+function setupFilm(keys) {
+  $('caseTabs').innerHTML = keys.filter(k => FILM[k]).map(k => { const C = CASES[k];
+    return `<button class="case-tab" data-k="${k}">${C.title}<span class="t ${C.tone}">${C.tag}</span></button>`; }).join('');
+  document.querySelectorAll('.case-tab').forEach(b => b.onclick = () => loadCase(b.dataset.k));
+  $('s-film').style.display = keys.some(k => FILM[k]) ? '' : 'none';
+  if (keys.length) loadCase(keys[0], true);
+}
+function loadCase(k, quiet) {
+  const c = FILM[k]; if (!c) return;
+  stopFilm();
+  FR.c = c; FR.steps = CASES[k].steps; FR.i = 0; FR.view = null; FR.t = FR.steps[0].a; FR.answered = {};
+  document.querySelectorAll('.case-tab').forEach(b => b.classList.toggle('cur', b.dataset.k === k));
+  $('caseTitle').textContent = CASES[k].title; $('caseSub').textContent = CASES[k].sub;
+  FR.img = new Image(); FR.img.src = `map-images/film/${k}.jpg`; FR.img.onload = () => drawFilm();
+  buildScrub();
+  $('dots').innerHTML = FR.steps.map((s, i) => `<button data-i="${i}" class="${s.quiz?'q':''}" title="${s.quiz?'Your call':s.fix?'The lesson':'Step '+(i+1)}">${s.fix?'★':s.quiz?'?':i+1}</button>`).join('');
+  document.querySelectorAll('#dots button').forEach(b => b.onclick = () => goStep(+b.dataset.i));
+  goStep(0, quiet);
+}
+function goStep(i, quiet) {
+  FR.i = Math.max(0, Math.min(FR.steps.length-1, i));
+  const s = FR.steps[FR.i], c = FR.c;
+  document.querySelectorAll('#dots button').forEach((b, j) => { b.classList.toggle('cur', j === FR.i); b.classList.toggle('done', j < FR.i); });
+  $('stepPrev').disabled = FR.i === 0; $('stepNext').disabled = FR.i === FR.steps.length-1;
+  const clock = s.fix ? '' : `<span class="clock">Game clock ${mmss(c.g0+s.a)} – ${mmss(c.g0+s.b)}</span>`;
+  if (s.quiz && !FR.answered[FR.i]) {
+    // pause at the start of the step and ask
+    stopFilm(); FR.t = s.a; FR.view = viewFor(s); drawFilm(s);
+    const W = $('scrub').querySelector('.win'); W.style.left = (s.a/c.dur*100)+'%'; W.style.width = ((s.b-s.a)/c.dur*100)+'%';
+    $('stepCard').innerHTML = `<div class="quiz"><div class="qh">Your call</div><p>${s.quiz.q}</p>` +
+      s.quiz.opts.map((o, j) => `<button class="opt" data-j="${j}">${o.t}<div class="why"><span class="tag" style="color:${o.k==='right'?'var(--win)':o.k==='wrong'?'var(--danger)':'var(--accent)'}">${o.k==='right'?'Best call':o.k==='wrong'?'Costly':'Half right'}</span>${o.why}</div></button>`).join('') + `</div>`;
+    document.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+      document.querySelectorAll('.opt').forEach((x, j) => { x.disabled = true; x.classList.add('shown', s.quiz.opts[j].k === 'right' ? 'right' : s.quiz.opts[j].k === 'wrong' ? 'wrong' : 'meh'); if (x !== b && s.quiz.opts[j].k !== 'right') x.style.opacity = .6; });
+      FR.answered[FR.i] = true;
+      const go = document.createElement('button'); go.className = 'btn pri'; go.style.marginTop = '6px'; go.textContent = '▶ See what happened';
+      go.onclick = () => goStep(FR.i); b.closest('.quiz').appendChild(go);
+    });
+    return;
+  }
+  $('stepCard').innerHTML = s.fix
+    ? `<div class="stepcard fix"><h4>What decided it</h4><ul>${s.list.map(x => `<li>${x}</li>`).join('')}</ul><div class="rule">${s.rule}</div></div>`
+    : `<div class="stepcard">${clock}<p>${s.text}</p></div>`;
+  playStep(s, quiet);
+}
+$('stepPrev').onclick = () => goStep(FR.i-1);
+$('stepNext').onclick = () => goStep(FR.i+1);
+$('replayBtn').onclick = () => playStep(FR.steps[FR.i]);
+window.addEventListener('resize', () => { if (FR.c) drawFilm(); });
+
+function stopFilm() { if (FR.raf) cancelAnimationFrame(FR.raf); FR.raf = null; }
+function viewFor(step) {
+  const c = FR.c, xs = [], ys = [];
+  c.tracks.forEach(tr => {
+    if (!tr.us && !tr.fought) return;
+    if (tr.death!=null && tr.death < step.a - 2) return;
+    tr.pts.forEach(p => { if (p[0] >= step.a && p[0] <= step.b) { xs.push(p[1]); ys.push(p[2]); } });
+    const s = stateAt(tr, step.a); if (s && s.age < 15) { xs.push(s.x); ys.push(s.y); }
+  });
+  (step.ann||[]).forEach(a => { const ref = a.ring || a.pin; const ps = ref ? [ref] : a.arrow || [];
+    ps.forEach(([l,tt]) => { const tr = c.byLabel[l]; const s = tr && stateAt(tr, tt); if (s) { const r = a.r||0; xs.push(s.x-r, s.x+r); ys.push(s.y-r, s.y+r); } }); });
+  if (!xs.length) return {cx:c.size_m/2, cy:c.size_m/2, half:c.size_m/2};
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  let half = Math.max(x1-x0, y1-y0)/2*1.2 + 18; half = Math.max(55, Math.min(c.size_m/2, half));
+  const cl = v => Math.max(half, Math.min(c.size_m-half, v));
+  return {cx:cl((x0+x1)/2), cy:cl((y0+y1)/2), half};
+}
+function buildScrub() {
+  const c = FR.c, S = $('scrub'), D = c.dur;
+  let h = '<div class="rail"></div><div class="win"></div>';
+  c.events.forEach(e => {
+    if (e.k==='hit') { const ours = e.a==='D282'||e.a==='S821', onUs = e.v==='D282'||e.v==='S821'; if (!ours && !onUs) return;
+      h += `<div class="tk" style="left:${e.t/D*100}%;background:${ours?COL[e.a]:COL.enemy};opacity:.55"></div>`; }
+    if (e.k==='knock' || e.k==='kill') { const onUs = e.v==='D282'||e.v==='S821';
+      h += `<div class="tk k" style="left:${e.t/D*100}%;background:${onUs?COL.enemy:COL.good}"></div>`; }
+  });
+  for (let s = 0; s <= D; s += D > 150 ? 60 : 30) h += `<div class="lbl" style="left:${s/D*100}%">${mmss(c.g0+s)}</div>`;
+  h += '<div class="head"></div>';
+  S.innerHTML = h;
+  const seek = ev => { const r = S.getBoundingClientRect(); stopFilm(); FR.t = Math.max(0, Math.min(D, (ev.clientX - r.left)/r.width*D)); drawFilm(); };
+  let drag = false;
+  S.onpointerdown = e => { drag = true; S.setPointerCapture(e.pointerId); seek(e); };
+  S.onpointermove = e => { if (drag) seek(e); };
+  S.onpointerup = () => { drag = false; };
+}
+function playStep(step, quiet) {
+  stopFilm();
+  const D = FR.c.dur, W = $('scrub').querySelector('.win');
+  W.style.left = (step.a/D*100)+'%'; W.style.width = ((step.b-step.a)/D*100)+'%';
+  const v0 = FR.view || viewFor(step), v1 = viewFor(step);
+  if (REDUCED || quiet) { FR.view = v1; FR.t = quiet ? step.a + (step.b-step.a)*.6 : step.b; drawFilm(); return; }
+  const len = step.b - step.a, ms = Math.max(2600, Math.min(step.fix ? 12000 : 9000, len/(len > 60 ? 12 : 6)*1000));
+  const t0 = performance.now();
+  const tick = now => {
+    const f = Math.min(1, (now-t0)/ms), z = Math.min(1, (now-t0)/700), e = 1-Math.pow(1-z,3);
+    FR.view = {cx:v0.cx+(v1.cx-v0.cx)*e, cy:v0.cy+(v1.cy-v0.cy)*e, half:v0.half+(v1.half-v0.half)*e};
+    FR.t = step.a + (step.b-step.a)*f; drawFilm();
+    FR.raf = f < 1 ? requestAnimationFrame(tick) : null; };
+  FR.raf = requestAnimationFrame(tick);
+}
+function tag(ctx, text, x, y, col, w) {
+  ctx.font = '600 12px Oswald,system-ui'; const tw = ctx.measureText(text).width + 12;
+  const cx = Math.max(tw/2+4, Math.min(w - tw/2 - 4, x)), cy = Math.max(14, y);
+  ctx.fillStyle = 'rgba(14,13,10,.88)'; ctx.fillRect(cx-tw/2, cy-11, tw, 18);
+  ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.strokeRect(cx-tw/2, cy-11, tw, 18);
+  ctx.fillStyle = col; ctx.textAlign = 'center'; ctx.fillText(text, cx, cy+2);
+}
+function drawFilm(stepOverride) {
+  const c = FR.c, t = FR.t, step = stepOverride || FR.steps[FR.i];
+  if (!c) return;
+  if (!FR.view) FR.view = viewFor(step);
+  const V = FR.view, {ctx, w, h} = fitCanvas($('filmCanvas'));
+  const size = Math.min(w, h), ox = (w-size)/2, oy = (h-size)/2, k = size/(2*V.half);
+  const X = x => ox + (x - (V.cx - V.half))*k, Y = y => oy + (y - (V.cy - V.half))*k;
+  ctx.clearRect(0,0,w,h);
+  ctx.save(); ctx.beginPath(); ctx.roundRect ? ctx.roundRect(ox,oy,size,size,10) : ctx.rect(ox,oy,size,size); ctx.clip();
+  const img = FR.img;
+  if (img && img.complete && img.naturalWidth) { const q = img.naturalWidth / c.size_m;
+    ctx.drawImage(img, (V.cx-V.half)*q, (V.cy-V.half)*q, 2*V.half*q, 2*V.half*q, ox, oy, size, size); }
+  else { ctx.fillStyle='#1b1a15'; ctx.fillRect(ox,oy,size,size); }
+  ctx.fillStyle = 'rgba(14,13,10,.32)'; ctx.fillRect(ox,oy,size,size);
+  const Z = zoneAt(c, t);
+  if (Z) {
+    ctx.beginPath(); ctx.rect(ox,oy,size,size); ctx.arc(X(Z.bx), Y(Z.by), Math.max(0, Z.br*k), 0, Math.PI*2);
+    ctx.fillStyle = 'rgba(40,90,220,.24)'; ctx.fill('evenodd');
+    ctx.beginPath(); ctx.arc(X(Z.bx), Y(Z.by), Math.max(0, Z.br*k), 0, Math.PI*2); ctx.strokeStyle = 'rgba(91,140,255,.95)'; ctx.lineWidth = 2.5; ctx.stroke();
+    if (Z.wr > 0) { ctx.beginPath(); ctx.arc(X(Z.wx), Y(Z.wy), Z.wr*k, 0, Math.PI*2); ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 1.8; ctx.stroke(); }
+  }
+  const nice = [10,20,25,50,100,200,250,500].find(v => v*k > size*0.14) || 500;
+  ctx.fillStyle = 'rgba(14,13,10,.7)'; ctx.fillRect(ox+size-nice*k-24, oy+size-30, nice*k+16, 22);
+  ctx.strokeStyle = COL.ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ox+size-nice*k-16, oy+size-14); ctx.lineTo(ox+size-16, oy+size-14); ctx.stroke();
+  ctx.fillStyle = COL.ink; ctx.font = '11px system-ui'; ctx.textAlign = 'center'; ctx.fillText(`${nice} m`, ox+size-16-nice*k/2, oy+size-18);
+  c.events.forEach(e => {
+    if (e.k!=='throw' || e.t > t || !e.ap) return;
+    const age = t - e.t;
+    if (e.w==='smoke' && age < 45) { const r = Math.min(1, age/3)*9*k + 3; ctx.fillStyle = `rgba(205,205,200,${0.42*(age>38?(45-age)/7:1)})`; ctx.beginPath(); ctx.arc(X(e.ap[0]),Y(e.ap[1]),r,0,7); ctx.fill(); }
+    else if (e.w==='molotov' && age < 12) { ctx.fillStyle = `rgba(242,122,58,${0.35*(1-age/12)})`; ctx.beginPath(); ctx.arc(X(e.ap[0]),Y(e.ap[1]),Math.max(5,5*k),0,7); ctx.fill(); }
+    else if ((e.w==='frag'||e.w==='m79'||e.w==='flash') && age < 2.5) { ctx.strokeStyle = `rgba(242,122,58,${1-age/2.5})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(X(e.ap[0]),Y(e.ap[1]),4+age*8,0,7); ctx.stroke();
+      ctx.fillStyle = `rgba(242,122,58,${1-age/2.5})`; ctx.font = '600 10px Oswald,system-ui'; ctx.textAlign='center'; ctx.fillText(e.w==='m79'?'M79':e.w, X(e.ap[0]), Y(e.ap[1])-10-age*8); }
+  });
+  c.tracks.forEach(tr => {
+    const from = Math.max(0, t-(tr.us?40:20)), pts = tr.pts.filter(p => p[0] >= from && p[0] <= t);
+    const cur = stateAt(tr, t); if (!cur || cur.age > 25 && !tr.us) return;
+    if (tr.death!=null && t > tr.death + 2) return;
+    ctx.strokeStyle = alpha(tr.col, tr.us ? .7 : .45); ctx.lineWidth = tr.us ? 2.2 : 1.5; ctx.lineJoin = 'round';
+    ctx.beginPath(); pts.forEach((p,i) => i ? ctx.lineTo(X(p[1]),Y(p[2])) : ctx.moveTo(X(p[1]),Y(p[2]))); ctx.lineTo(X(cur.x),Y(cur.y)); ctx.stroke();
+  });
+  const Dd = c.byLabel.D282 && stateAt(c.byLabel.D282, t), Ss = c.byLabel.S821 && stateAt(c.byLabel.S821, t);
+  const alive = l => c.byLabel[l] && (c.byLabel[l].death==null || t < c.byLabel[l].death);
+  if (Dd && Ss && alive('D282') && alive('S821')) {
+    const dist = Math.hypot(Dd.x-Ss.x, Dd.y-Ss.y);
+    ctx.setLineDash([5,5]); ctx.strokeStyle = dist > 100 ? 'rgba(229,72,77,.85)' : dist > 50 ? 'rgba(244,163,0,.8)' : 'rgba(236,231,220,.65)'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(X(Dd.x),Y(Dd.y)); ctx.lineTo(X(Ss.x),Y(Ss.y)); ctx.stroke(); ctx.setLineDash([]);
+    if (dist > 12) { const mx = (X(Dd.x)+X(Ss.x))/2, my = (Y(Dd.y)+Y(Ss.y))/2, txt = `${Math.round(dist)} m`;
+      ctx.font = '600 12px Oswald,system-ui'; const tw = ctx.measureText(txt).width + 10;
+      ctx.fillStyle = 'rgba(14,13,10,.85)'; ctx.fillRect(mx-tw/2, my-9, tw, 18); ctx.fillStyle = dist > 100 ? '#ff7b7f' : dist > 50 ? COL.D282 : COL.ink; ctx.textAlign='center'; ctx.fillText(txt, mx, my+4); }
+  }
+  c.events.forEach(e => {
+    if (e.k!=='hit' || e.t > t || t - e.t > 0.9 || !e.ap || !e.vp) return;
+    const f = 1 - (t-e.t)/0.9, ours = e.a==='D282'||e.a==='S821', tr = c.byLabel[e.a];
+    const col = ours ? COL[e.a] : (tr && !tr.fought ? COL.third : COL.enemy);
+    ctx.strokeStyle = alpha(col, .9*f); ctx.lineWidth = e.hs ? 3.2 : 1.6;
+    ctx.beginPath(); ctx.moveTo(X(e.ap[0]),Y(e.ap[1])); ctx.lineTo(X(e.vp[0]),Y(e.vp[1])); ctx.stroke();
+    ctx.fillStyle = alpha(col, f); ctx.beginPath(); ctx.arc(X(e.vp[0]),Y(e.vp[1]), e.hs?5:3.5, 0, 7); ctx.fill();
+    if (e.d >= 20) { ctx.font = `600 ${e.hs?13:11}px Oswald,system-ui`; ctx.textAlign='center'; ctx.fillStyle = alpha(col, f);
+      ctx.fillText(`${e.d}${e.hs?' HS':''}`, X(e.vp[0]), Y(e.vp[1]) - 10 - (1-f)*10); }
+  });
+  c.events.forEach(e => {
+    if (!['knock','kill','revive'].includes(e.k) || e.t > t || t - e.t > 2.2 || !e.vp) return;
+    const f = (t-e.t)/2.2, col = e.k==='revive' ? COL.good : (e.v==='D282'||e.v==='S821') ? COL.enemy : '#ffffff';
+    ctx.strokeStyle = alpha(col, 1-f); ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(X(e.vp[0]),Y(e.vp[1]), 8+f*26, 0, 7); ctx.stroke();
+    ctx.font = '700 12px Oswald,system-ui'; ctx.textAlign='center'; ctx.fillStyle = alpha(col, 1-f*.7);
+    ctx.fillText(e.k==='knock'?'KNOCK':e.k==='kill'?'KILL':'REVIVE', X(e.vp[0]), Y(e.vp[1]) + 26 + f*6);
+  });
+  c.events.forEach(e => {
+    if (e.k!=='heal' || e.t > t || t - e.t > 2 || !e.ap) return;
+    const f = (t-e.t)/2; ctx.fillStyle = alpha(COL.good, 1-f); ctx.font = '700 18px system-ui'; ctx.textAlign='center';
+    ctx.fillText('+', X(e.ap[0])+12, Y(e.ap[1]) - 6 - f*14);
+  });
+  [...c.tracks].sort((a,b) => (a.us?1:0)-(b.us?1:0)).forEach(tr => {
+    const s = stateAt(tr, t); if (!s) return;
+    if (!tr.us && s.age > 25) return;
+    const x = X(s.x), y = Y(s.y);
+    if (tr.death!=null && t >= tr.death) {
+      ctx.strokeStyle = 'rgba(160,150,130,.8)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x-5,y-5); ctx.lineTo(x+5,y+5); ctx.moveTo(x+5,y-5); ctx.lineTo(x-5,y+5); ctx.stroke();
+      if (tr.us) { ctx.fillStyle = 'rgba(160,150,130,.9)'; ctx.font = '600 11px Oswald,system-ui'; ctx.textAlign='center'; ctx.fillText(tr.label, x, y-10); }
+      return;
+    }
+    const r = tr.us ? 7 : 5.5;
+    if (tr.us) { const g = ctx.createRadialGradient(x,y,0,x,y,22); g.addColorStop(0, alpha(tr.col,.45)); g.addColorStop(1, alpha(tr.col,0)); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x,y,22,0,7); ctx.fill(); }
+    if (s.dbno) { ctx.strokeStyle = tr.col; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.stroke(); }
+    else if (s.veh) { ctx.fillStyle = tr.col; ctx.strokeStyle = '#fff'; ctx.lineWidth = tr.us?1.5:0; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x-r,y-r,2*r,2*r,2) : ctx.rect(x-r,y-r,2*r,2*r); ctx.fill(); if (tr.us) ctx.stroke(); }
+    else { ctx.fillStyle = tr.col; ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fill(); if (tr.us) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke(); } }
+    ctx.font = `${tr.us?600:500} ${tr.us?12:10.5}px Oswald,system-ui`; ctx.textAlign='center';
+    ctx.fillStyle = 'rgba(14,13,10,.75)'; const lw = ctx.measureText(tr.label).width + 8; ctx.fillRect(x-lw/2, y-r-17, lw, 14);
+    ctx.fillStyle = tr.us ? tr.col : alpha(tr.col, .95); ctx.fillText(tr.label, x, y-r-6);
+  });
+  const at = ([l, tt]) => { const tr = c.byLabel[l]; return tr ? stateAt(tr, tt) : null; };
+  const prog = Math.min(1, Math.max(0, (t - step.a) / Math.max(1, (step.b - step.a)*0.25)));
+  (step.ann||[]).forEach(a => {
+    const tone = a.tone==='good' ? COL.good : a.tone==='bad' ? '#ff7b7f' : COL.ink;
+    ctx.globalAlpha = REDUCED ? 1 : Math.max(.15, prog);
+    if (a.ring) { const p = at(a.ring); if (!p) return; const x = X(p.x), y = Y(p.y), r = Math.max(14, a.r*k);
+      ctx.setLineDash([6,4]); ctx.strokeStyle = tone; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.stroke(); ctx.setLineDash([]);
+      tag(ctx, a.text, x, y - r - 8, tone, w); }
+    if (a.pin) { const p = at(a.pin); if (!p) return; const x = X(p.x), y = Y(p.y);
+      ctx.strokeStyle = tone; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x,y-10); ctx.lineTo(x+18,y-34); ctx.stroke();
+      tag(ctx, a.text, x+18, y-40, tone, w); }
+    if (a.arrow) { const p = at(a.arrow[0]), q = at(a.arrow[1]); if (!p||!q) return;
+      const x1 = X(p.x), y1 = Y(p.y), x2 = X(q.x), y2 = Y(q.y), ang = Math.atan2(y2-y1, x2-x1);
+      ctx.setLineDash([8,5]); ctx.strokeStyle = tone; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = tone; ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(x2-12*Math.cos(ang-.45), y2-12*Math.sin(ang-.45)); ctx.lineTo(x2-12*Math.cos(ang+.45), y2-12*Math.sin(ang+.45)); ctx.fill();
+      tag(ctx, a.text, (x1+x2)/2, (y1+y2)/2 - 12, tone, w); }
+    ctx.globalAlpha = 1;
+  });
+  ctx.restore();
+  const hp = l => { const tr = c.byLabel[l]; if (!tr) return ''; if (tr.death!=null && t >= tr.death) return `<b style="color:${COL[l]}">${l}</b> dead`;
+    const s = stateAt(tr, t); if (!s) return ''; return `<b style="color:${COL[l]}">${l}</b> ${s.dbno ? '<span style="color:#ff7b7f">knocked</span>' : Math.round(s.hp)+' HP'}`; };
+  const Zh = zoneAt(c, t);
+  $('hud').innerHTML = `${c.map} · ${mmss(c.g0+t)} &nbsp; ${hp('D282')} &nbsp; ${hp('S821')}` + (Zh ? ` &nbsp;<span style="color:var(--muted)">${Zh.teams} teams</span>` : '');
+  const head = $('scrub').querySelector('.head'); if (head) head.style.left = (t/c.dur*100)+'%';
+}
+
+/* ---------- hero: the night's key fight, faint, on loop ---------- */
+let HERO_KEY = null, HERO_IMG = null, HERO_START = null;
+function heroLoop(key) {
+  HERO_KEY = FILM[key] ? key : null; HERO_START = null;
+  if (HERO_KEY) { HERO_IMG = new Image(); HERO_IMG.src = `map-images/film/${key}.jpg`; }
+}
+function heroFrame(ts) {
+  const cv = $('heroCanvas');
+  if (cv.getBoundingClientRect().bottom < 0) { setTimeout(() => requestAnimationFrame(heroFrame), 400); return; }
+  const {ctx, w, h} = fitCanvas(cv);
+  ctx.fillStyle = '#0e0d0a'; ctx.fillRect(0,0,w,h);
+  const c = HERO_KEY && FILM[HERO_KEY];
+  if (c) {
+    if (HERO_START === null) HERO_START = ts;
+    const size = Math.max(w, h)*1.1, ox = (w-size)/2, oy = (h-size)/2, k = size/c.size_m;
+    if (HERO_IMG.complete && HERO_IMG.naturalWidth) { ctx.globalAlpha = .4; ctx.drawImage(HERO_IMG, ox, oy, size, size); ctx.globalAlpha = 1; }
+    const t = REDUCED ? c.dur : ((ts-HERO_START)/1000*10) % (c.dur+20);
+    c.tracks.forEach(tr => {
+      const pts = tr.pts.filter(p => p[0] <= t && p[0] >= t-60); if (pts.length < 2) return;
+      ctx.strokeStyle = alpha(tr.col, tr.us ? .8 : .45); ctx.lineWidth = tr.us ? 2.5 : 1.5;
+      ctx.beginPath(); pts.forEach((p,i) => i ? ctx.lineTo(ox+p[1]*k, oy+p[2]*k) : ctx.moveTo(ox+p[1]*k, oy+p[2]*k)); ctx.stroke();
+      const s = stateAt(tr, t); if (s && !(tr.death!=null && t>tr.death)) { ctx.fillStyle = tr.col; ctx.beginPath(); ctx.arc(ox+s.x*k, oy+s.y*k, tr.us?6:4, 0, 7); ctx.fill(); }
+    });
+    c.events.forEach(e => { if (e.k==='hit' && e.t <= t && t-e.t < 1 && e.ap && e.vp) { const ours = e.a==='D282'||e.a==='S821';
+      ctx.strokeStyle = alpha(ours ? COL[e.a] : COL.enemy, 1-(t-e.t)); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(ox+e.ap[0]*k, oy+e.ap[1]*k); ctx.lineTo(ox+e.vp[0]*k, oy+e.vp[1]*k); ctx.stroke(); } });
+  }
+  if (!REDUCED) requestAnimationFrame(heroFrame); else setTimeout(() => requestAnimationFrame(heroFrame), 1000);
+}
+
+/* ---------- reveal on scroll ---------- */
+let IO = null;
+function observeReveals() {
+  const els = document.querySelectorAll('.reveal');
+  if (REDUCED || !('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+  if (!IO) IO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); IO.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'});
+  els.forEach(e => IO.observe(e));
+}
+
+/* ---------- boot ---------- */
+Promise.all([
+  fetch('stats-data/nights.json').then(r => r.json()),
+  fetch('stats-data/filmroom.json').then(r => r.json()).catch(() => ({cases:[]})),
+]).then(([N, F]) => {
+  DATA = N;
+  F.cases.forEach(c => { FILM[c.key] = prepCase(c); });
+  ORDER = Object.keys(N.detail).sort().reverse();   // latest first
+  buildChips();
+  route();
+  requestAnimationFrame(heroFrame);
+  window.addEventListener('resize', () => { clearTimeout(window._rs); window._rs = setTimeout(() => { if (CUR) { renderStrips(hist(CUR)); renderTrend(CUR); } }, 200); });
+}).catch(err => { console.error(err); $('hTitle').textContent = 'Could not load the data'; });
+</script>
+</body>
+</html>
