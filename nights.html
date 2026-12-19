@@ -240,6 +240,40 @@
   .next .item b { font-family:Oswald,sans-serif; font-weight:500; letter-spacing:.5px; font-size:17px; }
   .mk.num { background:rgba(163,199,106,.2); color:var(--win); font-family:Oswald,sans-serif; }
 
+
+  /* match by match */
+  .mbm-tabs { display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; margin:26px 0 12px; padding-bottom:2px; }
+  .mbm-tabs::-webkit-scrollbar { display:none; }
+  .mtab { flex:none; display:flex; flex-direction:column; align-items:center; min-width:54px; padding:6px 8px 5px; border-radius:10px; border:1px solid var(--line);
+    background:var(--panel); color:var(--muted); cursor:pointer; font-family:Oswald,sans-serif; letter-spacing:.5px; line-height:1.1; }
+  .mtab b { font-size:19px; color:var(--text); font-weight:600; }
+  .mtab span { font-size:10px; letter-spacing:1.2px; text-transform:uppercase; margin-top:2px; }
+  .mtab.cur { border-color:var(--accent); background:rgba(244,163,0,.13); }
+  .mtab.cur span { color:var(--accent); }
+  .mtab.w1 b { color:#ffd25a; } .mtab.t3 b { color:var(--accent); }
+  .mbm { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:20px; align-items:start; }
+  .mbm .gfx-box { position:relative; top:0; }
+  .mbm-head .gnum { font-family:Oswald,sans-serif; letter-spacing:3px; font-size:12px; color:var(--muted); text-transform:uppercase; }
+  .mbm-head h3 { font-size:30px; text-transform:uppercase; letter-spacing:1px; line-height:1.1; margin:2px 0 2px; }
+  .mbm-head .gsub { color:var(--muted); font-size:14px; }
+  .mbm-head .quote { font-size:14.5px; color:#d6d0c3; border-left:3px solid var(--line); padding-left:10px; margin:10px 0 0; }
+  .chap { margin-top:14px; background:rgba(27,26,21,.9); border:1px solid var(--line); border-left:4px solid var(--muted); border-radius:14px; padding:14px 18px; min-height:140px; font-size:16px; }
+  .chap .ct { display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:6px; }
+  .chap .ct h4 { font-size:18px; text-transform:uppercase; letter-spacing:1px; }
+  .chap .ct .clock { font-family:Oswald,sans-serif; font-size:12px; letter-spacing:2px; color:var(--muted); white-space:nowrap; }
+  .chap p { margin:0; }
+  .chap.k-land { border-left-color:var(--cyan); } .chap.k-move { border-left-color:#7a8aa0; }
+  .chap.t-good { border-left-color:var(--win); } .chap.t-bad { border-left-color:var(--danger); } .chap.t-mixed { border-left-color:var(--accent); } .chap.t-even { border-left-color:#8a8270; }
+  .chap .lbl2 { font-family:Oswald,sans-serif; font-size:10.5px; letter-spacing:1.5px; text-transform:uppercase; padding:1px 6px; border-radius:4px; margin-left:8px; vertical-align:2px; }
+  .gline { position:relative; height:30px; margin:8px 4px 0; cursor:pointer; touch-action:manipulation; }
+  .gline .seg { position:absolute; top:9px; height:12px; border-radius:3px; opacity:.55; transition:opacity .2s, top .2s, height .2s; }
+  .gline .seg.cur { opacity:1; top:6px; height:18px; box-shadow:0 0 0 2px rgba(236,231,220,.7); }
+  .gline .ph { position:absolute; top:2px; width:2px; height:26px; background:var(--text); border-radius:1px; pointer-events:none; }
+  .gline .gl { position:absolute; top:24px; font-size:10px; color:var(--muted); font-family:Oswald,sans-serif; transform:translateX(-50%); pointer-events:none; }
+  .mbm-acts { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+  .ckey { display:flex; gap:12px; flex-wrap:wrap; font-size:12px; color:var(--muted); margin:6px 4px 0; }
+  .ckey i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; vertical-align:-1px; }
+
   #content { transition:opacity .25s ease; }
   #content.fade { opacity:0; }
   .reveal { opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease; }
@@ -251,7 +285,7 @@
   .method li { margin-bottom:6px; }
 
   @media (max-width:860px) {
-    .verdict-box, .roles, .lessons, .homework, .film { grid-template-columns:minmax(0,1fr); }
+    .verdict-box, .roles, .lessons, .homework, .film, .mbm { grid-template-columns:minmax(0,1fr); }
     .strip { grid-template-columns:minmax(0,1fr) 110px; }
     .strip svg { grid-column:1 / -1; grid-row:2; }
     .gfx-box { position:relative; top:0; }
@@ -344,9 +378,33 @@
     <section class="blk reveal">
       <div class="sec-num">04 · GAME BY GAME</div>
       <h2 class="sec-h">How the night went</h2>
-      <p class="sec-lede">Click a game to open it in Match Analysis. The small squares are the fights in that game, in order.</p>
+      <p class="sec-lede">Every game of the night at a glance. Tap one to walk through it below, chapter by chapter.</p>
       <div class="games" id="games"></div>
       <div class="fkey"><span><i style="background:var(--win)"></i>Won</span><span><i style="background:var(--accent)"></i>Traded</span><span><i style="background:var(--danger)"></i>Lost</span></div>
+
+      <div id="s-mbm">
+        <h3 class="osw" style="margin-top:44px;font-size:22px;letter-spacing:2px">Match by match</h3>
+        <p class="sec-lede" style="margin:6px 0 0">Where you landed, where you went, who you fought and how it ended. Short games are one card; long ones have a few. Use the arrows, the timeline or swipe the card.</p>
+        <div class="mbm-tabs" id="mtabs"></div>
+        <div class="mbm">
+          <div class="gfx-box">
+            <div class="gfx-top"><div class="gfx-title" id="mhud"></div><button class="btn" id="mReplay" title="Replay this chapter">&#8635;</button></div>
+            <div class="gfx-body"><canvas id="mCanvas"></canvas></div>
+            <div class="gline" id="gline"></div>
+            <div class="ckey"><span><i style="background:var(--cyan)"></i>Drop</span><span><i style="background:#7a8aa0"></i>Moving</span><span><i style="background:var(--win)"></i>Fight won</span><span><i style="background:var(--accent)"></i>Traded</span><span><i style="background:var(--danger)"></i>Lost</span></div>
+          </div>
+          <div class="story">
+            <div class="mbm-head" id="mhead"></div>
+            <div id="mchap"></div>
+            <div class="stepnav">
+              <button class="arrow" id="mPrev" aria-label="Previous chapter">&#8592;</button>
+              <div class="dots" id="mdots"></div>
+              <button class="arrow" id="mNext" aria-label="Next chapter">&#8594;</button>
+            </div>
+            <div class="mbm-acts" id="macts"></div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="blk reveal">
@@ -415,6 +473,7 @@
     <li><b>A night</b> is one evening session, Norwegian time; a game after midnight counts for the evening before. Only games where both of you played (no solo games).</li>
     <li><b>Night score</b> = points per game: 10 for a win, 6 for 2nd, 5 for 3rd, 4 for 4th, 3 for 5th, 2 for 6th, 1 for 7th–8th, plus 1 per kill. The grade is the night's rank among all nights.</li>
     <li><b>Fights</b> are the engagements from the Engagement Report, early game included; a trade means both sides lost a player. Kills never include bots.</li>
+    <li><b>Match by match</b> is written automatically from the telemetry: a fight is any exchange of damage with another team (40 seconds of quiet, or 75, ends it), a rotation is 500 m or more between fights (300 m on the small maps). Link to one game with <code>#date/g4</code>.</li>
     <li>The numbers update with every refresh. The verdicts, best plays and walkthroughs are written by hand from the fights read one by one.</li>
   </ul>
 </footer>
@@ -696,7 +755,7 @@ const CASES = {
 /* ======================================================================
    data + routing
    ====================================================================== */
-let DATA = null, FILM = {}, CUR = null, ORDER = [];
+let DATA = null, FILM = {}, CUR = null, ORDER = [], STORY = {};
 const GRADES = [[.1,'A+','#ffd25a','Legendary'],[.25,'A','#a3c76a','Great'],[.4,'B+','#8cc27a','Good'],[.6,'B','#c6c84a','Solid'],[.75,'C','#f4a300','Average'],[.9,'D','#f27a3a','Rough'],[1.01,'E','#e5484d','Off night']];
 const gradeOf = h => { const f = h.rank.score / DATA.n_full; return GRADES.find(g => f <= g[0]); };
 
@@ -707,19 +766,25 @@ function buildChips() {
     return `<a class="chip" data-n="${n}" href="#${n}"><span class="g" style="background:${g[2]}">${g[1]}</span>${fmtDate(n,{weekday:'short', day:'numeric', month:'short'})}${i===0?' <span class="new">Latest</span>':''}</a>`; }).join('');
 }
 
+function deepLink() {   // #YYYY-MM-DD/g4 or #YYYY-MM-DD/g4/c2 opens one game of the walkthrough
+  const m = location.hash.match(/\/g(\d+)(?:\/c(\d+))?/);
+  if (!m || !STORY[CUR]) return;
+  openGame(+m[1], true); if (m[2]) goChap(+m[2] - 1, true);
+  setTimeout(() => window.scrollTo({top: $('s-mbm').getBoundingClientRect().top + window.scrollY - 64, behavior:'instant'}), 80);
+}
 function route() {
-  const want = location.hash.slice(1);
+  const want = location.hash.slice(1).split('/')[0];
   const n = ORDER.includes(want) ? want : ORDER[0];
-  if (n === CUR) return;
+  if (n === CUR) { deepLink(); return; }
   const first = CUR === null;
   CUR = n;
   document.querySelectorAll('.chip').forEach(c => c.classList.toggle('cur', c.dataset.n === n));
   const cur = document.querySelector('.chip.cur'); if (cur) cur.scrollIntoView({block:'nearest', inline:'center'});
   $('prevN').disabled = ORDER.indexOf(n) === ORDER.length-1;
   $('nextN').disabled = ORDER.indexOf(n) === 0;
-  if (first || REDUCED) { render(n); return; }
+  if (first || REDUCED) { render(n); deepLink(); return; }
   $('content').classList.add('fade');
-  setTimeout(() => { render(n); window.scrollTo({top:0, behavior:'instant'}); $('content').classList.remove('fade'); }, 230);
+  setTimeout(() => { render(n); window.scrollTo({top:0, behavior:'instant'}); $('content').classList.remove('fade'); deepLink(); }, 230);
 }
 function step(dir) { const i = ORDER.indexOf(CUR) + dir; if (i >= 0 && i < ORDER.length) location.hash = ORDER[i]; }
 $('prevN').onclick = () => step(1); $('nextN').onclick = () => step(-1);
@@ -778,6 +843,7 @@ function render(n) {
     `<div class="item"><span class="mk num">${i+1}</span><div>${t}</div></div>`).join('');
 
   setupFilm(T.films || []);
+  setupMbm(n);
   heroLoop(T.hero);
   observeReveals();
 }
@@ -877,12 +943,15 @@ function renderTrend(n) {
 function renderGames(D, T) {
   $('games').innerHTML = D.games.map(g => {
     const k = g.kills.D282 + g.kills.S821, col = g.place===1 ? '#ffd25a' : g.place<=3 ? 'var(--accent)' : g.place<=10 ? '#8a7a55' : 'var(--line)';
-    return `<a class="game ${g.place===1?'w1':''}" href="match.html?id=${g.id}"><span class="bar" style="background:${col}"></span>
+    return `<a class="game ${g.place===1?'w1':''}" data-g="${g.n}" href="match.html?id=${g.id}"><span class="bar" style="background:${col}"></span>
       <div class="top"><div class="pl">${g.place===1?'🏆 ':''}${g.place}<small>${ord(g.place).slice(-2)}</small></div><div class="mp">Game ${g.n} · ${g.time}<br>${g.map}</div></div>
       <div class="ln"><span><b>${k}</b> kills</span><span><b style="color:var(--accent)">${g.dmg.D282}</b> / <b style="color:var(--s821)">${g.dmg.S821}</b> dmg</span><span>over at <b>${mmss(g.over)}</b></span></div>
       <p>${(T.games||{})[g.n] || ''}</p>
       <div class="fts">${g.fights.map(f => `<i style="background:${OUT[f.o]||'#555'}" title="${mmss(f.t)} · ${f.o} · ${f.arch}"></i>`).join('')}</div></a>`;
   }).join('');
+  document.querySelectorAll('.game[data-g]').forEach(a => a.onclick = e => {
+    if (!STORY || !STORY[CUR] || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+    e.preventDefault(); openGame(+a.dataset.g); $('s-mbm').scrollIntoView({behavior: REDUCED?'auto':'smooth'}); });
 }
 
 /* ---------- roles ---------- */
@@ -1186,6 +1255,222 @@ function drawFilm(stepOverride) {
   const head = $('scrub').querySelector('.head'); if (head) head.style.left = (t/c.dur*100)+'%';
 }
 
+/* ======================================================================
+   match by match: every game cut into chapters (nights_story.py)
+   ====================================================================== */
+const MB = {night:null, g:null, i:0, t:0, view:null, raf:null, img:null};
+const CH_COL = {land:'#38c6d9', move:'#7a8aa0', good:'#a3c76a', bad:'#e5484d', mixed:'#f4a300', even:'#8a8270'};
+const chCol = c => c.k === 'fight' || c.k === 'end' ? CH_COL[c.tone || 'even'] : CH_COL[c.k];
+
+function setupMbm(n) {
+  const G = (STORY || {})[n];
+  $('s-mbm').style.display = G && G.length ? '' : 'none';
+  if (!G || !G.length) return;
+  MB.night = n;
+  $('mtabs').innerHTML = G.map(g => `<button class="mtab ${g.place===1?'w1':g.place<=3?'t3':''}" data-g="${g.n}" title="Game ${g.n} · ${g.map}"><b>${g.place===1?'🏆':ord(g.place)}</b><span>G${g.n} · ${g.map.slice(0,4)}</span></button>`).join('');
+  document.querySelectorAll('.mtab').forEach(b => b.onclick = () => openGame(+b.dataset.g));
+  openGame(G[0].n, true);
+}
+function openGame(n, quiet) {
+  const g = STORY[MB.night].find(x => x.n === n); if (!g) return;
+  stopMb(); MB.g = g; MB.i = 0; MB.view = null; MB.t = g.chapters[0].t0;
+  document.querySelectorAll('.mtab').forEach(b => b.classList.toggle('cur', +b.dataset.g === n));
+  const cur = document.querySelector('.mtab.cur'); if (cur && !quiet) cur.scrollIntoView({block:'nearest', inline:'center'});
+  const D = DATA.detail[MB.night].games.find(x => x.n === n) || {}, T = NIGHTS[MB.night] || {};
+  const k = g.chapters.length;
+  $('mhead').innerHTML = `<div class="gnum">Game ${n} of ${STORY[MB.night].length} · ${g.map}${D.time ? ' · ' + D.time : ''}</div>
+    <h3>${g.place===1?'🏆 ':''}${g.head}</h3><div class="gsub">${ord(g.place)} place · ${g.sub} · ${k === 1 ? 'one card' : k + ' chapters'}</div>
+    ${(T.games||{})[n] ? `<p class="quote">${T.games[n]}</p>` : ''}`;
+  MB.img = new Image(); MB.img.src = `map-images/nights/${g.key}.jpg`; MB.img.onload = () => drawMb();
+  const end = g.chapters[g.chapters.length-1].t1, L = v => (v - g.land + 30) / (end - g.land + 30) * 100;
+  let h = g.chapters.map((c, i) => `<div class="seg" data-i="${i}" style="left:${Math.max(0,L(c.t0))}%;width:${Math.max(1.2, L(c.t1)-Math.max(0,L(c.t0)))}%;background:${chCol(c)}" title="${c.title}"></div>`).join('');
+  const step = end - g.land > 1200 ? 300 : end - g.land > 500 ? 120 : 60;
+  for (let s = Math.ceil(g.land/step)*step; s < end; s += step) h += `<div class="gl" style="left:${L(s)}%">${mmss(s)}</div>`;
+  $('gline').innerHTML = h + '<div class="ph"></div>';
+  $('gline').querySelectorAll('.seg').forEach(s => s.onclick = () => goChap(+s.dataset.i));
+  $('mdots').innerHTML = g.chapters.map((c, i) => `<button data-i="${i}" title="${c.title}" style="border-color:${chCol(c)}">${c.k==='land'?'✈':c.end?(g.place===1?'🏆':'✕'):i+1}</button>`).join('');
+  $('mdots').querySelectorAll('button').forEach(b => b.onclick = () => goChap(+b.dataset.i));
+  $('macts').innerHTML = `<a class="btn pri" href="match.html?id=${g.id}">▶ Full replay</a>` +
+    ((T.films||[]).filter(c => FILM[c] && (FILM[c].match_id||FILM[c].match||'').startsWith(g.key)).map(c => `<button class="btn" data-film2="${c}">Film session: ${CASES[c].title}</button>`).join('')) +
+    (n < STORY[MB.night].length ? `<button class="btn" id="mNextG">Next game →</button>` : '');
+  document.querySelectorAll('[data-film2]').forEach(b => b.onclick = () => { loadCase(b.dataset.film2); $('s-film').scrollIntoView({behavior: REDUCED?'auto':'smooth'}); });
+  const ng = $('mNextG'); if (ng) ng.onclick = () => openGame(n+1);
+  if (!quiet) history.replaceState(null, '', `#${MB.night}/g${n}`);
+  goChap(0, quiet);
+}
+function goChap(i, quiet) {
+  const g = MB.g; MB.i = Math.max(0, Math.min(g.chapters.length-1, i));
+  const c = g.chapters[MB.i];
+  $('mdots').querySelectorAll('button').forEach((b, j) => { b.classList.toggle('cur', j === MB.i); b.classList.toggle('done', j < MB.i); });
+  $('gline').querySelectorAll('.seg').forEach((b, j) => b.classList.toggle('cur', j === MB.i));
+  $('mPrev').disabled = MB.i === 0;
+  $('mNext').disabled = MB.i === g.chapters.length-1 && !STORY[MB.night].find(x => x.n === g.n+1);
+  const tone = c.k === 'fight' || c.k === 'end' ? 't-' + (c.tone||'even') : 'k-' + c.k;
+  const lab = c.label && c.k === 'fight' ? `<span class="lbl2 t ${c.tone==='even'?'':c.tone}" style="${c.tone==='even'?'color:var(--muted);border:1px solid var(--line)':''}">${c.label}</span>` : '';
+  $('mchap').innerHTML = `<div class="chap ${tone}"><div class="ct"><h4>${c.title}${lab}</h4><span class="clock">${mmss(c.t0)} – ${mmss(c.t1)}</span></div><p>${c.text}</p></div>`;
+  playChap(c, quiet);
+}
+$('mPrev').onclick = () => goChap(MB.i-1);
+$('mNext').onclick = () => { if (MB.i < MB.g.chapters.length-1) goChap(MB.i+1); else openGame(MB.g.n+1); };
+$('mReplay').onclick = () => playChap(MB.g.chapters[MB.i]);
+(() => { let x0 = null, y0 = null;
+  const el = $('mchap');
+  el.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive:true});
+  el.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)*1.5) (dx < 0 ? $('mNext') : $('mPrev')).click(); });
+})();
+window.addEventListener('resize', () => { if (MB.g) drawMb(); });
+
+function stopMb() { if (MB.raf) cancelAnimationFrame(MB.raf); MB.raf = null; }
+function mbState(p, t) {   // our player at time t
+  const tr = MB.g.tracks[p]; if (!tr || !tr.length) return null;
+  if (t <= tr[0][0]) return {x:tr[0][1], y:tr[0][2], veh:tr[0][3], dbno:tr[0][4], hp:tr[0][5]};
+  let lo = 0, hi = tr.length-1;
+  if (t >= tr[hi][0]) return {x:tr[hi][1], y:tr[hi][2], veh:tr[hi][3], dbno:tr[hi][4], hp:tr[hi][5], over:true};
+  while (hi-lo > 1) { const m = (lo+hi)>>1; if (tr[m][0] <= t) lo = m; else hi = m; }
+  const A = tr[lo], B = tr[hi], f = (t-A[0])/((B[0]-A[0])||1);
+  return {x:A[1]+(B[1]-A[1])*f, y:A[2]+(B[2]-A[2])*f, veh:A[3], dbno:A[4], hp:A[5]};
+}
+function mbEnemy(k, t) {
+  const tr = MB.g.etracks[k]; if (!tr) return null;
+  let best = null, bd = 1e9;
+  for (let i = 0; i < tr.length; i++) { const d = Math.abs(tr[i][0]-t); if (d < bd) { bd = d; best = i; } }
+  if (bd > 14) return null;
+  const A = tr[best], B = tr[best + (tr[best][0] <= t ? 1 : -1)];
+  if (!B || B[0] === A[0]) return {x:A[1], y:A[2]};
+  const f = Math.max(0, Math.min(1, (t-A[0])/(B[0]-A[0])));
+  return {x:A[1]+(B[1]-A[1])*f, y:A[2]+(B[2]-A[2])*f};
+}
+function mbZone(t) {
+  const Z = MB.g.zone; let A = Z[0], B = Z[0];
+  for (let i = 0; i < Z.length; i++) { if (Z[i][0] <= t) { A = Z[i]; B = Z[i+1] || Z[i]; } }
+  const f = B[0] > A[0] ? Math.max(0, Math.min(1, (t-A[0])/(B[0]-A[0]))) : 0, L = (u, v) => u + (v-u)*f;
+  return {bx:L(A[1],B[1]), by:L(A[2],B[2]), br:L(A[3],B[3]), wx:A[4], wy:A[5], wr:A[6]};
+}
+function mbView(c) {
+  const g = MB.g, xs = [], ys = [];
+  ['D282','S821'].forEach(p => (g.tracks[p]||[]).forEach(r => { if (r[0] >= c.t0 && r[0] <= c.t1) { xs.push(r[1]); ys.push(r[2]); } }));
+  g.events.forEach(e => { if (e[0] >= c.t0 && e[0] <= c.t1) [e[4], e[5]].forEach(p => { if (p) { xs.push(p[0]); ys.push(p[1]); } }); });
+  if (!xs.length) ['D282','S821'].forEach(p => { const s = mbState(p, c.t0); if (s) { xs.push(s.x); ys.push(s.y); } });
+  if (!xs.length) return {cx:g.size_m/2, cy:g.size_m/2, half:g.size_m/2};
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const minH = c.k === 'fight' ? 70 : c.k === 'land' ? 160 : 120;
+  const half = Math.max(minH, Math.min(g.size_m/2, Math.max(x1-x0, y1-y0)/2*1.25 + 30));
+  return {cx:(x0+x1)/2, cy:(y0+y1)/2, half};
+}
+function playChap(c, quiet) {
+  stopMb();
+  const v0 = MB.view || mbView(c), v1 = mbView(c);
+  if (REDUCED || quiet) { MB.view = v1; MB.t = c.t1; drawMb(); return; }
+  const len = c.t1 - c.t0, rate = Math.max(4, len/7), ms = len/rate*1000 + 600;
+  const t0 = performance.now();
+  const tick = now => {
+    const z = Math.min(1, (now-t0)/700), e = 1-Math.pow(1-z,3), f = Math.min(1, Math.max(0, (now-t0-300)/(ms-300)));
+    MB.view = {cx:v0.cx+(v1.cx-v0.cx)*e, cy:v0.cy+(v1.cy-v0.cy)*e, half:v0.half+(v1.half-v0.half)*e};
+    MB.t = c.t0 + len*f; drawMb();
+    MB.raf = (now-t0) < ms ? requestAnimationFrame(tick) : null; };
+  MB.raf = requestAnimationFrame(tick);
+}
+function drawMb() {
+  const g = MB.g, t = MB.t, c = g.chapters[MB.i]; if (!g) return;
+  if (!MB.view) MB.view = mbView(c);
+  const V = MB.view, {ctx, w, h} = fitCanvas($('mCanvas'));
+  const size = Math.min(w, h), ox = (w-size)/2, oy = (h-size)/2, k = size/(2*V.half);
+  const X = x => ox + (x - (V.cx - V.half))*k, Y = y => oy + (y - (V.cy - V.half))*k;
+  ctx.clearRect(0,0,w,h);
+  ctx.save(); ctx.beginPath(); ctx.roundRect ? ctx.roundRect(ox,oy,size,size,10) : ctx.rect(ox,oy,size,size); ctx.clip();
+  const img = MB.img;
+  if (img && img.complete && img.naturalWidth) { const q = img.naturalWidth / g.size_m;
+    ctx.drawImage(img, (V.cx-V.half)*q, (V.cy-V.half)*q, 2*V.half*q, 2*V.half*q, ox, oy, size, size); }
+  else { ctx.fillStyle = '#1b1a15'; ctx.fillRect(ox,oy,size,size); }
+  ctx.fillStyle = 'rgba(14,13,10,.3)'; ctx.fillRect(ox,oy,size,size);
+  // zone
+  const Z = mbZone(t);
+  if (Z.br > 0) {
+    ctx.beginPath(); ctx.rect(ox,oy,size,size); ctx.arc(X(Z.bx), Y(Z.by), Z.br*k, 0, Math.PI*2);
+    ctx.fillStyle = 'rgba(40,90,220,.22)'; ctx.fill('evenodd');
+    ctx.beginPath(); ctx.arc(X(Z.bx), Y(Z.by), Z.br*k, 0, Math.PI*2); ctx.strokeStyle = 'rgba(91,140,255,.95)'; ctx.lineWidth = 2.5; ctx.stroke();
+  }
+  if (Z.wr > 0) { ctx.beginPath(); ctx.arc(X(Z.wx), Y(Z.wy), Z.wr*k, 0, Math.PI*2); ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 1.8; ctx.stroke(); }
+  // scale bar
+  const nice = [10,20,25,50,100,200,250,500,1000,2000].find(v => v*k > size*0.14) || 2000;
+  ctx.fillStyle = 'rgba(14,13,10,.7)'; ctx.fillRect(ox+size-nice*k-24, oy+size-30, nice*k+16, 22);
+  ctx.strokeStyle = COL.ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ox+size-nice*k-16, oy+size-14); ctx.lineTo(ox+size-16, oy+size-14); ctx.stroke();
+  ctx.fillStyle = COL.ink; ctx.font = '11px system-ui'; ctx.textAlign = 'center'; ctx.fillText(nice >= 1000 ? `${nice/1000} km` : `${nice} m`, ox+size-16-nice*k/2, oy+size-18);
+  // paths: the whole game faint, what has happened bright
+  ['D282','S821'].forEach(p => {
+    const tr = (g.tracks[p]||[]).filter(r => r[3] !== 2 || r[0] >= g.land - 30); if (tr.length < 2) return;
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.setLineDash([3,5]); ctx.strokeStyle = alpha(COL[p], .28); ctx.lineWidth = 1.5;
+    ctx.beginPath(); tr.forEach((r,i) => i ? ctx.lineTo(X(r[1]),Y(r[2])) : ctx.moveTo(X(r[1]),Y(r[2]))); ctx.stroke(); ctx.setLineDash([]);
+    const done = tr.filter(r => r[0] <= t);
+    if (done.length) { const s = mbState(p, t);
+      ctx.strokeStyle = alpha(COL[p], .85); ctx.lineWidth = 2.4;
+      ctx.beginPath(); done.forEach((r,i) => i ? ctx.lineTo(X(r[1]),Y(r[2])) : ctx.moveTo(X(r[1]),Y(r[2]))); if (s) ctx.lineTo(X(s.x),Y(s.y)); ctx.stroke(); }
+  });
+  // landing spots
+  ['D282','S821'].forEach(p => { const r = (g.tracks[p]||[]).find(r => r[3] !== 2); if (!r) return;
+    ctx.fillStyle = 'rgba(14,13,10,.8)'; ctx.beginPath(); ctx.arc(X(r[1]),Y(r[2]),8,0,7); ctx.fill();
+    ctx.strokeStyle = COL[p]; ctx.lineWidth = 1.5; ctx.stroke(); ctx.fillStyle = COL[p]; ctx.font = '10px system-ui'; ctx.textAlign = 'center'; ctx.fillText('✈', X(r[1]), Y(r[2])+3.5); });
+  // earlier fights: numbered rings
+  g.chapters.forEach((cc, i) => { if (cc.k !== 'fight' || cc.t0 > t || i === MB.i) return;
+    const pts = g.events.filter(e => e[0] >= cc.t0 && e[0] <= cc.t1 && (e[2]==='D282'||e[2]==='S821'||e[3]==='D282'||e[3]==='S821'))
+      .map(e => (e[2]==='D282'||e[2]==='S821') ? e[4] : e[5]).filter(Boolean);
+    if (!pts.length) return; const mx = pts.reduce((s,p) => s+p[0], 0)/pts.length, my = pts.reduce((s,p) => s+p[1], 0)/pts.length;
+    ctx.strokeStyle = chCol(cc); ctx.lineWidth = 2; ctx.fillStyle = 'rgba(14,13,10,.75)'; ctx.beginPath(); ctx.arc(X(mx),Y(my),10,0,7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = chCol(cc); ctx.font = '600 11px Oswald,system-ui'; ctx.textAlign = 'center'; ctx.fillText('⚔', X(mx), Y(my)+4); });
+  // enemies in this chapter
+  if (c.k === 'fight') Object.keys(g.etracks).forEach(lb => {
+    const s = mbEnemy(lb, t); if (!s) return; const dead = g.edeath[lb] != null && t >= g.edeath[lb];
+    const x = X(s.x), y = Y(s.y);
+    if (dead) { ctx.strokeStyle = 'rgba(229,72,77,.7)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x-4,y-4); ctx.lineTo(x+4,y+4); ctx.moveTo(x+4,y-4); ctx.lineTo(x-4,y+4); ctx.stroke(); return; }
+    ctx.fillStyle = COL.enemy; ctx.beginPath(); ctx.arc(x,y,5,0,7); ctx.fill();
+    ctx.font = '500 10.5px Oswald,system-ui'; ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(14,13,10,.75)'; const lw = ctx.measureText(lb).width+8; ctx.fillRect(x-lw/2, y-21, lw, 13);
+    ctx.fillStyle = '#ff9a9d'; ctx.fillText(lb, x, y-11); });
+  // shots
+  g.events.forEach(e => {
+    if (e[1] !== 'hit' || e[0] > t || t - e[0] > 1.6 || !e[4] || !e[5]) return;
+    const f = 1 - (t-e[0])/1.6, ours = e[2]==='D282'||e[2]==='S821', col = ours ? COL[e[2]] : COL.enemy;
+    ctx.strokeStyle = alpha(col, .9*f); ctx.lineWidth = e[7] ? 3 : 1.6;
+    ctx.beginPath(); ctx.moveTo(X(e[4][0]),Y(e[4][1])); ctx.lineTo(X(e[5][0]),Y(e[5][1])); ctx.stroke();
+    if (e[6] >= 20) { ctx.font = `600 ${e[7]?13:11}px Oswald,system-ui`; ctx.textAlign = 'center'; ctx.fillStyle = alpha(col, f); ctx.fillText(`${e[6]}${e[7]?' HS':''}`, X(e[5][0]), Y(e[5][1]) - 10 - (1-f)*10); }
+  });
+  g.events.forEach(e => {
+    if (!['knock','kill','revive','chip'].includes(e[1]) || e[0] > t || t - e[0] > 3) return;
+    const p = e[5] || e[4] || (e[3] && mbState(e[3], e[0]) && [mbState(e[3], e[0]).x, mbState(e[3], e[0]).y]); if (!p) return;
+    const f = (t-e[0])/3, onUs = e[3]==='D282'||e[3]==='S821', col = e[1]==='revive'||e[1]==='chip' ? COL.good : onUs ? COL.enemy : '#ffffff';
+    ctx.strokeStyle = alpha(col, 1-f); ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(X(p[0]),Y(p[1]), 8+f*24, 0, 7); ctx.stroke();
+    ctx.font = '700 12px Oswald,system-ui'; ctx.textAlign = 'center'; ctx.fillStyle = alpha(col, 1-f*.7);
+    ctx.fillText(e[1]==='knock'?'KNOCK':e[1]==='kill'?'KILL':e[1]==='chip'?'BLUE CHIP':'REVIVE', X(p[0]), Y(p[1]) + 26 + f*6);
+  });
+  // us
+  const S = {}; ['D282','S821'].forEach(p => { S[p] = mbState(p, t); });
+  const dead = p => { const d = (g.death[p]||[]).filter(x => x <= t).pop(); return d != null && !g.events.some(e => e[1]==='chip' && e[3]===p && e[0] > d && e[0] <= t); };
+  if (S.D282 && S.S821 && !dead('D282') && !dead('S821') && S.D282.veh !== 2 && S.S821.veh !== 2) {
+    const dd = Math.hypot(S.D282.x-S.S821.x, S.D282.y-S.S821.y);
+    if (dd > 12) { ctx.setLineDash([5,5]); ctx.strokeStyle = dd > 100 ? 'rgba(229,72,77,.8)' : dd > 50 ? 'rgba(244,163,0,.75)' : 'rgba(236,231,220,.6)'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(X(S.D282.x),Y(S.D282.y)); ctx.lineTo(X(S.S821.x),Y(S.S821.y)); ctx.stroke(); ctx.setLineDash([]);
+      const mx = (X(S.D282.x)+X(S.S821.x))/2, my = (Y(S.D282.y)+Y(S.S821.y))/2, txt = `${Math.round(dd)} m`;
+      ctx.font = '600 11px Oswald,system-ui'; const tw = ctx.measureText(txt).width+10; ctx.fillStyle = 'rgba(14,13,10,.85)'; ctx.fillRect(mx-tw/2, my-8, tw, 16);
+      ctx.fillStyle = dd > 100 ? '#ff7b7f' : dd > 50 ? COL.D282 : COL.ink; ctx.textAlign = 'center'; ctx.fillText(txt, mx, my+4); }
+  }
+  ['S821','D282'].forEach(p => { const s = S[p]; if (!s) return; const x = X(s.x), y = Y(s.y);
+    if (dead(p)) { ctx.strokeStyle = 'rgba(160,150,130,.9)'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(x-5,y-5); ctx.lineTo(x+5,y+5); ctx.moveTo(x+5,y-5); ctx.lineTo(x-5,y+5); ctx.stroke();
+      ctx.fillStyle = 'rgba(160,150,130,.95)'; ctx.font = '600 11px Oswald,system-ui'; ctx.textAlign = 'center'; ctx.fillText(p, x, y-10); return; }
+    const gr = ctx.createRadialGradient(x,y,0,x,y,22); gr.addColorStop(0, alpha(COL[p],.45)); gr.addColorStop(1, alpha(COL[p],0)); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(x,y,22,0,7); ctx.fill();
+    if (s.dbno) { ctx.strokeStyle = COL[p]; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(x,y,7,0,7); ctx.stroke(); }
+    else if (s.veh) { ctx.fillStyle = COL[p]; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x-7,y-7,14,14,2) : ctx.rect(x-7,y-7,14,14); ctx.fill(); ctx.stroke(); }
+    else { ctx.fillStyle = COL[p]; ctx.beginPath(); ctx.arc(x,y,7,0,7); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke(); }
+    ctx.font = '600 12px Oswald,system-ui'; ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(14,13,10,.75)'; const lw = ctx.measureText(p).width+8; ctx.fillRect(x-lw/2, y-24, lw, 14);
+    ctx.fillStyle = COL[p]; ctx.fillText(p, x, y-13); });
+  if (g.place === 1 && c.end && t >= c.t1 - 4) { ctx.font = '700 30px Oswald,system-ui'; ctx.textAlign = 'center'; ctx.fillStyle = '#ffd25a'; ctx.fillText('WINNER WINNER', ox+size/2, oy+46); }
+  ctx.restore();
+  const hp = p => dead(p) ? `<b style="color:${COL[p]}">${p}</b> dead` : S[p] ? `<b style="color:${COL[p]}">${p}</b> ${S[p].veh===2?'in the air':S[p].dbno?'<span style="color:#ff7b7f">knocked</span>':S[p].veh?'in a vehicle':Math.round(S[p].hp)+' HP'}` : '';
+  $('mhud').innerHTML = `${g.map} · ${mmss(t)} &nbsp; ${hp('D282')} &nbsp; ${hp('S821')}`;
+  const end = g.chapters[g.chapters.length-1].t1, ph = $('gline').querySelector('.ph');
+  if (ph) ph.style.left = ((t - g.land + 30) / (end - g.land + 30) * 100) + '%';
+}
+
 /* ---------- hero: the night's key fight, faint, on loop ---------- */
 let HERO_KEY = null, HERO_IMG = null, HERO_START = null;
 function heroLoop(key) {
@@ -1228,8 +1513,9 @@ function observeReveals() {
 Promise.all([
   fetch('stats-data/nights.json').then(r => r.json()),
   fetch('stats-data/filmroom.json').then(r => r.json()).catch(() => ({cases:[]})),
-]).then(([N, F]) => {
-  DATA = N;
+  fetch('stats-data/nights_games.json').then(r => r.json()).catch(() => ({})),
+]).then(([N, F, S]) => {
+  DATA = N; STORY = S;
   F.cases.forEach(c => { FILM[c.key] = prepCase(c); });
   ORDER = Object.keys(N.detail).sort().reverse();   // latest first
   buildChips();
