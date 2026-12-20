@@ -4,8 +4,8 @@
       {
         "item": "Painkiller",
         "category": "Boost",
-        "total": 299,
-        "per_match": 0.65
+        "total": 303,
+        "per_match": 0.66
       },
       {
         "item": "Energy Drink",
@@ -22,13 +22,13 @@
       {
         "item": "Bandage",
         "category": "Heal",
-        "total": 303,
-        "per_match": 0.66
+        "total": 309,
+        "per_match": 0.67
       },
       {
         "item": "First Aid Kit",
         "category": "Heal",
-        "total": 243,
+        "total": 246,
         "per_match": 0.53
       },
       {
@@ -40,24 +40,24 @@
     ],
     "throwables": [
       {
-        "item": "Grenade",
-        "total": 169,
+        "item": "Smoke Grenade",
+        "total": 172,
         "per_match": 0.37
       },
       {
-        "item": "Smoke Grenade",
-        "total": 168,
+        "item": "Grenade",
+        "total": 170,
         "per_match": 0.37
       },
       {
         "item": "Rock",
         "total": 158,
-        "per_match": 0.35
+        "per_match": 0.34
       },
       {
         "item": "Snowball",
         "total": 113,
-        "per_match": 0.25
+        "per_match": 0.24
       },
       {
         "item": "Sticky Grenade",
@@ -76,32 +76,32 @@
       {
         "item": "Painkiller",
         "category": "Boost",
-        "total": 357,
-        "per_match": 0.84
+        "total": 358,
+        "per_match": 0.83
       },
       {
         "item": "Energy Drink",
         "category": "Boost",
-        "total": 256,
+        "total": 257,
         "per_match": 0.6
       },
       {
         "item": "Adrenaline Syringe",
         "category": "Boost",
-        "total": 52,
-        "per_match": 0.12
+        "total": 54,
+        "per_match": 0.13
       },
       {
         "item": "First Aid Kit",
         "category": "Heal",
-        "total": 319,
+        "total": 321,
         "per_match": 0.75
       },
       {
         "item": "Bandage",
         "category": "Heal",
-        "total": 240,
-        "per_match": 0.56
+        "total": 244,
+        "per_match": 0.57
       },
       {
         "item": "Med Kit",
@@ -113,12 +113,12 @@
     "throwables": [
       {
         "item": "Smoke Grenade",
-        "total": 230,
+        "total": 233,
         "per_match": 0.54
       },
       {
         "item": "Grenade",
-        "total": 90,
+        "total": 92,
         "per_match": 0.21
       },
       {

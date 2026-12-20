@@ -3,12 +3,12 @@
     {
       "weapon": "M249",
       "category": "LMG",
-      "kills": 41,
-      "headshot_kills": 4,
-      "headshot_kill_pct": 0.098,
-      "hits": 405,
-      "total_damage": 7434.7,
-      "avg_damage_per_hit": 18.4
+      "kills": 42,
+      "headshot_kills": 5,
+      "headshot_kill_pct": 0.119,
+      "hits": 407,
+      "total_damage": 7517.2,
+      "avg_damage_per_hit": 18.5
     },
     {
       "weapon": "Mini 14",
@@ -43,12 +43,12 @@
     {
       "weapon": "Mk12 SPR",
       "category": "DMR",
-      "kills": 16,
-      "headshot_kills": 4,
-      "headshot_kill_pct": 0.25,
-      "hits": 241,
-      "total_damage": 5476.7,
-      "avg_damage_per_hit": 22.7
+      "kills": 18,
+      "headshot_kills": 5,
+      "headshot_kill_pct": 0.278,
+      "hits": 249,
+      "total_damage": 5619.6,
+      "avg_damage_per_hit": 22.6
     },
     {
       "weapon": "MP5K",
@@ -348,9 +348,9 @@
       "kills": 49,
       "headshot_kills": 7,
       "headshot_kill_pct": 0.143,
-      "hits": 460,
-      "total_damage": 7282.4,
-      "avg_damage_per_hit": 15.8
+      "hits": 469,
+      "total_damage": 7482.9,
+      "avg_damage_per_hit": 16.0
     },
     {
       "weapon": "ACE32",
@@ -378,9 +378,9 @@
       "kills": 24,
       "headshot_kills": 8,
       "headshot_kill_pct": 0.333,
-      "hits": 428,
-      "total_damage": 9062.8,
-      "avg_damage_per_hit": 21.2
+      "hits": 436,
+      "total_damage": 9215.4,
+      "avg_damage_per_hit": 21.1
     },
     {
       "weapon": "M249",
@@ -438,8 +438,8 @@
       "kills": 10,
       "headshot_kills": 0,
       "headshot_kill_pct": 0.0,
-      "hits": 102,
-      "total_damage": 2295.5,
+      "hits": 103,
+      "total_damage": 2318.5,
       "avg_damage_per_hit": 22.5
     },
     {
