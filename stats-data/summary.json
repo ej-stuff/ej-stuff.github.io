@@ -1,14 +1,14 @@
 {
   "D282": {
     "account_id": "account.b0a37f3d51cf4669b626781fe58836f8",
-    "matches": 462,
+    "matches": 463,
     "kills": 233,
-    "deaths": 454,
+    "deaths": 455,
     "assists": 98,
     "kd_ratio": 0.51,
-    "avg_damage": 143.4,
-    "avg_placement": 20.6,
-    "top10_rate": 0.348,
+    "avg_damage": 143.2,
+    "avg_placement": 20.5,
+    "top10_rate": 0.35,
     "win_rate": 0.017,
     "knockdowns": 192,
     "revives_given": 112,
@@ -17,18 +17,18 @@
   },
   "S821": {
     "account_id": "account.61d1f14476da433588d5b56cdab5da08",
-    "matches": 430,
-    "kills": 323,
-    "deaths": 425,
+    "matches": 431,
+    "kills": 324,
+    "deaths": 426,
     "assists": 92,
     "kd_ratio": 0.76,
-    "avg_damage": 148.9,
+    "avg_damage": 149.3,
     "avg_placement": 20.4,
-    "top10_rate": 0.335,
+    "top10_rate": 0.336,
     "win_rate": 0.012,
-    "knockdowns": 285,
-    "revives_given": 67,
+    "knockdowns": 286,
+    "revives_given": 68,
     "headshot_kills": 75,
-    "headshot_kill_pct": 0.232
+    "headshot_kill_pct": 0.231
   }
 }

@@ -76,9 +76,9 @@
       "kills": 8,
       "headshot_kills": 1,
       "headshot_kill_pct": 0.125,
-      "hits": 94,
-      "total_damage": 1897.8,
-      "avg_damage_per_hit": 20.2
+      "hits": 96,
+      "total_damage": 1967.8,
+      "avg_damage_per_hit": 20.5
     },
     {
       "weapon": "UMP45",
@@ -345,12 +345,12 @@
     {
       "weapon": "HK416",
       "category": "AR",
-      "kills": 49,
+      "kills": 50,
       "headshot_kills": 7,
-      "headshot_kill_pct": 0.143,
-      "hits": 469,
-      "total_damage": 7482.9,
-      "avg_damage_per_hit": 16.0
+      "headshot_kill_pct": 0.14,
+      "hits": 483,
+      "total_damage": 7536.5,
+      "avg_damage_per_hit": 15.6
     },
     {
       "weapon": "ACE32",
@@ -378,9 +378,9 @@
       "kills": 24,
       "headshot_kills": 8,
       "headshot_kill_pct": 0.333,
-      "hits": 436,
-      "total_damage": 9215.4,
-      "avg_damage_per_hit": 21.1
+      "hits": 444,
+      "total_damage": 9446.4,
+      "avg_damage_per_hit": 21.3
     },
     {
       "weapon": "M249",
@@ -498,9 +498,9 @@
       "kills": 5,
       "headshot_kills": 0,
       "headshot_kill_pct": 0.0,
-      "hits": 28,
-      "total_damage": 889.3,
-      "avg_damage_per_hit": 31.8
+      "hits": 29,
+      "total_damage": 919.0,
+      "avg_damage_per_hit": 31.7
     },
     {
       "weapon": "Panzerfaust",

@@ -7937,5 +7937,22 @@
       "damage": 83.6,
       "placement": 7
     }
+  },
+  {
+    "match_id": "b1ed55f3-162f-43d4-bbb6-60a2e9621164",
+    "created_at": "2026-12-20T21:03:47Z",
+    "date": "2026-12-20",
+    "map": "Erangel",
+    "game_mode": "duo-fpp",
+    "D282": {
+      "kills": 0,
+      "damage": 70.0,
+      "placement": 7
+    },
+    "S821": {
+      "kills": 1,
+      "damage": 314.3,
+      "placement": 7
+    }
   }
 ]

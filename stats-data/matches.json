@@ -1,5 +1,55 @@
 [
   {
+    "match_id": "b1ed55f3-162f-43d4-bbb6-60a2e9621164",
+    "created_at": "2026-12-20T21:03:47Z",
+    "map": "Erangel",
+    "game_mode": "duo-fpp",
+    "duration_s": 1699,
+    "duo_survival_s": 1272,
+    "players": {
+      "D282": {
+        "present": true,
+        "kills": 0,
+        "hs_kills": 0,
+        "knockdowns": 0,
+        "assists": 0,
+        "damage": 70.0,
+        "placement": 7,
+        "survival_s": 1111,
+        "revives": 0,
+        "heals": 5,
+        "boosts": 4,
+        "blue_chips": 0,
+        "damage_taken": 266.6,
+        "times_knocked": 2,
+        "shots_fired": 70,
+        "parachute_dist": 370.0,
+        "throwables": 0,
+        "revive_response_s": 23.8
+      },
+      "S821": {
+        "present": true,
+        "kills": 1,
+        "hs_kills": 0,
+        "knockdowns": 1,
+        "assists": 0,
+        "damage": 314.3,
+        "placement": 7,
+        "survival_s": 1272,
+        "revives": 1,
+        "heals": 2,
+        "boosts": 4,
+        "blue_chips": 0,
+        "damage_taken": 250.2,
+        "times_knocked": 0,
+        "shots_fired": 100,
+        "parachute_dist": 358.0,
+        "throwables": 4,
+        "revive_response_s": null
+      }
+    }
+  },
+  {
     "match_id": "50faaf35-42b2-432b-b0e9-b9628f00b32b",
     "created_at": "2026-12-20T20:37:52Z",
     "map": "Deston",

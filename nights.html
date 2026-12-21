@@ -122,6 +122,8 @@
   .game .mp { font-family:Oswald,sans-serif; letter-spacing:1.5px; text-transform:uppercase; font-size:12.5px; color:var(--muted); text-align:right; }
   .game .ln { display:flex; gap:12px; font-size:12.5px; color:var(--muted); margin:6px 0 8px; flex-wrap:wrap; }
   .game .ln b { color:var(--text); font-weight:600; }
+  .game .ln .pts { background:rgba(244,163,0,.14); border:1px solid rgba(244,163,0,.35); border-radius:999px; padding:0 8px; color:var(--accent); }
+  .game .ln .pts b { color:var(--accent); }
   .game p { font-size:13.5px; margin:0; color:#d6d0c3; }
   .game .fts { display:flex; gap:4px; margin-top:8px; }
   .game .fts i { width:12px; height:12px; border-radius:3px; display:block; }
@@ -378,7 +380,7 @@
     <section class="blk reveal">
       <div class="sec-num">04 · GAME BY GAME</div>
       <h2 class="sec-h">How the night went</h2>
-      <p class="sec-lede">Every game of the night at a glance. Tap one to walk through it below, chapter by chapter.</p>
+      <p class="sec-lede" id="gamesLede">Every game of the night at a glance. Tap one to walk through it below, chapter by chapter.</p>
       <div class="games" id="games"></div>
       <div class="fkey"><span><i style="background:var(--win)"></i>Won</span><span><i style="background:var(--accent)"></i>Traded</span><span><i style="background:var(--danger)"></i>Lost</span></div>
 
@@ -471,7 +473,7 @@
   <div>Use ← and → (or the bar at the top) to move between nights. The latest night always opens first.</div>
   <ul class="method">
     <li><b>A night</b> is one evening session, Norwegian time; a game after midnight counts for the evening before. Only games where both of you played (no solo games).</li>
-    <li><b>Night score</b> = points per game: 10 for a win, 6 for 2nd, 5 for 3rd, 4 for 4th, 3 for 5th, 2 for 6th, 1 for 7th–8th, plus 1 per kill. The grade is the night's rank among all nights.</li>
+    <li><b>Points</b>, per game: 1 per kill (both of you, no bots) plus placement points for the top 10: 10 for a win, 9 for 2nd, down to 1 for 10th. The <b>night score</b> is the average per game, and the grade is the night's rank among all nights with 3+ games.</li>
     <li><b>Fights</b> are the engagements from the Engagement Report, early game included; a trade means both sides lost a player. Kills never include bots.</li>
     <li><b>Match by match</b> is written automatically from the telemetry: a fight is any exchange of damage with another team (40 seconds of quiet, or 75, ends it), a rotation is 500 m or more between fights (300 m on the small maps). Link to one game with <code>#date/g4</code>.</li>
     <li>The numbers update with every refresh. The verdicts, best plays and walkthroughs are written by hand from the fights read one by one.</li>
@@ -497,6 +499,142 @@ const short = iso => fmtDate(iso, {day:'numeric', month:'short'});
    fights read one by one (Engagement Report) and the Film Room dossiers.
    ====================================================================== */
 const NIGHTS = {
+  '2026-12-20': {
+    title: 'The Marksman\'s Night',
+    sub: 'Three games: a quick exit on Deston, then 7th twice. D282\'s Mk12 killed at 115 and 251 m; S821 did two-thirds of the damage.',
+    verdict: [
+      `<b class="good">A decent short one.</b> 4.0 points a game puts 20 December 14th of 42 nights, and two of the three games ended in the top 10 (7th both times).`,
+      `The kills came from range. All three were D282's: an M249 kill at 63 m, then the Mk12 at 251 m and 115 m. S821 carried the damage, 554 of 849, mostly with the Mini 14.`,
+      `Both 7th places ended to a team you couldn't get a clean look at: a VSS knock on S821, then one grenade from 72 m for both of you; and an M24/AUG team that hit D282 from 105–149 m before an AWM got S821 at 78 m.`,
+    ],
+    games: {
+      1: `A Kar98k hit D282 from 138 m, then a Panzerfaust knocked him at 24 m. S821 knocked one with the HK416 at 25 m, and the Panzerfaust got him too.`,
+      2: `D282's game: an M249 kill at 63 m, a Mk12 kill at 251 m and a 100-damage Mk12 knock at 113 m. A VSS knocked S821, and one grenade from 72 m finished you both.`,
+      3: `An M24 team hit D282 from 105–149 m, then an AUG knocked him again at 28 m. S821 knocked and killed one at 9 m, then an AWM from 78 m.`,
+    },
+    roles: {
+      D282: {icon:'🎯', name:'The Marksman', text:`All three of the night's kills, two of them with the Mk12 at 115 and 251 m. 4 of his 11 hits were headshots.`},
+      S821: {icon:'🧱', name:'The Workhorse', text:`65% of the damage (554), most of it with the Mini 14, hitting 13% of his shots. Last one standing in two of the three games.`},
+    },
+    plays: [
+      {title:'Mk12 At 251 m', meta:'Game 2 · Deston · 7th', text:`D282 picks a player out of a two-team fight at 251 m: 43 damage and the kill in two seconds.`, game:2, fight:3},
+      {title:'One Burst, 113 m', meta:'Game 2 · Deston · 7th', text:`The Mk12 again: 100 damage at 113 m, knocked, and finished six seconds later.`, game:2, fight:4},
+      {title:'Knock At 9 m', meta:'Game 3 · Erangel · 7th', text:`The M24 team has D282 knocked. S821 doesn't run: Mini 14 from 122 m, then the HK416 at 9 m, knocked and killed.`, game:3, fight:4},
+    ],
+    films: [],
+    good: [
+      `<b>Long range from D282.</b> Six hits from 100 m+, two of them kills.`,
+      `<b>Hit first.</b> In game 2 you opened all three fights: two won, one traded.`,
+      `<b>S821 kept playing alone.</b> After D282 went down in game 3, he still won the fight at 9 m.`,
+    ],
+    bad: [
+      `<b>One grenade, both of you.</b> In game 2, a grenade from 72 m killed D282 and finished the knocked S821. Third night in a row a single frag ended a good game.`,
+      `<b>The first Deston game of every night.</b> 31st on 17 Dec, 32nd on 19 Dec, 29th here: all over by 8:00.`,
+      `<b>Hit from range in the open.</b> The M24 team in game 3 hit D282 three times from 105–149 m before he got into cover.`,
+    ],
+    check: {from:'19 December', items:[
+      ['h', `<b>Stay within 40 m.</b> Better: median 39 m apart, and within 40 m half the time (44% on 19 Dec).`],
+      ['y', `<b>Out of the car before the last circles.</b> Yes: both 7th places were fought on foot.`],
+    ]},
+    next: [
+      `<b>Final circles: 10–20 m apart, never 1–5 m.</b> Close enough to trade, far enough that one frag can't take both.`,
+      `<b>Deston: land quieter.</b> The edge of town, not the middle, and get a gun before the first fight.`,
+    ],
+  },
+
+  '2026-12-19': {
+    title: 'Four In The Top Ten',
+    sub: 'Four of five games in the top 10, the best top-10 rate of any night. But only five kills: you got to the end, then lost the last fight.',
+    verdict: [
+      `<b class="good">A solid one.</b> Four top-10s in five games is your best top-10 rate ever, and the average place (12.6) is 5th best of 42 nights. Five kills are what hold the points back: 3.6 a game, 19th.`,
+      `You played far apart: 54 m on median, and over 100 m a third of the time. S821 played the long gun (median hit at 111 m, 15 hits from 100 m+); D282 played close (median hit at 20 m).`,
+      `Every top-10 game ended the same way: a fight in the final circles, and both of you out within 15 seconds. A Vector at 18 m, an MP5K at 6 m, a UMP and a Mk12, an AUG into the car.`,
+    ],
+    games: {
+      1: `A quiet 3.4 km walk, then a three-team scrap at 20–30 m. D282 knocked the same player twice (HK416, then a frag) and revived S821 twice; a Vector killed you both at 18 m.`,
+      2: `Your best game (9 points). Long shots at 166–201 m, then in the final four D282's M249 killed at 9 m and S821's M16A4 killed at 70 m and knocked one at 147 m. An MP5K at 6 m ended it.`,
+      3: `D282's ACE32 won the drop at 6 m, then a SCAR-L kill at 21 m. With you 80–110 m apart, an MP9 got D282 at 40 m and S821 at 37 m.`,
+      4: `S821's HK416: 100 damage at 94 m, knocked and finished. 165 m outside the circle, a UMP got S821 at 52 m and a Mk12 got D282 at 72 m.`,
+      5: `S821 ran D282 over with the Dacia (knocked, then revived). In the final nine, an AUG caught you in the car at 42 m: both dead in 14 seconds.`,
+    },
+    roles: {
+      D282: {icon:'🔨', name:'The Brawler', text:`Median hit at 20 m. Both Deston drop kills were his (ACE32 at 6 m, SCAR-L at 21 m), plus the M249 kill at 9 m in the final four. Two revives.`},
+      S821: {icon:'🔭', name:'The Long Gun', text:`Median hit at 111 m, 15 hits from 100 m+ and the night's longest knock (M16A4, 147 m). Also the driver who knocked D282 with the Dacia.`},
+    },
+    plays: [
+      {title:'Final Four On Karakin', meta:'Game 2 · Karakin · 4th', text:`D282's M249 kills at 9 m; S821's M16A4 kills at 70 m and knocks another at 147 m. Two kills in seven seconds.`, game:2, fight:2},
+      {title:'ACE32 At 6 m', meta:'Game 3 · Deston · 32nd', text:`Hot drop in north Deston: D282's ACE32, 100 damage in one burst at 6 m, knocked and killed.`, game:3, fight:0},
+      {title:'100 At 94 m', meta:'Game 4 · Karakin · 10th', text:`S821's HK416 puts 100 into a player at 94 m in one burst. Knocked, and finished from 14 m.`, game:4, fight:1},
+    ],
+    films: [],
+    good: [
+      `<b>Getting to the end.</b> Four top-10s in five, after long, quiet rotations on foot (3.4 and 5.8 km on Erangel) without being caught.`,
+      `<b>S821's long shots.</b> 15 hits from 100 m+, and a 100-damage burst at 94 m.`,
+      `<b>Revives.</b> D282 got S821 up twice in the game 1 scrap; three revives on the night.`,
+    ],
+    bad: [
+      `<b>Too far apart.</b> Median 54 m, over 100 m a third of the time. In game 3 you were 80–110 m apart, and the MP9 took you one at a time.`,
+      `<b>Losing the last fight up close.</b> Vector at 18 m, MP5K at 6 m, MP9 at 37 m: the final fights were won by whoever pushed.`,
+      `<b>The car.</b> One knock on your own teammate, and game 5 ended inside it.`,
+    ],
+    check: {from:'17 December', items:[
+      ['h', `<b>Final five: split 10–20 m.</b> Half: 29 m apart in game 2's final four (4th), but 8 m in game 1, and the Vector got you both.`],
+      ['y', `<b>Watch your own frags.</b> Yes, no own goals with grenades. (The Dacia is another story.)`],
+    ]},
+    next: [
+      `<b>Stay within 40 m.</b> Over 100 m apart, nobody can trade or revive.`,
+      `<b>Out of the car before the last circles.</b> Find the spot on foot.`,
+    ],
+  },
+
+  '2026-12-17': {
+    title: 'The Fighting Night',
+    sub: '17 kills in eight games, three top-10s and eight fights won. What was missing was a way through the last five teams.',
+    verdict: [
+      `<b class="good">Yes, a good one.</b> 2.1 kills a game is the third-best of any night, and so is the damage per game (406). Eight fights won, six lost. By points (4.1 a game) it's 12th of 42 nights.`,
+      `The mid-game fights went your way: D282's M249 won at 11–17 m (two kills each in games 7 and 8), S821's Mini 14 and SKS picked players off at 60–170 m, and four of the five fights in the first four minutes were won.`,
+      `The final circles didn't. All three top-10 games ended with both of you down in the same second: a Mk47 and a Beryl from two sides (5th), an M24 knock and two grenades (5th), an HK416 after the car stop (7th).`,
+    ],
+    games: {
+      1: `A quiet drop and three fights opened from 120–220 m, without a knock. In the final five a Mk47 knocked S821 at 102 m and a Beryl took D282 at 44 m.`,
+      2: `S821's SCAR-L won the hot drop: two kills at 9–10 m. Later you crashed the food truck, a car ran S821 over, and an MP5K finished you at 11 m.`,
+      3: `A Win94 at 9 m killed D282 at 3:01. S821 alone: Mini 14 knocks at 109 and 168 m, then a P90 at 35 m.`,
+      4: `7 km on foot to a quiet spot. Then a VSS from 131 m knocked S821 and two grenades from 65 m finished you both. No points.`,
+      5: `S821's game: SKS 96 off the drop and three kills at 62–115 m. D282 was knocked at 12 m and killed at 62 m; S821 lost the long duel at 76 m.`,
+      6: `The landing fight won: D282's AUG and S821's AUG, two kills at 19–30 m. Later D282 killed two with the HK416 in 8 seconds before a Kar98k found him.`,
+      7: `D282's M249 won the mid-game fight: two kills at 15 m. In the final five an M24 knocked D282 at 94 m, a frag finished him, and S821's own grenade killed S821.`,
+      8: `Best game (10 points), six kills. A Kar98k knocked D282 at 174 m as you got out of the car; S821 revived him, D282's M249 killed two, then an HK416 got you both.`,
+    },
+    roles: {
+      D282: {icon:'🔫', name:'The Close-Up', text:`The M249 did 756 of his 1,336 damage, and won the close ones: two kills at 15 m, two at 17–26 m, two in 8 seconds with the HK416. But knocked 10 times.`},
+      S821: {icon:'🎯', name:'The Opener', text:`Opened 13 fights (6 won), 59% of the damage, 13 hits from 100 m+, and the night's longest knock: Mini 14 at 168 m.`},
+    },
+    plays: [
+      {title:'Two At 15 m', meta:'Game 7 · Erangel · 5th', text:`Three teams around you. D282's M249: a knock at 11 m, then 100 damage into a second player at 15 m. Two kills in one second.`, game:7, fight:1},
+      {title:'Off The Drop', meta:'Game 2 · Deston · 31st', text:`S821's SCAR-L: 100 at 10 m, knocked, and the second player at 9 m. Two kills in 12 seconds.`, game:2, fight:0},
+      {title:'Frag, Then M249', meta:'Game 8 · Erangel · 7th', text:`D282 knocks one with a grenade at 23 m and kills the other with the M249 at 17 m. Two kills, 42 damage taken.`, game:8, fight:2},
+    ],
+    films: [],
+    good: [
+      `<b>Early fights.</b> Four of the five fights in the first four minutes won, two of them with two kills.`,
+      `<b>The M249 up close.</b> D282 won three fights at 11–26 m with two kills each.`,
+      `<b>Together.</b> Median 24 m apart, within 40 m 65% of the time: the closest of these three nights.`,
+    ],
+    bad: [
+      `<b>Both down in the same second.</b> Games 1, 2, 4, 7 and 8 all ended with you dying together. The last five teams saw two targets close together.`,
+      `<b>Grenades.</b> Two grenades from 65 m ended game 4; a frag and S821's own grenade (72 into himself) ended game 7.`,
+      `<b>D282 knocked 10 times</b>, three of them by rifles from 94–174 m.`,
+    ],
+    check: {from:'7 December', items:[
+      ['h', `<b>Stop the car 150 m short.</b> Mostly: only game 8's stop went wrong, and that was a Kar98k at 174 m as you got out.`],
+      ['y', `<b>Keep 5–40 m apart in a fight.</b> Yes: median 24 m, the closest you've been on these nights.`],
+    ]},
+    next: [
+      `<b>Final five: split 10–20 m</b> as the circle closes, so one frag can't hit both.`,
+      `<b>Throw from cover, and away from yourself.</b> S821's own grenade ended game 7.`,
+    ],
+  },
+
   '2026-12-07': {
     title: 'Three On The Podium',
     sub: '1st, 2nd and 3rd in six games, and chicken dinner number five on Paramo. The best night you have played.',
@@ -814,7 +952,7 @@ function render(n) {
     <div class="gl"><b style="color:${g[2]}">${g[1]}</b><span>${g[3]}</span></div>`;
   requestAnimationFrame(() => requestAnimationFrame(() => { const a = $('gArc'); if (a) a.style.strokeDashoffset = 2*Math.PI*52*(1-Math.max(.03,frac)); }));
   $('hMedals').innerHTML = D.games.map(x => `<a class="medal ${x.place===1?'w1':x.place<=3?'t3':x.place<=10?'t10':''}" title="Game ${x.n} · ${x.map} · ${ord(x.place)}" href="match.html?id=${x.id}">${x.place===1?'🏆':x.place}</a>`).join('');
-  $('hLine').textContent = `Night score ${h.score.toFixed(1)} · ${ord(h.rank.score)} of ${N} nights`;
+  $('hLine').textContent = `Night score ${h.score.toFixed(1)} points a game (${D.games.reduce((s, g) => s + g.score, 0)} in all) · ${ord(h.rank.score)} of ${N} nights`;
 
   // verdict + form
   $('vText').innerHTML = (T.verdict||[]).map(p => `<p>${p}</p>`).join('');
@@ -941,11 +1079,13 @@ function renderTrend(n) {
 
 /* ---------- games ---------- */
 function renderGames(D, T) {
+  const tot = D.games.reduce((s, g) => s + g.score, 0), best = D.games.reduce((a, g) => g.score > a.score ? g : a, D.games[0]);
+  $('gamesLede').innerHTML = `Every game of the night at a glance, with its points (1 per kill, 10 for a win down to 1 for 10th). <b>${tot}</b> points in ${D.games.length} games, best: game ${best.n} with <b>${best.score}</b>. Tap a game to walk through it below, chapter by chapter.`;
   $('games').innerHTML = D.games.map(g => {
     const k = g.kills.D282 + g.kills.S821, col = g.place===1 ? '#ffd25a' : g.place<=3 ? 'var(--accent)' : g.place<=10 ? '#8a7a55' : 'var(--line)';
     return `<a class="game ${g.place===1?'w1':''}" data-g="${g.n}" href="match.html?id=${g.id}"><span class="bar" style="background:${col}"></span>
       <div class="top"><div class="pl">${g.place===1?'🏆 ':''}${g.place}<small>${ord(g.place).slice(-2)}</small></div><div class="mp">Game ${g.n} · ${g.time}<br>${g.map}</div></div>
-      <div class="ln"><span><b>${k}</b> kills</span><span><b style="color:var(--accent)">${g.dmg.D282}</b> / <b style="color:var(--s821)">${g.dmg.S821}</b> dmg</span><span>over at <b>${mmss(g.over)}</b></span></div>
+      <div class="ln"><span class="pts" title="${g.place<=10?11-g.place:0} placement + ${k} kill${k===1?'':'s'}"><b>${g.score}</b> pts</span><span><b>${k}</b> kills</span><span><b style="color:var(--accent)">${g.dmg.D282}</b> / <b style="color:var(--s821)">${g.dmg.S821}</b> dmg</span><span>over at <b>${mmss(g.over)}</b></span></div>
       <p>${(T.games||{})[g.n] || ''}</p>
       <div class="fts">${g.fights.map(f => `<i style="background:${OUT[f.o]||'#555'}" title="${mmss(f.t)} · ${f.o} · ${f.arch}"></i>`).join('')}</div></a>`;
   }).join('');

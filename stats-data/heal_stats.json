@@ -30820,5 +30820,71 @@
         }
       }
     }
+  },
+  {
+    "match_id": "b1ed55f3-162f-43d4-bbb6-60a2e9621164",
+    "created_at": "2026-12-20T21:03:47Z",
+    "players": {
+      "D282": {
+        "Adrenaline Syringe": {
+          "used": 0,
+          "picked_up": 0
+        },
+        "Energy Drink": {
+          "used": 3,
+          "picked_up": 7
+        },
+        "Painkiller": {
+          "used": 1,
+          "picked_up": 4
+        },
+        "Bandage": {
+          "used": 9,
+          "picked_up": 5
+        },
+        "First Aid Kit": {
+          "used": 7,
+          "picked_up": 5
+        },
+        "Med Kit": {
+          "used": 0,
+          "picked_up": 0
+        },
+        "__total__": {
+          "used": 20,
+          "picked_up": 21
+        }
+      },
+      "S821": {
+        "Adrenaline Syringe": {
+          "used": 0,
+          "picked_up": 0
+        },
+        "Energy Drink": {
+          "used": 0,
+          "picked_up": 13
+        },
+        "Painkiller": {
+          "used": 4,
+          "picked_up": 4
+        },
+        "Bandage": {
+          "used": 0,
+          "picked_up": 0
+        },
+        "First Aid Kit": {
+          "used": 3,
+          "picked_up": 9
+        },
+        "Med Kit": {
+          "used": 1,
+          "picked_up": 1
+        },
+        "__total__": {
+          "used": 8,
+          "picked_up": 27
+        }
+      }
+    }
   }
 ]
