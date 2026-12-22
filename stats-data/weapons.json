@@ -3,12 +3,12 @@
     {
       "weapon": "M249",
       "category": "LMG",
-      "kills": 42,
-      "headshot_kills": 5,
-      "headshot_kill_pct": 0.119,
-      "hits": 407,
-      "total_damage": 7517.2,
-      "avg_damage_per_hit": 18.5
+      "kills": 44,
+      "headshot_kills": 7,
+      "headshot_kill_pct": 0.159,
+      "hits": 412,
+      "total_damage": 7670.5,
+      "avg_damage_per_hit": 18.6
     },
     {
       "weapon": "Mini 14",
@@ -43,12 +43,12 @@
     {
       "weapon": "Mk12 SPR",
       "category": "DMR",
-      "kills": 18,
+      "kills": 19,
       "headshot_kills": 5,
-      "headshot_kill_pct": 0.278,
-      "hits": 249,
-      "total_damage": 5619.6,
-      "avg_damage_per_hit": 22.6
+      "headshot_kill_pct": 0.263,
+      "hits": 266,
+      "total_damage": 5863.0,
+      "avg_damage_per_hit": 22.0
     },
     {
       "weapon": "MP5K",
@@ -56,9 +56,9 @@
       "kills": 11,
       "headshot_kills": 1,
       "headshot_kill_pct": 0.091,
-      "hits": 104,
-      "total_damage": 1274.7,
-      "avg_damage_per_hit": 12.3
+      "hits": 111,
+      "total_damage": 1299.7,
+      "avg_damage_per_hit": 11.7
     },
     {
       "weapon": "SKS",
@@ -96,9 +96,9 @@
       "kills": 5,
       "headshot_kills": 0,
       "headshot_kill_pct": 0.0,
-      "hits": 46,
-      "total_damage": 1308.7,
-      "avg_damage_per_hit": 28.4
+      "hits": 47,
+      "total_damage": 1338.1,
+      "avg_damage_per_hit": 28.5
     },
     {
       "weapon": "RPD",
@@ -141,6 +141,16 @@
       "avg_damage_per_hit": 19.0
     },
     {
+      "weapon": "Tommy Gun",
+      "category": "SMG",
+      "kills": 5,
+      "headshot_kills": 2,
+      "headshot_kill_pct": 0.4,
+      "hits": 37,
+      "total_damage": 594.0,
+      "avg_damage_per_hit": 16.1
+    },
+    {
       "weapon": "M16A4",
       "category": "AR",
       "kills": 4,
@@ -161,6 +171,16 @@
       "avg_damage_per_hit": 24.3
     },
     {
+      "weapon": "Beryl M762",
+      "category": "AR",
+      "kills": 4,
+      "headshot_kills": 0,
+      "headshot_kill_pct": 0.0,
+      "hits": 36,
+      "total_damage": 719.9,
+      "avg_damage_per_hit": 20.0
+    },
+    {
       "weapon": "G36C",
       "category": "AR",
       "kills": 4,
@@ -169,26 +189,6 @@
       "hits": 34,
       "total_damage": 719.8,
       "avg_damage_per_hit": 21.2
-    },
-    {
-      "weapon": "Tommy Gun",
-      "category": "SMG",
-      "kills": 4,
-      "headshot_kills": 2,
-      "headshot_kill_pct": 0.5,
-      "hits": 26,
-      "total_damage": 468.9,
-      "avg_damage_per_hit": 18.0
-    },
-    {
-      "weapon": "Beryl M762",
-      "category": "AR",
-      "kills": 3,
-      "headshot_kills": 0,
-      "headshot_kill_pct": 0.0,
-      "hits": 33,
-      "total_damage": 633.8,
-      "avg_damage_per_hit": 19.2
     },
     {
       "weapon": "S686",
@@ -345,12 +345,12 @@
     {
       "weapon": "HK416",
       "category": "AR",
-      "kills": 50,
-      "headshot_kills": 7,
-      "headshot_kill_pct": 0.14,
-      "hits": 483,
-      "total_damage": 7536.5,
-      "avg_damage_per_hit": 15.6
+      "kills": 52,
+      "headshot_kills": 8,
+      "headshot_kill_pct": 0.154,
+      "hits": 491,
+      "total_damage": 7762.1,
+      "avg_damage_per_hit": 15.8
     },
     {
       "weapon": "ACE32",
@@ -363,6 +363,16 @@
       "avg_damage_per_hit": 16.6
     },
     {
+      "weapon": "Mini 14",
+      "category": "DMR",
+      "kills": 25,
+      "headshot_kills": 8,
+      "headshot_kill_pct": 0.32,
+      "hits": 449,
+      "total_damage": 9538.3,
+      "avg_damage_per_hit": 21.2
+    },
+    {
       "weapon": "RPD",
       "category": "LMG",
       "kills": 25,
@@ -371,16 +381,6 @@
       "hits": 233,
       "total_damage": 3446.1,
       "avg_damage_per_hit": 14.8
-    },
-    {
-      "weapon": "Mini 14",
-      "category": "DMR",
-      "kills": 24,
-      "headshot_kills": 8,
-      "headshot_kill_pct": 0.333,
-      "hits": 444,
-      "total_damage": 9446.4,
-      "avg_damage_per_hit": 21.3
     },
     {
       "weapon": "M249",
@@ -463,6 +463,16 @@
       "avg_damage_per_hit": 19.3
     },
     {
+      "weapon": "UMP45",
+      "category": "SMG",
+      "kills": 8,
+      "headshot_kills": 3,
+      "headshot_kill_pct": 0.375,
+      "hits": 55,
+      "total_damage": 1003.4,
+      "avg_damage_per_hit": 18.2
+    },
+    {
       "weapon": "SKS",
       "category": "DMR",
       "kills": 7,
@@ -483,14 +493,14 @@
       "avg_damage_per_hit": 21.3
     },
     {
-      "weapon": "UMP45",
-      "category": "SMG",
-      "kills": 7,
-      "headshot_kills": 2,
-      "headshot_kill_pct": 0.286,
-      "hits": 53,
-      "total_damage": 903.4,
-      "avg_damage_per_hit": 17.0
+      "weapon": "SCAR-L",
+      "category": "AR",
+      "kills": 6,
+      "headshot_kills": 0,
+      "headshot_kill_pct": 0.0,
+      "hits": 33,
+      "total_damage": 706.0,
+      "avg_damage_per_hit": 21.4
     },
     {
       "weapon": "Grenade",
@@ -498,9 +508,9 @@
       "kills": 5,
       "headshot_kills": 0,
       "headshot_kill_pct": 0.0,
-      "hits": 29,
-      "total_damage": 919.0,
-      "avg_damage_per_hit": 31.7
+      "hits": 30,
+      "total_damage": 943.3,
+      "avg_damage_per_hit": 31.4
     },
     {
       "weapon": "Panzerfaust",
@@ -511,16 +521,6 @@
       "hits": 15,
       "total_damage": 663.1,
       "avg_damage_per_hit": 44.2
-    },
-    {
-      "weapon": "SCAR-L",
-      "category": "AR",
-      "kills": 4,
-      "headshot_kills": 0,
-      "headshot_kill_pct": 0.0,
-      "hits": 25,
-      "total_damage": 527.1,
-      "avg_damage_per_hit": 21.1
     },
     {
       "weapon": "K2",
@@ -671,6 +671,16 @@
       "hits": 4,
       "total_damage": 86.2,
       "avg_damage_per_hit": 21.6
+    },
+    {
+      "weapon": "Skorpion",
+      "category": "Pistol",
+      "kills": 0,
+      "headshot_kills": 0,
+      "headshot_kill_pct": 0,
+      "hits": 10,
+      "total_damage": 62.3,
+      "avg_damage_per_hit": 6.2
     },
     {
       "weapon": "R1895",
