@@ -499,12 +499,59 @@ const short = iso => fmtDate(iso, {day:'numeric', month:'short'});
    fights read one by one (Engagement Report) and the Film Room dossiers.
    ====================================================================== */
 const NIGHTS = {
+  '2026-12-22': {
+    title: 'Second Place And Three Hot Drops',
+    sub: 'Seven games: three top-10s on Erangel, including 2nd, and three games on Karakin and Erangel that were over inside 2:20.',
+    verdict: [
+      `<b class="good">A good one.</b> 14 kills in seven games (2.0 a game, 4th best of 43 nights) and a 2nd place worth 9 points on its own: 2.86 points a game, 15th.`,
+      `Two nights in one. Games 1, 3 and 4 went to 9th, 10th and 2nd. Games 2, 5 and 6 were hot drops, each over before 2:20, and the last game ended 12th on Karakin.`,
+      `The 2nd place was lost to the team you'd been trading shots with all game. They knocked both of you from 150–180 m in the middle of it, and came back for the last fight.`,
+    ],
+    games: {
+      1: `S821's SCAR-L killed two at 41–48 m in two seconds. D282 took two more at 38–71 m, then a team at 70 m knocked him and a Panzerfaust got S821 at 4 m. 9th.`,
+      2: `Six other teams within 400 m. S821 was knocked at 3 m; D282 knocked and killed that player, then the second one got him at 7 m. Out at 2:09, 48th.`,
+      3: `A knock and two kills up close in the first eight minutes. Then a long drive to the circle's edge, and a team you never hit: a P90 at 35 m took you both in 1.4 seconds. 10th.`,
+      4: `A quiet landing and 13 minutes of walking. D282's Mk12 knocked one of team C at 207 m; team C answered with a 100-damage headshot on each of you from 150–180 m. In the last fight S821 killed one at 47 m, but team C knocked D282 at 40 m and S821 couldn't finish the 1 v 2. 2nd.`,
+      5: `Two teams within 250 m. S821's UMP45 put 68 into one at 34 m for the kill, then team B knocked him at 12 m and an AK-M got D282 at 5 m. 29th.`,
+      6: `Four teams within 250 m. A 77 headshot at 40 m knocked S821; D282 knocked one at 23 m, then an RPD got him at 5 m. 26th.`,
+      7: `D282's game: a knock at 51 m and a kill at 5–11 m after trading 85 damage at 21 m. Then two headshots from 90–101 m knocked him, and the same player came in right after the revive. 12th.`,
+    },
+    roles: {
+      D282: {icon:'🗡️', name:'The Finisher', text:`8 of the 14 kills and 56% of the damage (923). The Mk12 knocked from 207 m; up close he won at 3 m and at 5–11 m.`},
+      S821: {icon:'🛡️', name:'The Last Stand', text:`Last one standing in the 9th and the 2nd place, and he opened 8 fights. Five hits in 1.5 seconds killed one at 47 m in the last fight.`},
+    },
+    plays: [
+      {title:'Five Hits At 47 m', meta:'Game 4 · Erangel · 2nd', text:`The last fight. S821: five hits in 1.5 seconds, 102 damage, one of team E dead at 47 m.`, game:4, fight:7},
+      {title:'Two In Two Seconds', meta:'Game 1 · Erangel · 9th', text:`S821's SCAR-L at 41–48 m: a 59 headshot, the knock, and both of team B dead two seconds later.`, game:1, fight:2},
+      {title:'Mk12 At 207 m', meta:'Game 4 · Erangel · 2nd', text:`D282 knocks one of team C from 207 m with four hits. Team C got him back from 177 m 45 seconds later.`, game:4, fight:3},
+    ],
+    films: [],
+    good: [
+      `<b>Kills.</b> 2.0 a game, 4th best of any night. Both of you killed at range and up close.`,
+      `<b>Quiet landing, long game.</b> Game 4 had nobody within 400 m, 13 minutes on foot, and went to 2nd.`,
+      `<b>You hit first.</b> You opened 13 of the 15 fights, and won 6, traded 7, lost 2.`,
+    ],
+    bad: [
+      `<b>Three hot drops.</b> Games 2, 5 and 6 landed with 2–6 teams close by, and all three were over by 2:20.`,
+      `<b>Going to the knocked one in sight of the shooter.</b> In games 4 and 7 you ended up 1–2 m apart with him 17–40 m away, and he got you both.`,
+      `<b>Arriving blind.</b> In game 3 you reached the circle's edge 15 m apart, 35 m from a team you hadn't seen: both down in 1.4 seconds.`,
+    ],
+    check: {from:'20 December', items:[
+      ['h', `<b>Final circles: 10–20 m apart, never 1–5 m.</b> Half: 10–17 m in game 4's last fight, but 1–2 m on the revives that ended games 4 and 7.`],
+      ['n', `<b>Land quieter.</b> No: three hot drops, all out by 2:20 (no Deston tonight; it was Karakin and Erangel).`],
+    ]},
+    next: [
+      `<b>Revive only behind cover.</b> If the shooter can see the knocked one, smoke and shoot first, then revive.`,
+      `<b>Hot drop? Leave.</b> With three or more teams in sight on the way down, pull the chute for the next town.`,
+    ],
+  },
+
   '2026-12-20': {
     title: 'The Marksman\'s Night',
     sub: 'Three games: a quick exit on Deston, then 7th twice. D282\'s Mk12 killed at 115 and 251 m; S821 did two-thirds of the damage.',
     hero: 'onenade',
     verdict: [
-      `<b>An average short one.</b> Two of the three games ended in the top 10, but 7th is worth just one PGC point: 2.0 points a game, 28th of 42 nights.`,
+      `<b>An average short one.</b> Two of the three games ended in the top 10, but 7th is worth just one PGC point: 2.0 points a game, 29th of 43 nights.`,
       `The kills came from range. All three were D282's: an M249 kill at 63 m, then the Mk12 at 251 m and 115 m. S821 carried the damage, 554 of 849, mostly with the Mini 14.`,
       `Both 7th places ended to a team you couldn't get a clean look at: a VSS knock on S821, then one grenade from 72 m for both of you; and an M24/AUG team that hit D282 from 105–149 m before an AWM got S821 at 78 m.`,
     ],
@@ -548,7 +595,7 @@ const NIGHTS = {
     sub: 'Four of five games in the top 10, the best top-10 rate of any night. But only five kills: you got to the end, then lost the last fight.',
     hero: 'final4',
     verdict: [
-      `<b class="good">Half a good one.</b> Four top-10s in five games is your best top-10 rate ever, and the average place (12.6) is 5th best of 42 nights. But PGC points only start at 8th, and there were five kills: 2.0 a game, 28th.`,
+      `<b class="good">Half a good one.</b> Four top-10s in five games is your best top-10 rate ever, and the average place (12.6) is 5th best of 43 nights. But PGC points only start at 8th, and there were five kills: 2.0 a game, 29th.`,
       `You played far apart: 54 m on median, and over 100 m a third of the time. S821 played the long gun (median hit at 111 m, 15 hits from 100 m+); D282 played close (median hit at 20 m).`,
       `Every top-10 game ended the same way: a fight in the final circles, and both of you out within 15 seconds. A Vector at 18 m, an MP5K at 6 m, a UMP and a Mk12, an AUG into the car.`,
     ],
@@ -594,7 +641,7 @@ const NIGHTS = {
     sub: '17 kills in eight games, three top-10s and eight fights won. What was missing was a way through the last five teams.',
     hero: 'm249',
     verdict: [
-      `<b class="good">Yes, a good one.</b> 2.1 kills a game is the third-best of any night, and so is the damage per game (406). Eight fights won, six lost. By points (3.0 a game) it's 11th of 42 nights.`,
+      `<b class="good">Yes, a good one.</b> 2.1 kills a game is the third-best of any night, and so is the damage per game (406). Eight fights won, six lost. By points (3.0 a game) it's 11th of 43 nights.`,
       `The mid-game fights went your way: D282's M249 won at 11–17 m (two kills each in games 7 and 8), S821's Mini 14 and SKS picked players off at 60–170 m, and four of the five fights in the first four minutes were won.`,
       `The final circles didn't. All three top-10 games ended with both of you down in the same second: a Mk47 and a Beryl from two sides (5th), an M24 knock and two grenades (5th), an HK416 after the car stop (7th).`,
     ],

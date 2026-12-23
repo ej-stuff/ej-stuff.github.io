@@ -16,19 +16,19 @@
       "kills": 36,
       "headshot_kills": 11,
       "headshot_kill_pct": 0.306,
-      "hits": 402,
-      "total_damage": 8204.4,
+      "hits": 403,
+      "total_damage": 8232.2,
       "avg_damage_per_hit": 20.4
     },
     {
       "weapon": "HK416",
       "category": "AR",
-      "kills": 27,
+      "kills": 29,
       "headshot_kills": 4,
-      "headshot_kill_pct": 0.148,
-      "hits": 295,
-      "total_damage": 5450.1,
-      "avg_damage_per_hit": 18.5
+      "headshot_kill_pct": 0.138,
+      "hits": 305,
+      "total_damage": 5612.5,
+      "avg_damage_per_hit": 18.4
     },
     {
       "weapon": "AK-M",
@@ -101,6 +101,16 @@
       "avg_damage_per_hit": 28.5
     },
     {
+      "weapon": "M16A4",
+      "category": "AR",
+      "kills": 5,
+      "headshot_kills": 2,
+      "headshot_kill_pct": 0.4,
+      "hits": 56,
+      "total_damage": 1312.7,
+      "avg_damage_per_hit": 23.4
+    },
+    {
       "weapon": "RPD",
       "category": "LMG",
       "kills": 5,
@@ -149,16 +159,6 @@
       "hits": 37,
       "total_damage": 594.0,
       "avg_damage_per_hit": 16.1
-    },
-    {
-      "weapon": "M16A4",
-      "category": "AR",
-      "kills": 4,
-      "headshot_kills": 2,
-      "headshot_kill_pct": 0.5,
-      "hits": 52,
-      "total_damage": 1241.9,
-      "avg_damage_per_hit": 23.9
     },
     {
       "weapon": "Dragunov",
@@ -418,8 +418,8 @@
       "kills": 17,
       "headshot_kills": 5,
       "headshot_kill_pct": 0.294,
-      "hits": 189,
-      "total_damage": 5067.0,
+      "hits": 190,
+      "total_damage": 5094.4,
       "avg_damage_per_hit": 26.8
     },
     {
