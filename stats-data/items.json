@@ -4,37 +4,37 @@
       {
         "item": "Painkiller",
         "category": "Boost",
-        "total": 308,
-        "per_match": 0.65
+        "total": 312,
+        "per_match": 0.63
       },
       {
         "item": "Energy Drink",
         "category": "Boost",
-        "total": 158,
+        "total": 164,
         "per_match": 0.33
       },
       {
         "item": "Adrenaline Syringe",
         "category": "Boost",
-        "total": 49,
-        "per_match": 0.1
+        "total": 55,
+        "per_match": 0.11
       },
       {
         "item": "Bandage",
         "category": "Heal",
-        "total": 319,
-        "per_match": 0.68
+        "total": 341,
+        "per_match": 0.69
       },
       {
         "item": "First Aid Kit",
         "category": "Heal",
-        "total": 254,
+        "total": 264,
         "per_match": 0.54
       },
       {
         "item": "Med Kit",
         "category": "Heal",
-        "total": 43,
+        "total": 44,
         "per_match": 0.09
       }
     ],
@@ -42,22 +42,22 @@
       {
         "item": "Rock",
         "total": 187,
-        "per_match": 0.4
+        "per_match": 0.38
       },
       {
         "item": "Smoke Grenade",
-        "total": 176,
-        "per_match": 0.37
+        "total": 178,
+        "per_match": 0.36
       },
       {
         "item": "Grenade",
-        "total": 171,
-        "per_match": 0.36
+        "total": 174,
+        "per_match": 0.35
       },
       {
         "item": "Snowball",
         "total": 113,
-        "per_match": 0.24
+        "per_match": 0.23
       },
       {
         "item": "Sticky Grenade",
@@ -76,32 +76,32 @@
       {
         "item": "Painkiller",
         "category": "Boost",
-        "total": 363,
-        "per_match": 0.83
+        "total": 370,
+        "per_match": 0.82
       },
       {
         "item": "Energy Drink",
         "category": "Boost",
-        "total": 263,
-        "per_match": 0.6
+        "total": 269,
+        "per_match": 0.59
       },
       {
         "item": "Adrenaline Syringe",
         "category": "Boost",
-        "total": 54,
-        "per_match": 0.12
+        "total": 58,
+        "per_match": 0.13
       },
       {
         "item": "First Aid Kit",
         "category": "Heal",
-        "total": 327,
+        "total": 340,
         "per_match": 0.75
       },
       {
         "item": "Bandage",
         "category": "Heal",
-        "total": 247,
-        "per_match": 0.56
+        "total": 250,
+        "per_match": 0.55
       },
       {
         "item": "Med Kit",
@@ -113,13 +113,13 @@
     "throwables": [
       {
         "item": "Smoke Grenade",
-        "total": 243,
-        "per_match": 0.55
+        "total": 245,
+        "per_match": 0.54
       },
       {
         "item": "Grenade",
-        "total": 95,
-        "per_match": 0.22
+        "total": 97,
+        "per_match": 0.21
       },
       {
         "item": "Sticky Grenade",
