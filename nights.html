@@ -499,11 +499,117 @@ const short = iso => fmtDate(iso, {day:'numeric', month:'short'});
    fights read one by one (Engagement Report) and the Film Room dossiers.
    ====================================================================== */
 const NIGHTS = {
+  '2027-01-02': {
+    title: 'The Sixth Chicken Dinner',
+    sub: 'Six games on Erangel: three landing fights lost by 5:13, then a quiet drop and 1st place.',
+    hero: 'dinner6',
+    verdict: [
+      `<b class="good">One game made the night.</b> The average place (28.5) is 43rd of 45 nights, but a win is 10 PGC points: 3.0 points a game, 11th.`,
+      `Games 2, 3 and 4 were landing fights with one to seven other teams nearby, all over by 5:13. Game 6 was the opposite: nobody landed within 400 m, 3.9 km on foot, and no fight until the final five.`,
+      `The last five minutes were what the last two nights asked for: 10–16 m apart, a smoked revive that held, and the other two teams left to fight each other first.`,
+    ],
+    games: {
+      1: `S821 killed a player who had just finished someone else. Later an M24 at 27 m took D282 and then S821, both in ten seconds. 18th.`,
+      2: `Two teams close by. D282 knocked and killed one at 17 m with the AK-M, then an ACE32 at 16 m took both of you. Out at 2:25, 46th.`,
+      3: `D282 was killed at 18 m before S821 could help. S821 knocked one at 28 m, then lost the 1 v 2. 46th.`,
+      4: `Seven teams within 400 m. D282 killed one at 13 m and S821 one at 11 m, then an AK-M at 13 m took both of you. 37th.`,
+      5: `D282 got a kill in a fight at about 200 m. An M24 knocked S821 from 107 m; he was revived, then re-knocked by an ACE32 at 25 m. 23rd.`,
+      6: `A quiet landing and 17 minutes on foot. In the final five an M24 knocked D282 at 44 m; S821 smoked and revived him, killed one at 13 m on 2 HP, and won the last duel at 19 m while D282 knocked the other. 1st.`,
+    },
+    roles: {
+      D282: {icon:'🔁', name:'The Comeback', text:`Knocked by an 88 headshot in the final five. Revived, healed, then a 42 headshot at 15 m knocked the last team's first player.`},
+      S821: {icon:'🐔', name:'The Closer', text:`Two of the win's three kills: at 13 m on 2 HP, and the last duel at 19 m on 20 HP. 5 of the night's 8 kills.`},
+    },
+    plays: [
+      {title:'Two HP At 13 m', meta:'Game 6 · Erangel · 1st', text:`An MP5K at 14 m puts 98 into S821. He stays and shoots: four HK416 hits, dead, with 2 HP left.`, film:'dinner6'},
+      {title:'The Last Duel', meta:'Game 6 · Erangel · 1st', text:`D282 knocks E1 at 15 m with a 42 headshot; S821 and E2 trade four hits each at 19 m, and S821 is left standing.`, game:6, fight:2},
+      {title:'Taking The Winner', meta:'Game 1 · Erangel · 18th', text:`A player finishes a fight at 124 m; S821 takes him out straight after.`, game:1, fight:0},
+    ],
+    films: ['dinner6'],
+    good: [
+      `<b>The final five, done right.</b> 10–16 m apart, smoke before the revive, and team E killed team C before you fought E.`,
+      `<b>Quiet landing, long game.</b> Nobody within 400 m in game 6. That game had no fight until 20 minutes.`,
+      `<b>S821 stayed in the close fights.</b> On 2 HP at 13 m and on 20 HP at 19 m, he shot back and won both.`,
+    ],
+    bad: [
+      `<b>Three landing fights, three early exits.</b> Games 2–4 were over by 5:13, worth 3 points between them.`,
+      `<b>The M24.</b> Three of the six knocks on you came from one: 107 m, 44 m and 27 m.`,
+      `<b>Re-knocked after a revive.</b> In game 5 S821 was picked up and knocked again 11 seconds later, by the same team at 25 m.`,
+    ],
+    check: {from:'29 December', items:[
+      ['h', `<b>Skip the busy towns.</b> Half: games 2–4 landed near two to eight teams and were over by 5:13; game 6 landed alone and won.`],
+      ['y', `<b>Final three: 10–20 m apart.</b> Yes: 10–16 m for the whole of the win's last two minutes.`],
+    ]},
+    next: [
+      `<b>Land like game 6.</b> Nobody within 400 m, then loot and rotate on foot.`,
+      `<b>Keep the smoke-first revive.</b> Smoke towards the shooter, then revive; if two players are on you, shoot first.`,
+    ],
+  },
+
+  '2026-12-29': {
+    title: 'Seventeen Games On Paramo',
+    sub: 'Twelve Paramo games and five on Erangel. A 3rd place and three 10ths, but seven Paramo games ended before 7:00.',
+    hero: 'lowfinal',
+    verdict: [
+      `<b class="bad">A long, rough one.</b> 1.82 points a game, 35th of 45 nights. The fights went 10 won, 11 traded, 20 lost: only 24% won.`,
+      `Seven of the twelve Paramo games were over by 7:00, most after a landing near two or three teams. Three of the five Erangel games reached 10th, worth no points.`,
+      `The best game (3rd) ended from low ground in the final three: S821 knocked by a VSS from above, and both of you gone in 19 seconds.`,
+    ],
+    games: {
+      1: `A quiet landing and 2 km on foot, then a Mini 14 from 95 m knocked D282 on a bicycle 210 m from S821. 6th.`,
+      2: `Three teams near the landing. An AUG knocked D282 at 19 m while S821 knocked a player at 15 m; both dead. 18th.`,
+      3: `A Mk12 from 123 m knocked D282; both dead 14 seconds later without hitting back. 11th.`,
+      4: `S821 won the landing at 4 m, and you killed one more at 14 m. Then an MP5K knocked D282 at 44 m, 51 m from S821. 14th.`,
+      5: `Two teams near the landing; a Mini 14 from 224 m. Out at 4:04, 23rd.`,
+      6: `S821 died early and D282 brought him back with a blue chip. D282 then killed two at 15–23 m. 10th.`,
+      7: `Four kills and a blue-chip recall. Later a Kar98k knocked S821 83 m from D282, and the blue zone finished D282. 10th.`,
+      8: `Three teams near the landing. D282 killed one at 17 m, then a Win94 at 6 m. 44th.`,
+      9: `Landed 407 m apart. A SCAR-L got D282 at 20 m as you drove in; S821 drove into another team. 18th.`,
+      10: `D282's game: a blue-chip recall, then the M249 killed two at 7 m right after S821 was knocked at 5 m. Four kills in all. 10th.`,
+      11: `D282 was killed seconds after landing; S821's Panzerfaust put 100 into one at 11 m, then a Vector got him. 31st.`,
+      12: `S821 won the landing (two kills at 4–12 m). In the final three a VSS knocked him from above at 59 m and you were both dead in 19 seconds. 3rd.`,
+      13: `Three teams near the landing. Two knocks at 10 m, then an MP5K. Out in 1:42, 27th.`,
+      14: `Two kills at 18 m, then a Beryl at 9 m got D282 and an M24 from 101 m got S821. 16th.`,
+      15: `A three-team landing won: five kills, 443 damage from S821. Then an RPD at 40 m knocked D282 46 m from S821. 11th.`,
+      16: `S821's Mk12 knocked and killed at 54 m, then a Kar98k knocked him from 105 m; revived, re-knocked by a Mini 14 from 92 m. 17th.`,
+      17: `A three-team fight at 20–30 m. An MP5K got D282 at 25 m and another team S821. 18th.`,
+    },
+    roles: {
+      D282: {icon:'♻️', name:'The Recaller', text:`Brought S821 back with a blue chip three times; all three of those games reached 10th. 14 kills, four of them in game 10.`},
+      S821: {icon:'💥', name:'The Damage', text:`56% of the damage (2,571). He opened 22 fights and won the landing fights in games 4 and 12.`},
+    },
+    plays: [
+      {title:'Two At 7 m', meta:'Game 10 · Erangel · 10th', text:`An M249 knocks S821 at 5 m. D282's M249 answers at 7 m: knocked, killed, and the second player dead eight seconds later.`, game:10, fight:5},
+      {title:'Five In The Landing', meta:'Game 15 · Paramo · 11th', text:`Three teams in one town. S821's M249 and AUG do 443 damage; five kills between you.`, game:15, fight:1},
+      {title:'Final Three From Below', meta:'Game 12 · Paramo · 3rd', text:`The best game of the night, and how it ended: a VSS from above, a frag and a molotov, both out.`, film:'lowfinal'},
+    ],
+    films: ['lowfinal'],
+    good: [
+      `<b>Blue chips.</b> Three recalls by D282, and all three games made the top 10.`,
+      `<b>Landing fights when you opened them.</b> Games 4 and 12: S821 hit first and you won.`,
+      `<b>D282 up close.</b> Two kills at 7 m with the M249 in game 10, and two at 15–23 m with the HK416 in game 6.`,
+    ],
+    bad: [
+      `<b>Paramo landings.</b> Seven of twelve Paramo games over by 7:00.`,
+      `<b>They hit first.</b> 20 of the 41 fights were lost, and D282 won only 2 of the 14 he led.`,
+      `<b>One of you alone.</b> In games 1, 4, 7 and 15 one of you went down 46–210 m from the other.`,
+    ],
+    check: {from:'22 December', items:[
+      ['h', `<b>Revive only behind cover.</b> Half: the Kar98k knock in game 7 was revived and held; in game 16 S821 was re-knocked 30 seconds after the revive.`],
+      ['n', `<b>Hot drop? Leave.</b> No: eight of the seventeen landings were hot drops.`],
+    ]},
+    next: [
+      `<b>Skip the busy towns.</b> If you can see two other chutes, pull away and land at the edge.`,
+      `<b>Final three: get higher than them, 10–20 m apart.</b> Not below, and not in one spot.`,
+    ],
+  },
+
   '2026-12-22': {
     title: 'Second Place And Three Hot Drops',
     sub: 'Seven games: three top-10s on Erangel, including 2nd, and three games on Karakin and Erangel that were over inside 2:20.',
+    hero: 'lastfight',
     verdict: [
-      `<b class="good">A good one.</b> 14 kills in seven games (2.0 a game, 4th best of 43 nights) and a 2nd place worth 9 points on its own: 2.86 points a game, 15th.`,
+      `<b class="good">A good one.</b> 14 kills in seven games (2.0 a game, 4th best of 45 nights) and a 2nd place worth 9 points on its own: 2.86 points a game, 16th of 45.`,
       `Two nights in one. Games 1, 3 and 4 went to 9th, 10th and 2nd. Games 2, 5 and 6 were hot drops, each over before 2:20, and the last game ended 12th on Karakin.`,
       `The 2nd place was lost to the team you'd been trading shots with all game. They knocked both of you from 150–180 m in the middle of it, and came back for the last fight.`,
     ],
@@ -521,11 +627,11 @@ const NIGHTS = {
       S821: {icon:'🛡️', name:'The Last Stand', text:`Last one standing in the 9th and the 2nd place, and he opened 8 fights. Five hits in 1.5 seconds killed one at 47 m in the last fight.`},
     },
     plays: [
-      {title:'Five Hits At 47 m', meta:'Game 4 · Erangel · 2nd', text:`The last fight. S821: five hits in 1.5 seconds, 102 damage, one of team E dead at 47 m.`, game:4, fight:7},
+      {title:'Five Hits At 47 m', meta:'Game 4 · Erangel · 2nd', text:`The last fight. S821: five hits in 1.5 seconds, 102 damage, one of team E dead at 47 m. Then the team from all game.`, film:'lastfight'},
       {title:'Two In Two Seconds', meta:'Game 1 · Erangel · 9th', text:`S821's SCAR-L at 41–48 m: a 59 headshot, the knock, and both of team B dead two seconds later.`, game:1, fight:2},
       {title:'Mk12 At 207 m', meta:'Game 4 · Erangel · 2nd', text:`D282 knocks one of team C from 207 m with four hits. Team C got him back from 177 m 45 seconds later.`, game:4, fight:3},
     ],
-    films: [],
+    films: ['lastfight'],
     good: [
       `<b>Kills.</b> 2.0 a game, 4th best of any night. Both of you killed at range and up close.`,
       `<b>Quiet landing, long game.</b> Game 4 had nobody within 400 m, 13 minutes on foot, and went to 2nd.`,
@@ -551,7 +657,7 @@ const NIGHTS = {
     sub: 'Three games: a quick exit on Deston, then 7th twice. D282\'s Mk12 killed at 115 and 251 m; S821 did two-thirds of the damage.',
     hero: 'onenade',
     verdict: [
-      `<b>An average short one.</b> Two of the three games ended in the top 10, but 7th is worth just one PGC point: 2.0 points a game, 29th of 43 nights.`,
+      `<b>An average short one.</b> Two of the three games ended in the top 10, but 7th is worth just one PGC point: 2.0 points a game, 30th of 45 nights.`,
       `The kills came from range. All three were D282's: an M249 kill at 63 m, then the Mk12 at 251 m and 115 m. S821 carried the damage, 554 of 849, mostly with the Mini 14.`,
       `Both 7th places ended to a team you couldn't get a clean look at: a VSS knock on S821, then one grenade from 72 m for both of you; and an M24/AUG team that hit D282 from 105–149 m before an AWM got S821 at 78 m.`,
     ],
@@ -595,7 +701,7 @@ const NIGHTS = {
     sub: 'Four of five games in the top 10, the best top-10 rate of any night. But only five kills: you got to the end, then lost the last fight.',
     hero: 'final4',
     verdict: [
-      `<b class="good">Half a good one.</b> Four top-10s in five games is your best top-10 rate ever, and the average place (12.6) is 5th best of 43 nights. But PGC points only start at 8th, and there were five kills: 2.0 a game, 29th.`,
+      `<b class="good">Half a good one.</b> Four top-10s in five games is your best top-10 rate ever, and the average place (12.6) is 5th best of 45 nights. But PGC points only start at 8th, and there were five kills: 2.0 a game, 30th.`,
       `You played far apart: 54 m on median, and over 100 m a third of the time. S821 played the long gun (median hit at 111 m, 15 hits from 100 m+); D282 played close (median hit at 20 m).`,
       `Every top-10 game ended the same way: a fight in the final circles, and both of you out within 15 seconds. A Vector at 18 m, an MP5K at 6 m, a UMP and a Mk12, an AUG into the car.`,
     ],
@@ -641,7 +747,7 @@ const NIGHTS = {
     sub: '17 kills in eight games, three top-10s and eight fights won. What was missing was a way through the last five teams.',
     hero: 'm249',
     verdict: [
-      `<b class="good">Yes, a good one.</b> 2.1 kills a game is the third-best of any night, and so is the damage per game (406). Eight fights won, six lost. By points (3.0 a game) it's 11th of 43 nights.`,
+      `<b class="good">Yes, a good one.</b> 2.1 kills a game is the third-best of any night, and so is the damage per game (406). Eight fights won, six lost. By points (3.0 a game) it's 11th of 45 nights.`,
       `The mid-game fights went your way: D282's M249 won at 11–17 m (two kills each in games 7 and 8), S821's Mini 14 and SKS picked players off at 60–170 m, and four of the five fights in the first four minutes were won.`,
       `The final circles didn't. All three top-10 games ended with both of you down in the same second: a Mk47 and a Beryl from two sides (5th), an M24 knock and two grenades (5th), an HK416 after the car stop (7th).`,
     ],
@@ -834,6 +940,48 @@ const NIGHTS = {
 
 /* Walkthroughs: steps reuse the Film Room's coach notes. A step with quiz pauses for your call. */
 const CASES = {
+  dinner6: {title:'Chicken Dinner On Erangel', tone:'good', tag:'Done right', sub:'Erangel · 2 Jan · 1st. A knock, a smoked revive, S821 on 2 HP, and the last duel.', steps:[
+    {a:0,b:28, ann:[{ring:['G1',18],r:12,text:'G1 wipes team D',tone:'bad'}], text:`Five teams left. G1's SCAR-L finishes both of team D at 32 m. You're 5–17 m apart, watching.`},
+    {a:28,b:40, ann:[{pin:['D282',32],text:'M24, 88 headshot, 44 m',tone:'bad'}], text:`D282's Mk12 at 140 m: a 43 headshot on G1. Three seconds later C1's M24 from 44 m: <b class="bad">88 headshot, D282 knocked.</b>`},
+    {a:40,b:78, ann:[{pin:['S821',58],text:'smoke, frag, smoke, revive',tone:'good'}], quiz:{
+      q:`D282 is knocked. C1 (M24) is 44 m away; S821 is next to D282 on full HP. What does S821 do?`,
+      opts:[
+        {t:`Revive straight away.`, k:'wrong', why:`Ten seconds standing still in the open, in sight of a bolt-action that just hit a headshot. One more shot and it's over.`},
+        {t:`Smoke between you and the M24 first, then revive.`, k:'right', why:`What S821 did: a smoke, a frag towards C1, another smoke, and D282 was up at 58 s. Nobody hit either of you while it happened.`},
+        {t:`Leave D282 and go after C1 alone.`, k:'meh', why:`C1 is 44 m away with other teams around. Alone, S821 is the next one knocked.`},
+      ]}, text:`S821 throws a smoke, a frag and another smoke, and <b class="good">picks D282 up at 58 s.</b> D282 uses a first aid kit and painkillers behind the smoke.`},
+    {a:78,b:90, ann:[{pin:['S821',82],text:'F1 dead, S821 on 2 HP',tone:'good'}], text:`F1's MP5K walks in to 14 m: 98 into S821 in 1.6 seconds. S821 doesn't run: <b class="good">four HK416 hits, F1 dead, S821 on 2 HP.</b>`},
+    {a:90,b:146, ann:[{ring:['E2',145],r:10,text:'E kills the M24 player',tone:'good'}], text:`S821 heals from 4 HP. D282 smokes and throws a frag; team E throws three at you. Then team E kills G1 at 73 m and C1 at 11 m. <b class="good">Two teams left, and they did the work.</b>`},
+    {a:146,b:162, ann:[{pin:['D282',151],text:'E1 knocked, 15 m',tone:'good'},{pin:['S821',158],text:'E2 dead, 19 m',tone:'good'}], text:`D282's HK416 at 15 m: <b class="good">42 headshot, E1 knocked.</b> S821 and E2 trade at 19 m, four hits each; <b class="good">S821 wins on 20 HP. Chicken dinner.</b>`},
+    {a:0,b:162, fix:true, ann:[], list:[`Smoke, frag, smoke, then the revive: not re-knocked.`, `10–16 m apart for the last two minutes: close enough to help, and E1's three frags couldn't catch both.`, `You let team E kill the M24 player before you fought team E.`, `S821 shot back on 2 HP instead of running.`], rule:`Final circles: 10–20 m apart, smoke before the revive, and let the last two teams fight first.`},
+  ]},
+  lowfinal: {title:'Final Three From Below', tone:'bad', tag:'Mistake', sub:'Paramo · 29 Dec · 3rd. Below the team that had just wiped three others, 5 m apart.', steps:[
+    {a:0,b:20, ann:[{ring:['F1',8],r:12,text:'F1 wipes D and E',tone:'bad'},{pin:['S821',19],text:'SKS on C1, 53 m',tone:'good'}], text:`Team F's Beryl kills D1 at 82 m and E1 at 35 m in eight seconds. S821's SKS hits C1 twice at 53 m.`},
+    {a:20,b:88, ann:[{pin:['F1',30],text:'M24 kills C1, 151 m',tone:'bad'}], text:`F1's M24 finishes C1 from 151 m. Three teams left: you, team F and team A. You wait 5 m apart, <b class="bad">14–27 m below team F.</b>`},
+    {a:88,b:97, ann:[{pin:['S821',89],text:'VSS knock, 59 m',tone:'bad'}], quiz:{
+      q:`F2's VSS has just knocked S821 from 59 m, above you. D282 is 5 m from S821 on 89 HP; team A is 130 m off. What does D282 do?`,
+      opts:[
+        {t:`Stay by S821 and try to revive.`, k:'wrong', why:`What happened. F2 threw a frag and a molotov on the spot, A2's Mk12 hit D282 from 132 m, and F1 walked to 12 m.`},
+        {t:`Get off the spot and fight F from a new angle.`, k:'right', why:`The grenades land where S821 is. Ten metres to the side D282 is out of them and can shoot whoever comes to finish S821.`},
+        {t:`Run, and play for 2nd.`, k:'meh', why:`Two teams are still alive, so running won't earn a place unless they fight each other. It's the last fight either way.`},
+      ]}, text:`F2 throws a frag and a molotov on S821. D282 stays within 1–4 m of him.`},
+    {a:97,b:110, ann:[{pin:['D282',106],text:'Mk12 from 132 m',tone:'bad'},{pin:['D282',108],text:'Beryl, 12 m: both out',tone:'bad'}], text:`A2's Mk12 hits D282 twice from 132 m. F1's Beryl at 12 m kills him <b class="bad">the same moment F2 finishes S821. 3rd.</b>`},
+    {a:0,b:110, fix:true, ann:[], list:[`Team F had just killed three players from above: you waited below them.`, `5 m apart: one VSS burst and one set of grenades covered both of you.`, `Team A's Mk12 was never shot at: you were in two teams' sight at once.`], rule:`Final three: get higher than them, and keep 10–20 m apart.`},
+  ]},
+  lastfight: {title:'The Team From All Game', tone:'mixed', tag:'Mixed', sub:'Erangel · 22 Dec · 2nd. S821 kills one at 48 m, then team A, who knocked you both earlier, finishes it.', steps:[
+    {a:0,b:24, ann:[{pin:['S821',18],text:'frag, 24',tone:'good'},{pin:['D282',23],text:'frag, 29',tone:'good'}], text:`Three teams left. A2 throws two frags at you; you throw two back: 24 and 29 into A2. You're 13–14 m apart.`},
+    {a:24,b:32, ann:[{pin:['S821',30],text:'B1 dead, 48 m',tone:'good'}], text:`B1's Beryl puts 52 into D282 from 43 m. S821's HK416 from 49 m: <b class="good">five hits in 1.5 seconds, 102 damage, B1 dead.</b>`},
+    {a:32,b:52, ann:[{pin:['D282',51],text:'P90 knock, 38 m',tone:'bad'}], text:`D282, on 47 HP, throws a smoke. A1's P90 from 40 m: <b class="bad">D282 knocked.</b>`},
+    {a:52,b:75, ann:[{pin:['D282',70],text:'two molotovs',tone:'bad'}], quiz:{
+      q:`D282 is knocked 6 m from S821. Team A has two players, A1 (P90) at 38 m and A2 (MG3). S821 is on full HP. What now?`,
+      opts:[
+        {t:`Smoke D282 and revive.`, k:'wrong', why:`What happened. Three smokes, and A1 threw two molotovs on the smoke: D282 was finished at 73 s.`},
+        {t:`Shoot first, revive after.`, k:'right', why:`Two enemies are on you and both know where D282 is. The revive only works once one of them is down or busy. S821 hit A2 for 56 later: that shot was needed first.`},
+        {t:`Run and hide.`, k:'meh', why:`You're already 2nd; hiding earns nothing unless team A dies to someone else, and no one else is left.`},
+      ]}, text:`S821 throws three smokes. A1 throws two molotovs onto them: <b class="bad">D282 finished at 73 s.</b>`},
+    {a:75,b:107, ann:[{pin:['S821',99],text:'56 headshot on A2',tone:'good'},{pin:['S821',103],text:'P90, 52 m',tone:'bad'}], text:`S821 alone, 1 v 2. A2's MG3 from 47 m puts 84 into him; <b class="good">S821's HK416 answers with a 56 headshot</b>, but A1's P90 from 52 m finishes him. 2nd.`},
+    {a:0,b:107, fix:true, ann:[], list:[`The grenades and S821's five hits at 48 m won the fight with team B.`, `Team A had knocked each of you once earlier in the game. You knew where they were.`, `The smoke told team A where to throw: two molotovs on it.`], rule:`Two on you? Shoot first, revive after. A smoke is where their grenades go.`},
+  ]},
   m249: {title:'Two At 15 m', tone:'good', tag:'Done right', sub:'Erangel · 17 Dec · 5th. Out of the car between two teams, and the M249 up close.', steps:[
     {a:0,b:26, ann:[{pin:['D282',23],text:'M249 on team C, 56 m',tone:'good'}], text:`You stop the car and get out together. D282's M249 opens on team C at 56 m; C1's P90 puts 24 back.`},
     {a:26,b:46, ann:[{pin:['S821',42],text:'64 from C2, 136 m',tone:'bad'}], text:`C2's M24 from 136 m: <b class="bad">64 into S821</b>, down to 36. He gets back into the car.`},
