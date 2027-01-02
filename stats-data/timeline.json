@@ -8464,5 +8464,141 @@
       "damage": 465.3,
       "placement": 11
     }
+  },
+  {
+    "match_id": "2bcf960a-b0a9-4239-a620-1112795ab18d",
+    "created_at": "2026-12-29T22:14:50Z",
+    "date": "2026-12-29",
+    "map": "Paramo",
+    "game_mode": "duo-fpp",
+    "D282": {
+      "kills": 0,
+      "damage": 25.5,
+      "placement": 17
+    },
+    "S821": {
+      "kills": 1,
+      "damage": 100.0,
+      "placement": 17
+    }
+  },
+  {
+    "match_id": "19435179-c57c-4bf9-9294-80f65e032422",
+    "created_at": "2026-12-29T22:24:08Z",
+    "date": "2026-12-29",
+    "map": "Paramo",
+    "game_mode": "duo-fpp",
+    "D282": {
+      "kills": 0,
+      "damage": 102.3,
+      "placement": 18
+    },
+    "S821": {
+      "kills": 0,
+      "damage": 52.4,
+      "placement": 18
+    }
+  },
+  {
+    "match_id": "3a515f1e-4283-45a4-a5a9-958556ecb276",
+    "created_at": "2027-01-02T18:36:02Z",
+    "date": "2027-01-02",
+    "map": "Erangel",
+    "game_mode": "duo-fpp",
+    "D282": {
+      "kills": 0,
+      "damage": 133.2,
+      "placement": 18
+    },
+    "S821": {
+      "kills": 2,
+      "damage": 168.3,
+      "placement": 18
+    }
+  },
+  {
+    "match_id": "29b41123-3d2c-47a3-8b0e-1598855217f9",
+    "created_at": "2027-01-02T18:57:26Z",
+    "date": "2027-01-02",
+    "map": "Erangel",
+    "game_mode": "duo-fpp",
+    "D282": {
+      "kills": 1,
+      "damage": 145.6,
+      "placement": 46
+    },
+    "S821": {
+      "kills": 0,
+      "damage": 0,
+      "placement": 46
+    }
+  },
+  {
+    "match_id": "af35074f-258d-4988-b17f-c607addff359",
+    "created_at": "2027-01-02T19:01:32Z",
+    "date": "2027-01-02",
+    "map": "Erangel",
+    "game_mode": "duo-fpp",
+    "D282": {
+      "kills": 0,
+      "damage": 0,
+      "placement": 46
+    },
+    "S821": {
+      "kills": 0,
+      "damage": 100.0,
+      "placement": 46
+    }
+  },
+  {
+    "match_id": "251a8c0b-1875-4514-9906-7df85927219a",
+    "created_at": "2027-01-02T19:07:48Z",
+    "date": "2027-01-02",
+    "map": "Erangel",
+    "game_mode": "duo-fpp",
+    "D282": {
+      "kills": 1,
+      "damage": 75.0,
+      "placement": 37
+    },
+    "S821": {
+      "kills": 1,
+      "damage": 152.4,
+      "placement": 37
+    }
+  },
+  {
+    "match_id": "2bf64c4f-a1f8-4441-98c3-557ef614be2e",
+    "created_at": "2027-01-02T19:16:19Z",
+    "date": "2027-01-02",
+    "map": "Erangel",
+    "game_mode": "duo-fpp",
+    "D282": {
+      "kills": 0,
+      "damage": 169.1,
+      "placement": 23
+    },
+    "S821": {
+      "kills": 0,
+      "damage": 109.1,
+      "placement": 23
+    }
+  },
+  {
+    "match_id": "1234650b-197b-48bf-94da-939e30044b67",
+    "created_at": "2027-01-02T19:30:22Z",
+    "date": "2027-01-02",
+    "map": "Erangel",
+    "game_mode": "duo-fpp",
+    "D282": {
+      "kills": 1,
+      "damage": 208.9,
+      "placement": 1
+    },
+    "S821": {
+      "kills": 2,
+      "damage": 174.5,
+      "placement": 1
+    }
   }
 ]
